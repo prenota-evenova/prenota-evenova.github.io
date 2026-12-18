@@ -197,7 +197,7 @@ label.f.wide{grid-column:1/-1}
    配置：部署 Apps Script 后，把以 /exec 结尾的网址填在这里。
    留空时进入测试模式（演示数据，不会保存）。
    =================================================================== */
-const API_URL = '';
+const API_URL = 'https://script.google.com/macros/s/AKfycbzhdeNyyZ9R-lJqC-v-mkqLQQfaq41Yqqp52XAZ_avSwKE9f-Dggvc1lnVICbDHAtH4/exec';
 
 const DEMO = !/^https:\/\/script\.google\.com\//.test(API_URL);
 const POLL_MS = 20000;
@@ -233,7 +233,7 @@ const T = {
     travels_mode: '出行方式', travels_name: '出行人姓名', travels_from: '去程出发地', travels_outDate: '去程日期', travels_backFrom: '返程出发地', travels_backDate: '返程日期',
     tm_flight: '飞机', tm_train: '火车',
     dinnerDate: '用餐日期', dinnerPeople: '用餐人数',
-    status: '整体状态', hotelCost: '酒店实付 (€)', travelCost: '交通实付 (€)', dinnerCost: '晚餐实付金额 (€)', dinnerStatus: '晚餐预订状态', rooms_bst: '这间房预订状态', rooms_paid: '这间房实付金额 (€)', travels_bst: '这位出行人预订状态', travels_paid: '这位出行人实付金额 (€)', bs_pending: '待预订', bs_booked: '已预订', bs_cancelled: '已取消', adminOnly: '管理员填写', sHotel: '酒店', sTravel: '交通', sDinner: '晚餐', bookedOf: '已订', orderAmount: '客户下单金额 (€)', adminNote: '管理员备注', totalCost: '实际费用合计',
+    status: '整体状态', hotelCost: '酒店实付 (€)', travelCost: '交通实付 (€)', dinnerCost: '晚餐实付金额 (€)', dinnerStatus: '晚餐预订状态', rooms_bst: '这间房预订状态', rooms_paid: '这间房实付金额 (€)', travels_bst: '这位出行人预订状态', travels_paid: '这位出行人实付金额 (€)', rooms_detail: '预订详情（酒店名称、地址等）', travels_detail: '预订详情（航班号 / 车次、时间等）', dinnerDetail: '预订详情（餐厅名称、地址、时间等）', bs_pending: '待预订', bs_booked: '已预订', bs_cancelled: '已取消', adminOnly: '管理员填写', sHotel: '酒店', sTravel: '交通', sDinner: '晚餐', bookedOf: '已订', orderAmount: '客户下单金额 (€)', adminNote: '管理员备注', totalCost: '实际费用合计',
     st_pending: '待预订', st_changed: '有变更待处理', st_booked: '已预订', st_done: '已结束', st_cancelled: '已取消',
     nRooms: '间', nNights: '间夜', nTravelers: '人出行', nDinner: '人用餐', sumHotel: '共 {r} 间 · {n} 间夜',
     upId: '证件照片', upTicket: '机票 / 火车票确认', upInvoice: '发票 / 水单', upOther: '其他', add: '添加', view: '查看', uploading: '上传中…', willUpload: '保存时上传',
@@ -270,7 +270,7 @@ const T = {
     travels_mode: 'Mezzo', travels_name: 'Nome viaggiatore', travels_from: 'Andata: partenza da', travels_outDate: 'Data andata', travels_backFrom: 'Ritorno: partenza da', travels_backDate: 'Data ritorno',
     tm_flight: 'Aereo', tm_train: 'Treno',
     dinnerDate: 'Data cena', dinnerPeople: 'Coperti',
-    status: 'Stato generale', hotelCost: 'Hotel pagato (€)', travelCost: 'Viaggio pagato (€)', dinnerCost: 'Cena: importo pagato (€)', dinnerStatus: 'Cena: stato prenotazione', rooms_bst: 'Stato prenotazione camera', rooms_paid: 'Importo pagato camera (€)', travels_bst: 'Stato prenotazione viaggio', travels_paid: 'Importo pagato viaggio (€)', bs_pending: 'Da prenotare', bs_booked: 'Prenotato', bs_cancelled: 'Annullato', adminOnly: 'a cura dell’amministratore', sHotel: 'Hotel', sTravel: 'Viaggio', sDinner: 'Cena', bookedOf: 'prenotati', orderAmount: 'Importo ordine cliente (€)', adminNote: 'Nota amministratore', totalCost: 'Costi reali totali',
+    status: 'Stato generale', hotelCost: 'Hotel pagato (€)', travelCost: 'Viaggio pagato (€)', dinnerCost: 'Cena: importo pagato (€)', dinnerStatus: 'Cena: stato prenotazione', rooms_bst: 'Stato prenotazione camera', rooms_paid: 'Importo pagato camera (€)', travels_bst: 'Stato prenotazione viaggio', travels_paid: 'Importo pagato viaggio (€)', rooms_detail: 'Dettagli prenotazione (hotel, indirizzo…)', travels_detail: 'Dettagli prenotazione (volo / treno, orari…)', dinnerDetail: 'Dettagli prenotazione (ristorante, indirizzo, ora…)', bs_pending: 'Da prenotare', bs_booked: 'Prenotato', bs_cancelled: 'Annullato', adminOnly: 'a cura dell’amministratore', sHotel: 'Hotel', sTravel: 'Viaggio', sDinner: 'Cena', bookedOf: 'prenotati', orderAmount: 'Importo ordine cliente (€)', adminNote: 'Nota amministratore', totalCost: 'Costi reali totali',
     st_pending: 'Da prenotare', st_changed: 'Modificata, da rivedere', st_booked: 'Prenotata', st_done: 'Conclusa', st_cancelled: 'Annullata',
     nRooms: 'camere', nNights: 'notti-camera', nTravelers: 'viaggiatori', nDinner: 'coperti', sumHotel: '{r} camere · {n} notti-camera',
     upId: 'Documenti', upTicket: 'Conferme biglietti', upInvoice: 'Fatture / ricevute', upOther: 'Altro', add: 'Aggiungi', view: 'Vedi', uploading: 'Caricamento…', willUpload: 'si carica al salvataggio',
@@ -334,36 +334,12 @@ const demo = (() => {
     { code: 'ADMN-DEMO', name: 'Admin', region: '', role: 'admin', active: true },
     { code: 'SALE-0001', name: 'Marco Rossi (EV-A)', region: 'SICILIA', role: 'sales', active: true },
     { code: 'SALE-0002', name: 'Elena Conti (EV-B)', region: 'VENETO', role: 'sales', active: true },
-    /* 推销员名单（来自 Filippo 的名单，每人一个登录码） */
-    {"code": "M2FP-TS5N", "name": "徐顺特 (EV1)", "region": "SARDEGNA", "role": "sales", "active": true},
-    {"code": "T5HP-LMXT", "name": "毛晓彬 (EV2)", "region": "PUGLIA", "role": "sales", "active": true},
-    {"code": "EUF9-FW6K", "name": "陈燃 (EV3)", "region": "PIEMONTE", "role": "sales", "active": true},
-    {"code": "NXUY-YDDT", "name": "张大雄 (EV4)", "region": "SICILIA", "role": "sales", "active": true},
-    {"code": "P28C-K4C5", "name": "李锚 (EV5)", "region": "VENETO", "role": "sales", "active": true},
-    {"code": "C3ZJ-48QV", "name": "小刘 (EV6)", "region": "LOMBARDIA", "role": "sales", "active": true},
-    {"code": "YGK2-N4V9", "name": "时晓 (EV7)", "region": "LAZIO", "role": "sales", "active": true},
-    {"code": "26ES-WLF4", "name": "小强 (EV8)", "region": "TOSCANA", "role": "sales", "active": true},
-    {"code": "US6X-FRK4", "name": "王wg (EV10)", "region": "", "role": "sales", "active": true},
-    {"code": "H8WE-EYVK", "name": "FILIPPO (EV11)", "region": "EMILIA", "role": "sales", "active": true},
-    {"code": "HAHK-GW6D", "name": "AHUI 俊杰 (EV12)", "region": "UMBRIA / MARCHE / ABRUZZO / MOLISE", "role": "sales", "active": true},
-    {"code": "KYAC-9LX6", "name": "ANTIMO VERDE (EV13)", "region": "CAMPANIA", "role": "sales", "active": true},
-    {"code": "F4EU-N5KY", "name": "MARCO RERA (EV14)", "region": "SICILIA", "role": "sales", "active": true},
-    {"code": "3SBB-HKJ2", "name": "柳灵伟 (EV15)", "region": "CAMPANIA", "role": "sales", "active": true},
-    {"code": "6X82-MVDX", "name": "王晓龙 (EV16)", "region": "LOMBARDIA", "role": "sales", "active": true},
-    {"code": "ZRTG-B5SG", "name": "LEO (EV17)", "region": "TRENTINO", "role": "sales", "active": true},
-    {"code": "ZL77-2ZUE", "name": "白一 (EV18)", "region": "CALABRIA", "role": "sales", "active": true},
-    {"code": "KQ7U-UVF8", "name": "白二 (EV19)", "region": "CALABRIA", "role": "sales", "active": true},
-    {"code": "WSZB-X3HX", "name": "周友育 (EV20)", "region": "MILANO", "role": "sales", "active": true},
-    {"code": "LQTK-FSBB", "name": "LZF (0)", "region": "ITALIA", "role": "sales", "active": true},
-    {"code": "ZXR9-XTBB", "name": "giovanni (270001)", "region": "", "role": "sales", "active": true},
-    {"code": "J9QF-VMKC", "name": "公司ipad (270002)", "region": "", "role": "sales", "active": true},
-    {"code": "6QCF-AHZL", "name": "小川 (9)", "region": "", "role": "sales", "active": true}
   ];
   const visits = [
     { id: '202701-001', owner: 'SALE-0001', salesName: 'Marco Rossi (EV-A)', company: 'Natale & Co. Srl', region: 'Sicilia', clientNames: 'L. Bianchi', clientCount: 2, visitFrom: '2027-01-12', sesDate: '2027-01-13', sesSlot: 'am', salesNote: '',
-      rooms: [{ guests: 'Luca Bianchi', idNo: 'CA12345AB', checkIn: '2027-01-12', checkOut: '2027-01-14', bst: 'booked', paid: 240 }, { guests: 'Sara Bianchi', idNo: 'CA67890CD', checkIn: '2027-01-12', checkOut: '2027-01-14', bst: 'booked', paid: 240 }],
-      travels: [{ mode: 'flight', name: 'Luca Bianchi', from: 'Catania', outDate: '2027-01-12', backFrom: 'Milano', backDate: '2027-01-14', bst: 'booked', paid: 320 }, { mode: 'flight', name: 'Sara Bianchi', from: 'Catania', outDate: '2027-01-12', backFrom: 'Milano', backDate: '2027-01-14', bst: 'booked', paid: 320 }],
-      dinnerDate: '2027-01-12', dinnerPeople: 4, dinnerStatus: 'booked', status: 'booked', dinnerCost: 180, orderAmount: 38500, adminNote: 'Hotel Milano Fiera, volo AZ1736' },
+      rooms: [{ guests: 'Luca Bianchi', idNo: 'CA12345AB', checkIn: '2027-01-12', checkOut: '2027-01-14', bst: 'booked', paid: 240, detail: 'Hotel Milano Fiera, Via Gattamelata 30' }, { guests: 'Sara Bianchi', idNo: 'CA67890CD', checkIn: '2027-01-12', checkOut: '2027-01-14', bst: 'booked', paid: 240, detail: 'Hotel Milano Fiera, Via Gattamelata 30' }],
+      travels: [{ mode: 'flight', name: 'Luca Bianchi', from: 'Catania', outDate: '2027-01-12', backFrom: 'Milano', backDate: '2027-01-14', bst: 'booked', paid: 320, detail: 'AZ1736 CTA→LIN 08:10 / AZ1737 LIN→CTA 19:40' }, { mode: 'flight', name: 'Sara Bianchi', from: 'Catania', outDate: '2027-01-12', backFrom: 'Milano', backDate: '2027-01-14', bst: 'booked', paid: 320, detail: 'AZ1736 CTA→LIN 08:10 / AZ1737 LIN→CTA 19:40' }],
+      dinnerDate: '2027-01-12', dinnerPeople: 4, dinnerStatus: 'booked', status: 'booked', dinnerCost: 180, dinnerDetail: 'Ristorante Da Giacomo, Via Sottocorno 6, ore 20:00', orderAmount: 38500, adminNote: '' },
     { id: '202701-002', owner: 'SALE-0002', salesName: 'Elena Conti (EV-B)', company: 'Decorazioni Nord Spa', region: 'Veneto', clientNames: 'G. Verdi', clientCount: 1, visitFrom: '2027-01-20', sesDate: '2027-01-21', sesSlot: 'day', salesNote: 'Camera non fumatori',
       rooms: [{ guests: 'Giulia Verdi', idNo: 'YA1234567', checkIn: '2027-01-20', checkOut: '2027-01-21' }],
       travels: [{ mode: 'train', name: 'Giulia Verdi', from: 'Padova', outDate: '2027-01-20', backFrom: 'Milano', backDate: '2027-01-21' }],
@@ -376,7 +352,7 @@ const demo = (() => {
   return { users, visits, receipts: [], next: () => '202701-' + String(++seq).padStart(3, '0') };
 })();
 const SALES_FIELDS = ['company', 'region', 'clientNames', 'clientCount', 'visitFrom', 'sesDate', 'sesSlot', 'salesNote', 'rooms', 'travels', 'dinnerDate', 'dinnerPeople'];
-const ADMIN_FIELDS = ['status', 'dinnerStatus', 'dinnerCost', 'orderAmount', 'adminNote'];
+const ADMIN_FIELDS = ['status', 'dinnerStatus', 'dinnerCost', 'dinnerDetail', 'orderAmount', 'adminNote'];
 const BST = ['pending', 'booked', 'cancelled'];
 const LOCKED = ['done', 'cancelled'];
 async function demoApi(action, p) {
@@ -589,6 +565,7 @@ function sub(g, i, k, type) {
   const v = (cur[g][i] || {})[k] == null ? '' : cur[g][i][k];
   const a = `data-g="${g}" data-i="${i}" data-k="${k}"`;
   if (type === 'bst') return `<label class="f">${esc(t(g + '_' + k))}<select class="in" ${a}>${BST.map(o => `<option value="${o}"${(v || 'pending') === o ? ' selected' : ''}>${esc(t('bs_' + o))}</option>`).join('')}</select></label>`;
+  if (type === 'detail') return `<label class="f wide">${esc(t(g + '_' + k))}<input class="in" ${a} value="${esc(v)}" autocomplete="off"></label>`;
   if (type === 'paid') return `<label class="f">${esc(t(g + '_' + k))}<input class="in" ${a} inputmode="decimal" value="${esc(v)}" autocomplete="off"></label>`;
   if (type === 'mode') return `<label class="f">${esc(t(g + '_' + k))}<select class="in" ${a}${locked ? ' disabled' : ''}>${['flight', 'train'].map(o => `<option value="${o}"${v === o ? ' selected' : ''}>${esc(t('tm_' + o))}</option>`).join('')}</select></label>`;
   return `<label class="f">${esc(t(g + '_' + k))}<input class="in" ${a}${type === 'date' ? ' type="date"' : ''} value="${esc(v)}"${locked ? ' readonly' : ''} autocomplete="off"></label>`;
@@ -600,7 +577,7 @@ const GROUPS = {
 function renderGroup(g) {
   const G = GROUPS[g], box = $('g_' + g); if (!box) return;
   box.innerHTML = cur[g].map((it, i) => `<div class="rep"><div class="rep-h"><b>${esc(t(G.label))} ${i + 1}</b>${g === 'rooms' ? `<span class="hint" style="margin:0" data-nights="${i}"></span>` : ''}<span style="flex:1"></span>${locked || cur[g].length < 2 ? '' : `<button type="button" class="linkdel" data-rm="${g}" data-i="${i}">${esc(t('remove'))}</button>`}</div>
-    <div class="grid">${G.fields.map(([k, ty]) => sub(g, i, k, ty)).join('')}</div>${isAdmin() ? `<div class="adminrow"><span class="adtag">${esc(t('adminOnly'))}</span><div class="grid">${sub(g, i, 'bst', 'bst')}${sub(g, i, 'paid', 'paid')}</div></div>` : ''}</div>`).join('') +
+    <div class="grid">${G.fields.map(([k, ty]) => sub(g, i, k, ty)).join('')}</div>${isAdmin() ? `<div class="adminrow"><span class="adtag">${esc(t('adminOnly'))}</span><div class="grid">${sub(g, i, 'bst', 'bst')}${sub(g, i, 'paid', 'paid')}${sub(g, i, 'detail', 'detail')}</div></div>` : ''}</div>`).join('') +
     (locked ? '' : `<button type="button" class="btn ghost small addrow" data-add="${g}">${esc(t(G.add))}</button>`);
   if (g === 'rooms') updateNights();
 }
@@ -666,7 +643,7 @@ function openEdit(v, keep) {
   <div class="sec" data-x="H"><div class="sh"><h3>${esc(t('s2'))}</h3>${yn('H')}</div><div class="xb"><p class="hint" style="margin:-4px 0 10px">${esc(t('h2'))}</p><div id="g_rooms"></div><p class="hint sumline" id="sumH"></p></div></div>
   <div class="sec" data-x="T"><div class="sh"><h3>${esc(t('s3'))}</h3>${yn('T')}</div><div class="xb"><p class="hint" style="margin:-4px 0 10px">${esc(t('h3'))}</p><div id="g_travels"></div></div></div>
   <div class="sec" data-x="D"><div class="sh"><h3>${esc(t('s4'))}</h3>${yn('D')}</div><div class="xb"><p class="hint" style="margin:-4px 0 10px">${esc(t('h4'))}</p><div class="grid">
-    ${field('dinnerDate', 'date', ro)}${field('dinnerPeople', 'count', ro)}</div>${isAdmin() ? `<div class="adminrow"><span class="adtag">${esc(t('adminOnly'))}</span><div class="grid">${field('dinnerStatus', 'select', { list: BST, p: 'bs', blank: false })}${field('dinnerCost', 'num')}</div></div>` : ''}</div></div>
+    ${field('dinnerDate', 'date', ro)}${field('dinnerPeople', 'count', ro)}</div>${isAdmin() ? `<div class="adminrow"><span class="adtag">${esc(t('adminOnly'))}</span><div class="grid">${field('dinnerStatus', 'select', { list: BST, p: 'bs', blank: false })}${field('dinnerCost', 'num')}${field('dinnerDetail', 'text', { wide: true })}</div></div>` : ''}</div></div>
   <div class="sec"><h3>${esc(t('s5'))}</h3><p class="hint" style="margin:-4px 0 10px">${esc(t('h5'))}</p><div id="rcBox"></div></div>`;
   if (isAdmin()) h += `<div class="sec admin"><h3>${esc(t('s6'))}</h3><p class="hint" style="margin:-4px 0 10px">${esc(t('h6'))}</p><div class="grid">
     ${field('status', 'select', { list: STATUSES, p: 'st', blank: false })}
@@ -790,21 +767,21 @@ function exportXlsx() {
   const tr = k => T.zh[k] + ' ' + T.it[k];
   const list = filtered();
   const H = ['来访编号 N.', '推销员 Venditore', '客户公司 Cliente', '大区 Regione', '客户姓名 Nome', '人数 Persone', '到访日期 Arrivo', '看货日期 Showroom', '时段 Fascia', '备注 Note',
-    '房间数 Camere', '间夜 Notti-camera', '出行人数 Viaggiatori', '用餐日期 Data cena', '用餐人数 Coperti', '晚餐预订状态 Stato cena',
+    '房间数 Camere', '间夜 Notti-camera', '出行人数 Viaggiatori', '用餐日期 Data cena', '用餐人数 Coperti', '晚餐预订状态 Stato cena', '晚餐预订详情 Dettagli cena',
     '状态 Stato', '酒店实付 Hotel', '交通实付 Viaggio', '晚餐实付 Cena', '费用合计 Totale costi', '下单金额 Ordine', '管理员备注 Nota'];
   const rows = list.map(v => {
     const s = stats(v);
     return [v.id, v.salesName, v.company, v.region, v.clientNames, num(v.clientCount) || '', v.visitFrom, v.sesDate, v.sesSlot ? T.zh['sl_' + v.sesSlot] : '', v.salesNote,
-      s.rooms, s.nights, s.travelers, v.dinnerDate, num(v.dinnerPeople) || '', v.dinnerDate || num(v.dinnerPeople) ? tr('bs_' + (v.dinnerStatus || 'pending')) : '',
+      s.rooms, s.nights, s.travelers, v.dinnerDate, num(v.dinnerPeople) || '', v.dinnerDate || num(v.dinnerPeople) ? tr('bs_' + (v.dinnerStatus || 'pending')) : '', v.dinnerDetail || '',
       tr('st_' + (v.status || 'pending')), s.hotel, s.travel, s.dinnerCost, s.cost, num(v.orderAmount), v.adminNote];
   });
   const wb = XLSX.utils.book_new();
   const add = (name, aoa) => { const ws = XLSX.utils.aoa_to_sheet(aoa); ws['!cols'] = aoa[0].map(() => ({ wch: 16 })); XLSX.utils.book_append_sheet(wb, ws, name); };
   add('来访 Visite', [H].concat(rows));
-  add('酒店 Hotel', [['来访编号 N.', '客户公司 Cliente', '房间 Camera', '入住人 Ospite', '证件号码 Documento', '入住 Check-in', '退房 Check-out', '晚数 Notti', '预订状态 Stato', '实付 Pagato']]
-    .concat(list.flatMap(v => arr(v.rooms).map((r, i) => [v.id, v.company, i + 1, r.guests, r.idNo, r.checkIn, r.checkOut, days(r.checkIn, r.checkOut), tr('bs_' + (r.bst || 'pending')), num(r.paid)]))));
-  add('交通 Viaggi', [['来访编号 N.', '客户公司 Cliente', '出行方式 Mezzo', '出行人 Viaggiatore', '去程出发地 Andata da', '去程日期 Data andata', '返程出发地 Ritorno da', '返程日期 Data ritorno', '预订状态 Stato', '实付 Pagato']]
-    .concat(list.flatMap(v => arr(v.travels).map(r => [v.id, v.company, tr('tm_' + (r.mode || 'flight')), r.name, r.from, r.outDate, r.backFrom, r.backDate, tr('bs_' + (r.bst || 'pending')), num(r.paid)]))));
+  add('酒店 Hotel', [['来访编号 N.', '客户公司 Cliente', '房间 Camera', '入住人 Ospite', '证件号码 Documento', '入住 Check-in', '退房 Check-out', '晚数 Notti', '预订状态 Stato', '实付 Pagato', '预订详情 Dettagli']]
+    .concat(list.flatMap(v => arr(v.rooms).map((r, i) => [v.id, v.company, i + 1, r.guests, r.idNo, r.checkIn, r.checkOut, days(r.checkIn, r.checkOut), tr('bs_' + (r.bst || 'pending')), num(r.paid), r.detail || '']))));
+  add('交通 Viaggi', [['来访编号 N.', '客户公司 Cliente', '出行方式 Mezzo', '出行人 Viaggiatore', '去程出发地 Andata da', '去程日期 Data andata', '返程出发地 Ritorno da', '返程日期 Data ritorno', '预订状态 Stato', '实付 Pagato', '预订详情 Dettagli']]
+    .concat(list.flatMap(v => arr(v.travels).map(r => [v.id, v.company, tr('tm_' + (r.mode || 'flight')), r.name, r.from, r.outDate, r.backFrom, r.backDate, tr('bs_' + (r.bst || 'pending')), num(r.paid), r.detail || '']))));
   const b = boardRows();
   add('统计 Riepilogo', [['推销员 Venditore', '来访 Visite', '客户人数 Clienti', '房间 Camere', '间夜 Notti-camera', '酒店 Hotel', '交通 Viaggio', '晚餐 Cena', '费用合计 Totale', '下单金额 Ordini']]
     .concat(b.map(r => [r.name, r.n, r.clients, r.rooms, r.nights, r.hotel, r.travel, r.dinner, r.cost, r.order])));
@@ -830,7 +807,7 @@ const MANUAL = {
     ['推销员：新增一次来访', ['点右下角「新增来访」。', '客户来访：公司名称（必填）、大区、客户姓名、人数、到访日期、预约来展厅看货的日期和时段，有特殊要求写在备注里。', '酒店：选「需要」，每个房间填入住人姓名、证件号码、入住和退房日期。要几个房间就点「再加一个房间」。', '交通：选「需要」，每位出行人选飞机或火车，填去程出发地和日期、返程出发地和日期。要几个人就点「再加一位出行人」。', '晚餐：选「需要」，填用餐日期和人数。', '可以上传证件照片，然后点「保存」。不用填任何金额。']],
     ['之后怎么跟进', ['新登记的是「待预订」，公司订好后会改成「已预订」。', '已预订以后还能改，改了会变成「有变更待处理」，公司会重新处理。', '「已结束」「已取消」的记录不能再改，需要更正请联系管理员。']],
     ['管理员后台', ['「来访台账」：看所有来访，按推销员、状态筛选。点开一条可以看客户需要订什么，改预订状态，订好后在每个房间、每位出行人和晚餐下面分别填预订状态和实付金额，系统自动合计；还可以填客户下单金额。', '「费用统计」：每个推销员的来访批次、客户人数、房间、间夜和各项实际费用汇总。', '「访问码」：给每个推销员生成、停用、更换访问码，新增推销员。', '「导出 Excel」：导出来访、酒店明细、交通明细和统计四张表。']],
-    ['试用版说明', ['现在是试用版：里面是演示数据，填的内容不会保存，关掉页面就没了。', '试用码：管理员 ADMN-DEMO；推销员 SALE-0001 或 SALE-0002。']]
+    ['数据保存', ['填的内容都会保存在公司的后台，换手机或电脑，用同一个访问码登录就能看到。', '访问码只给自己用，不要转给别人。丢了或泄露了，找管理员换新码。']]
   ],
   it: [
     ['A cosa serve', ['I venditori registrano i clienti che vengono allo showroom di Milano e indicano hotel, aereo/treno e ristorante che l’azienda deve prenotare.', 'L’azienda prenota e paga direttamente. L’amministratore inserisce poi i costi reali, per avere le statistiche per cliente e per venditore.', 'Funziona su telefono e computer; lingua italiana o cinese dal pulsante in alto.']],
@@ -838,7 +815,7 @@ const MANUAL = {
     ['Venditore: nuova visita', ['Tocca «Nuova visita».', 'Cliente: ragione sociale (obbligatoria), regione, nome, persone, data di arrivo, giorno e fascia della visita in showroom, eventuali note.', 'Hotel: «Serve», poi per ogni camera ospite, documento, check-in e check-out. «Aggiungi camera» per altre camere.', 'Viaggio: «Serve», poi per ogni viaggiatore aereo o treno, partenza e data di andata e di ritorno.', 'Cena: «Serve», poi data e coperti.', 'Carica eventualmente le foto dei documenti e tocca «Salva». Nessun importo da inserire.']],
     ['Dopo', ['Una visita nuova è «Da prenotare»; quando l’azienda ha prenotato diventa «Prenotata».', 'Se modifichi una visita prenotata diventa «Modificata, da rivedere».', 'Le visite «Concluse» o «Annullate» non si possono più modificare.']],
     ['Amministratore', ['Registro visite: filtri, dettaglio delle prenotazioni, stato, costi reali di hotel, viaggio e cena, importo ordine.', 'Riepilogo costi per venditore, codici di accesso, esportazione Excel (visite, hotel, viaggi, riepilogo).']],
-    ['Versione di prova', ['Dati di esempio, non salvati. Codici: amministratore ADMN-DEMO; venditori SALE-0001 / SALE-0002.']]
+    ['Salvataggio', ['I dati sono salvati sul server dell’azienda: con lo stesso codice li ritrovi da qualsiasi telefono o computer.', 'Il codice è personale. Se lo perdi, chiedine uno nuovo all’amministratore.']]
   ]
 };
 function openHelp() {
