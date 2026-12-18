@@ -124,6 +124,9 @@ label.f.wide{grid-column:1/-1}
 .card .need{color:var(--ink)}
 .stat b.todo{color:var(--warn)}
 .banner.info{background:var(--infobg);color:var(--info)}
+.adminrow{margin-top:10px;padding:8px 10px 10px;border-radius:8px;background:#eef3fc;border:1px dashed #b9c9ea}
+.adtag{display:inline-block;font-size:11.5px;font-weight:600;color:var(--info);margin-bottom:6px}
+.card .bk{color:var(--ink)}
 .sec.admin{border-color:#c9d6ef;background:#f8faff}
 </style>
 </head>
@@ -216,7 +219,7 @@ const T = {
     search: '搜索客户、编号、推销员、入住人…', searchSales: '搜索客户名称或姓名…', allSales: '全部推销员', allStatus: '全部状态', exportXlsx: '导出 Excel',
     nVisits: '来访批次', none: '还没有记录。点右下角「新增来访」开始填写。', noMatch: '没有符合条件的记录。',
     manual: '使用说明', manualShort: '说明', loggedAs: '当前登录', demoTag: '测试账号', yes: '需要', no: '不需要', persons: '人', andOthers: '等', lblClient: '客户', lblSales: '推销员',
-    h1: '客户是谁、几个人、哪天到，约哪天来展厅看货（方便展厅安排接待）。', h2: '需要公司订酒店的，每个房间填入住人、证件号码、入住和退房日期。一个客户要几个房间就加几个。', h3: '需要公司订机票或火车票的，每位出行人填去程和返程。', h4: '需要公司订餐厅的，填哪天吃、几个人。', h5: '可以上传证件照片，方便公司订票订房。', h6: '只有管理员能看到和修改这一栏。订好以后在这里填实际费用。',
+    h1: '客户是谁、几个人、哪天到，约哪天来展厅看货（方便展厅安排接待）。', h2: '需要公司订酒店的，每个房间填入住人、证件号码、入住和退房日期。一个客户要几个房间就加几个。', h3: '需要公司订机票或火车票的，每位出行人填去程和返程。', h4: '需要公司订餐厅的，填哪天吃、几个人。', h5: '可以上传证件照片，方便公司订票订房。', h6: '只有管理员能看到和修改这一栏。每个房间、每位出行人和晚餐的预订状态、实付金额，在上面各自的信息下面填，这里自动合计。',
     guideTitle: '怎么用（3 步）', guide: ['点右下角「新增来访」，填客户是谁、哪天到。', '依次填需要公司订的酒店、机票火车票和餐厅，不需要的就选「不需要」。', '保存。公司会按你填的去订，费用由公司直接付。之后有变化再打开这条改。'],
     myCount: '我登记的来访', myPending: '等公司预订', myBooked: '已预订',
     aClients: '来访客户人数', aPending: '待处理', aCost: '实际费用合计', aOrder: '客户下单合计',
@@ -230,7 +233,7 @@ const T = {
     travels_mode: '出行方式', travels_name: '出行人姓名', travels_from: '去程出发地', travels_outDate: '去程日期', travels_backFrom: '返程出发地', travels_backDate: '返程日期',
     tm_flight: '飞机', tm_train: '火车',
     dinnerDate: '用餐日期', dinnerPeople: '用餐人数',
-    status: '预订状态', hotelCost: '酒店实付 (€)', travelCost: '交通实付 (€)', dinnerCost: '晚餐实付 (€)', orderAmount: '客户下单金额 (€)', adminNote: '管理员备注', totalCost: '实际费用合计',
+    status: '整体状态', hotelCost: '酒店实付 (€)', travelCost: '交通实付 (€)', dinnerCost: '晚餐实付金额 (€)', dinnerStatus: '晚餐预订状态', rooms_bst: '这间房预订状态', rooms_paid: '这间房实付金额 (€)', travels_bst: '这位出行人预订状态', travels_paid: '这位出行人实付金额 (€)', bs_pending: '待预订', bs_booked: '已预订', bs_cancelled: '已取消', adminOnly: '管理员填写', sHotel: '酒店', sTravel: '交通', sDinner: '晚餐', bookedOf: '已订', orderAmount: '客户下单金额 (€)', adminNote: '管理员备注', totalCost: '实际费用合计',
     st_pending: '待预订', st_changed: '有变更待处理', st_booked: '已预订', st_done: '已结束', st_cancelled: '已取消',
     nRooms: '间', nNights: '间夜', nTravelers: '人出行', nDinner: '人用餐', sumHotel: '共 {r} 间 · {n} 间夜',
     upId: '证件照片', upTicket: '机票 / 火车票确认', upInvoice: '发票 / 水单', upOther: '其他', add: '添加', view: '查看', uploading: '上传中…', willUpload: '保存时上传',
@@ -253,7 +256,7 @@ const T = {
     search: 'Cerca cliente, numero, venditore, ospite…', searchSales: 'Cerca cliente…', allSales: 'Tutti i venditori', allStatus: 'Tutti gli stati', exportXlsx: 'Esporta Excel',
     nVisits: 'visite', none: 'Nessuna visita. Tocca «Nuova visita» per iniziare.', noMatch: 'Nessun risultato.',
     manual: 'Istruzioni', manualShort: 'Aiuto', loggedAs: 'Accesso come', demoTag: 'account di prova', yes: 'Serve', no: 'Non serve', persons: 'pers.', andOthers: '+', lblClient: 'Cliente', lblSales: 'Venditore',
-    h1: 'Chi è il cliente, quante persone, quando arriva e quando viene in showroom.', h2: 'Se l’azienda deve prenotare l’hotel: per ogni camera ospite, documento, check-in e check-out. Aggiungi tutte le camere necessarie.', h3: 'Se l’azienda deve prenotare aereo o treno: andata e ritorno per ogni viaggiatore.', h4: 'Se l’azienda deve prenotare il ristorante: data e numero di persone.', h5: 'Puoi caricare la foto dei documenti per le prenotazioni.', h6: 'Visibile e modificabile solo dall’amministratore. Dopo la prenotazione inserisci qui i costi reali.',
+    h1: 'Chi è il cliente, quante persone, quando arriva e quando viene in showroom.', h2: 'Se l’azienda deve prenotare l’hotel: per ogni camera ospite, documento, check-in e check-out. Aggiungi tutte le camere necessarie.', h3: 'Se l’azienda deve prenotare aereo o treno: andata e ritorno per ogni viaggiatore.', h4: 'Se l’azienda deve prenotare il ristorante: data e numero di persone.', h5: 'Puoi caricare la foto dei documenti per le prenotazioni.', h6: 'Visibile e modificabile solo dall’amministratore. Stato e importo pagato di ogni camera, viaggiatore e cena si inseriscono sotto ciascuno; qui il totale.',
     guideTitle: 'Come si usa (3 passi)', guide: ['Tocca «Nuova visita» e indica cliente e data di arrivo.', 'Compila hotel, aereo/treno e cena che l’azienda deve prenotare; scegli «Non serve» per quello che non serve.', 'Salva. L’azienda prenota e paga direttamente. Se cambia qualcosa, riapri la visita e correggi.'],
     myCount: 'Visite registrate', myPending: 'Da prenotare', myBooked: 'Prenotate',
     aClients: 'Clienti in visita', aPending: 'Da gestire', aCost: 'Costi reali totali', aOrder: 'Ordini clienti',
@@ -267,7 +270,7 @@ const T = {
     travels_mode: 'Mezzo', travels_name: 'Nome viaggiatore', travels_from: 'Andata: partenza da', travels_outDate: 'Data andata', travels_backFrom: 'Ritorno: partenza da', travels_backDate: 'Data ritorno',
     tm_flight: 'Aereo', tm_train: 'Treno',
     dinnerDate: 'Data cena', dinnerPeople: 'Coperti',
-    status: 'Stato prenotazione', hotelCost: 'Hotel pagato (€)', travelCost: 'Viaggio pagato (€)', dinnerCost: 'Cena pagata (€)', orderAmount: 'Importo ordine cliente (€)', adminNote: 'Nota amministratore', totalCost: 'Costi reali totali',
+    status: 'Stato generale', hotelCost: 'Hotel pagato (€)', travelCost: 'Viaggio pagato (€)', dinnerCost: 'Cena: importo pagato (€)', dinnerStatus: 'Cena: stato prenotazione', rooms_bst: 'Stato prenotazione camera', rooms_paid: 'Importo pagato camera (€)', travels_bst: 'Stato prenotazione viaggio', travels_paid: 'Importo pagato viaggio (€)', bs_pending: 'Da prenotare', bs_booked: 'Prenotato', bs_cancelled: 'Annullato', adminOnly: 'a cura dell’amministratore', sHotel: 'Hotel', sTravel: 'Viaggio', sDinner: 'Cena', bookedOf: 'prenotati', orderAmount: 'Importo ordine cliente (€)', adminNote: 'Nota amministratore', totalCost: 'Costi reali totali',
     st_pending: 'Da prenotare', st_changed: 'Modificata, da rivedere', st_booked: 'Prenotata', st_done: 'Conclusa', st_cancelled: 'Annullata',
     nRooms: 'camere', nNights: 'notti-camera', nTravelers: 'viaggiatori', nDinner: 'coperti', sumHotel: '{r} camere · {n} notti-camera',
     upId: 'Documenti', upTicket: 'Conferme biglietti', upInvoice: 'Fatture / ricevute', upOther: 'Altro', add: 'Aggiungi', view: 'Vedi', uploading: 'Caricamento…', willUpload: 'si carica al salvataggio',
@@ -305,8 +308,12 @@ const days = (a, b) => (a && b) ? Math.max(0, Math.round((new Date(b) - new Date
 function stats(v) {
   const rooms = arr(v.rooms), travels = arr(v.travels);
   const nights = rooms.reduce((s, r) => s + days(r.checkIn, r.checkOut), 0);
-  const cost = num(v.hotelCost) + num(v.travelCost) + num(v.dinnerCost);
-  return { rooms: rooms.length, nights, travelers: travels.length, dinner: num(v.dinnerPeople), cost };
+  const sumPaid = a => a.reduce((x, r) => x + num(r.paid), 0);
+  const hotel = rooms.some(r => r.paid !== undefined && r.paid !== '') ? sumPaid(rooms) : num(v.hotelCost);
+  const travel = travels.some(r => r.paid !== undefined && r.paid !== '') ? sumPaid(travels) : num(v.travelCost);
+  const dinnerCost = num(v.dinnerCost), cost = hotel + travel + dinnerCost;
+  const bk = a => a.filter(r => r.bst === 'booked').length;
+  return { rooms: rooms.length, nights, travelers: travels.length, dinner: num(v.dinnerPeople), hotel, travel, dinnerCost, cost, roomsBooked: bk(rooms), travelsBooked: bk(travels) };
 }
 
 /* ---------- API ---------- */
@@ -354,22 +361,23 @@ const demo = (() => {
   ];
   const visits = [
     { id: '202701-001', owner: 'SALE-0001', salesName: 'Marco Rossi (EV-A)', company: 'Natale & Co. Srl', region: 'Sicilia', clientNames: 'L. Bianchi', clientCount: 2, visitFrom: '2027-01-12', sesDate: '2027-01-13', sesSlot: 'am', salesNote: '',
-      rooms: [{ guests: 'Luca Bianchi', idNo: 'CA12345AB', checkIn: '2027-01-12', checkOut: '2027-01-14' }, { guests: 'Sara Bianchi', idNo: 'CA67890CD', checkIn: '2027-01-12', checkOut: '2027-01-14' }],
-      travels: [{ mode: 'flight', name: 'Luca Bianchi', from: 'Catania', outDate: '2027-01-12', backFrom: 'Milano', backDate: '2027-01-14' }, { mode: 'flight', name: 'Sara Bianchi', from: 'Catania', outDate: '2027-01-12', backFrom: 'Milano', backDate: '2027-01-14' }],
-      dinnerDate: '2027-01-12', dinnerPeople: 4, status: 'booked', hotelCost: 480, travelCost: 640, dinnerCost: 180, orderAmount: 38500, adminNote: 'Hotel Milano Fiera, volo AZ1736' },
+      rooms: [{ guests: 'Luca Bianchi', idNo: 'CA12345AB', checkIn: '2027-01-12', checkOut: '2027-01-14', bst: 'booked', paid: 240 }, { guests: 'Sara Bianchi', idNo: 'CA67890CD', checkIn: '2027-01-12', checkOut: '2027-01-14', bst: 'booked', paid: 240 }],
+      travels: [{ mode: 'flight', name: 'Luca Bianchi', from: 'Catania', outDate: '2027-01-12', backFrom: 'Milano', backDate: '2027-01-14', bst: 'booked', paid: 320 }, { mode: 'flight', name: 'Sara Bianchi', from: 'Catania', outDate: '2027-01-12', backFrom: 'Milano', backDate: '2027-01-14', bst: 'booked', paid: 320 }],
+      dinnerDate: '2027-01-12', dinnerPeople: 4, dinnerStatus: 'booked', status: 'booked', dinnerCost: 180, orderAmount: 38500, adminNote: 'Hotel Milano Fiera, volo AZ1736' },
     { id: '202701-002', owner: 'SALE-0002', salesName: 'Elena Conti (EV-B)', company: 'Decorazioni Nord Spa', region: 'Veneto', clientNames: 'G. Verdi', clientCount: 1, visitFrom: '2027-01-20', sesDate: '2027-01-21', sesSlot: 'day', salesNote: 'Camera non fumatori',
       rooms: [{ guests: 'Giulia Verdi', idNo: 'YA1234567', checkIn: '2027-01-20', checkOut: '2027-01-21' }],
       travels: [{ mode: 'train', name: 'Giulia Verdi', from: 'Padova', outDate: '2027-01-20', backFrom: 'Milano', backDate: '2027-01-21' }],
-      dinnerDate: '2027-01-20', dinnerPeople: 3, status: 'pending', hotelCost: '', travelCost: '', dinnerCost: '', orderAmount: '', adminNote: '' },
+      dinnerDate: '2027-01-20', dinnerPeople: 3, status: 'pending', dinnerStatus: 'pending', dinnerCost: '', orderAmount: '', adminNote: '' },
     { id: '202701-003', owner: 'SALE-0001', salesName: 'Marco Rossi (EV-A)', company: 'Casa Bella Gift Srl', region: 'Campania', clientNames: 'F. Ricci', clientCount: 1, visitFrom: '2027-01-08', sesDate: '2027-01-08', sesSlot: 'pm', salesNote: '',
-      rooms: [], travels: [{ mode: 'train', name: 'Francesco Ricci', from: 'Napoli', outDate: '2027-01-08', backFrom: 'Milano', backDate: '2027-01-08' }],
-      dinnerDate: '', dinnerPeople: '', status: 'done', hotelCost: '', travelCost: 198, dinnerCost: '', orderAmount: 12400, adminNote: '' }
+      rooms: [], travels: [{ mode: 'train', name: 'Francesco Ricci', from: 'Napoli', outDate: '2027-01-08', backFrom: 'Milano', backDate: '2027-01-08', bst: 'booked', paid: 198 }],
+      dinnerDate: '', dinnerPeople: '', status: 'done', dinnerCost: '', orderAmount: 12400, adminNote: '' }
   ];
   let seq = 3;
   return { users, visits, receipts: [], next: () => '202701-' + String(++seq).padStart(3, '0') };
 })();
 const SALES_FIELDS = ['company', 'region', 'clientNames', 'clientCount', 'visitFrom', 'sesDate', 'sesSlot', 'salesNote', 'rooms', 'travels', 'dinnerDate', 'dinnerPeople'];
-const ADMIN_FIELDS = ['status', 'hotelCost', 'travelCost', 'dinnerCost', 'orderAmount', 'adminNote'];
+const ADMIN_FIELDS = ['status', 'dinnerStatus', 'dinnerCost', 'orderAmount', 'adminNote'];
+const BST = ['pending', 'booked', 'cancelled'];
 const LOCKED = ['done', 'cancelled'];
 async function demoApi(action, p) {
   await new Promise(r => setTimeout(r, 150));
@@ -508,6 +516,7 @@ function renderVisits() {
       ${isAdmin() ? `<div class="sp"><span class="lbl ls">${esc(t('lblSales'))}</span>${esc(v.salesName)}</div>` : ''}
       <div class="meta"><span>📅 ${esc(v.visitFrom || '—')}</span>${v.sesDate ? `<span>🏛 ${esc(v.sesDate)}${v.sesSlot ? ' ' + esc(t('sl_' + v.sesSlot)) : ''}</span>` : ''}${nr ? `<span>📎 ${nr}</span>` : ''}<span>${esc(v.id)}</span></div>
       ${need.length ? `<div class="meta need">${need.map(x => `<span>${x}</span>`).join('')}</div>` : ''}
+      ${isAdmin() && (s.rooms || s.travelers || s.dinner) ? `<div class="meta bk">${s.rooms ? `<span>🏨 ${esc(t('bookedOf'))} ${s.roomsBooked}/${s.rooms} · <b>${money(s.hotel)}</b></span>` : ''}${s.travelers ? `<span>✈️ ${esc(t('bookedOf'))} ${s.travelsBooked}/${s.travelers} · <b>${money(s.travel)}</b></span>` : ''}${s.dinner ? `<span>🍽 ${esc(t('bs_' + (v.dinnerStatus || 'pending')))} · <b>${money(s.dinnerCost)}</b></span>` : ''}</div>` : ''}
       ${isAdmin() && (s.cost || num(v.orderAmount)) ? `<div class="money"><span>${esc(t('totalCost'))} <b>${money(s.cost)}</b></span>${num(v.orderAmount) ? `<span>${esc(t('orderAmount')).replace(' (€)', '')} <b>${money(v.orderAmount)}</b></span>` : ''}</div>` : ''}
     </div>`;
   }).join('') + '</div>';
@@ -526,7 +535,7 @@ function boardRows() {
     const s = stats(v);
     const r = m.get(v.owner) || { name: v.salesName, n: 0, clients: 0, rooms: 0, nights: 0, hotel: 0, travel: 0, dinner: 0, cost: 0, order: 0 };
     r.n++; r.clients += num(v.clientCount); r.rooms += s.rooms; r.nights += s.nights;
-    r.hotel += num(v.hotelCost); r.travel += num(v.travelCost); r.dinner += num(v.dinnerCost); r.cost += s.cost; r.order += num(v.orderAmount);
+    r.hotel += s.hotel; r.travel += s.travel; r.dinner += s.dinnerCost; r.cost += s.cost; r.order += num(v.orderAmount);
     m.set(v.owner, r);
   });
   return [...m.values()].sort((a, b) => b.cost - a.cost);
@@ -579,6 +588,8 @@ function field(k, type, opts) {
 function sub(g, i, k, type) {
   const v = (cur[g][i] || {})[k] == null ? '' : cur[g][i][k];
   const a = `data-g="${g}" data-i="${i}" data-k="${k}"`;
+  if (type === 'bst') return `<label class="f">${esc(t(g + '_' + k))}<select class="in" ${a}>${BST.map(o => `<option value="${o}"${(v || 'pending') === o ? ' selected' : ''}>${esc(t('bs_' + o))}</option>`).join('')}</select></label>`;
+  if (type === 'paid') return `<label class="f">${esc(t(g + '_' + k))}<input class="in" ${a} inputmode="decimal" value="${esc(v)}" autocomplete="off"></label>`;
   if (type === 'mode') return `<label class="f">${esc(t(g + '_' + k))}<select class="in" ${a}${locked ? ' disabled' : ''}>${['flight', 'train'].map(o => `<option value="${o}"${v === o ? ' selected' : ''}>${esc(t('tm_' + o))}</option>`).join('')}</select></label>`;
   return `<label class="f">${esc(t(g + '_' + k))}<input class="in" ${a}${type === 'date' ? ' type="date"' : ''} value="${esc(v)}"${locked ? ' readonly' : ''} autocomplete="off"></label>`;
 }
@@ -589,7 +600,7 @@ const GROUPS = {
 function renderGroup(g) {
   const G = GROUPS[g], box = $('g_' + g); if (!box) return;
   box.innerHTML = cur[g].map((it, i) => `<div class="rep"><div class="rep-h"><b>${esc(t(G.label))} ${i + 1}</b>${g === 'rooms' ? `<span class="hint" style="margin:0" data-nights="${i}"></span>` : ''}<span style="flex:1"></span>${locked || cur[g].length < 2 ? '' : `<button type="button" class="linkdel" data-rm="${g}" data-i="${i}">${esc(t('remove'))}</button>`}</div>
-    <div class="grid">${G.fields.map(([k, ty]) => sub(g, i, k, ty)).join('')}</div></div>`).join('') +
+    <div class="grid">${G.fields.map(([k, ty]) => sub(g, i, k, ty)).join('')}</div>${isAdmin() ? `<div class="adminrow"><span class="adtag">${esc(t('adminOnly'))}</span><div class="grid">${sub(g, i, 'bst', 'bst')}${sub(g, i, 'paid', 'paid')}</div></div>` : ''}</div>`).join('') +
     (locked ? '' : `<button type="button" class="btn ghost small addrow" data-add="${g}">${esc(t(G.add))}</button>`);
   if (g === 'rooms') updateNights();
 }
@@ -616,12 +627,13 @@ $('editBody').addEventListener('click', e => {
   const add = e.target.closest('[data-add]');
   if (add) { readForm(); const g = add.dataset.add; cur[g].push(GROUPS[g].blank()); renderGroup(g); return; }
   const rm = e.target.closest('[data-rm]');
-  if (rm) { const g = rm.dataset.rm; cur[g].splice(Number(rm.dataset.i), 1); renderGroup(g); }
+  if (rm) { const g = rm.dataset.rm; cur[g].splice(Number(rm.dataset.i), 1); renderGroup(g); updateCost(); }
 });
 $('editBody').addEventListener('input', e => {
   const el = e.target.closest('[data-g]'); if (!el) return;
   cur[el.dataset.g][Number(el.dataset.i)][el.dataset.k] = el.value;
   if (el.dataset.g === 'rooms' && el.type === 'date') updateNights();
+  if (el.dataset.k === 'paid') updateCost();
 });
 $('editBody').addEventListener('change', e => {
   const el = e.target.closest('[data-g]'); if (!el) return;
@@ -654,11 +666,10 @@ function openEdit(v, keep) {
   <div class="sec" data-x="H"><div class="sh"><h3>${esc(t('s2'))}</h3>${yn('H')}</div><div class="xb"><p class="hint" style="margin:-4px 0 10px">${esc(t('h2'))}</p><div id="g_rooms"></div><p class="hint sumline" id="sumH"></p></div></div>
   <div class="sec" data-x="T"><div class="sh"><h3>${esc(t('s3'))}</h3>${yn('T')}</div><div class="xb"><p class="hint" style="margin:-4px 0 10px">${esc(t('h3'))}</p><div id="g_travels"></div></div></div>
   <div class="sec" data-x="D"><div class="sh"><h3>${esc(t('s4'))}</h3>${yn('D')}</div><div class="xb"><p class="hint" style="margin:-4px 0 10px">${esc(t('h4'))}</p><div class="grid">
-    ${field('dinnerDate', 'date', ro)}${field('dinnerPeople', 'count', ro)}</div></div></div>
+    ${field('dinnerDate', 'date', ro)}${field('dinnerPeople', 'count', ro)}</div>${isAdmin() ? `<div class="adminrow"><span class="adtag">${esc(t('adminOnly'))}</span><div class="grid">${field('dinnerStatus', 'select', { list: BST, p: 'bs', blank: false })}${field('dinnerCost', 'num')}</div></div>` : ''}</div></div>
   <div class="sec"><h3>${esc(t('s5'))}</h3><p class="hint" style="margin:-4px 0 10px">${esc(t('h5'))}</p><div id="rcBox"></div></div>`;
   if (isAdmin()) h += `<div class="sec admin"><h3>${esc(t('s6'))}</h3><p class="hint" style="margin:-4px 0 10px">${esc(t('h6'))}</p><div class="grid">
     ${field('status', 'select', { list: STATUSES, p: 'st', blank: false })}
-    ${field('hotelCost', 'num')}${field('travelCost', 'num')}${field('dinnerCost', 'num')}
     ${field('orderAmount', 'num')}${field('adminNote', 'text', { wide: true })}</div><p class="hint" id="costSum"></p></div>`;
   $('editBody').innerHTML = h;
   $('saveBtn').hidden = locked;
@@ -672,7 +683,8 @@ function readForm() {
 }
 function updateCost() {
   const el = $('costSum'); if (!el) return; readForm();
-  el.innerHTML = `${esc(t('totalCost'))}：<b>${money(stats(cur).cost)}</b>`;
+  const s = stats(cur);
+  el.innerHTML = `${esc(t('sHotel'))} <b>${money(s.hotel)}</b> · ${esc(t('sTravel'))} <b>${money(s.travel)}</b> · ${esc(t('sDinner'))} <b>${money(s.dinnerCost)}</b> · ${esc(t('totalCost'))}：<b>${money(s.cost)}</b>`;
 }
 $('editForm').addEventListener('input', e => { if (e.target.name) updateCost(); });
 
@@ -778,21 +790,21 @@ function exportXlsx() {
   const tr = k => T.zh[k] + ' ' + T.it[k];
   const list = filtered();
   const H = ['来访编号 N.', '推销员 Venditore', '客户公司 Cliente', '大区 Regione', '客户姓名 Nome', '人数 Persone', '到访日期 Arrivo', '看货日期 Showroom', '时段 Fascia', '备注 Note',
-    '房间数 Camere', '间夜 Notti-camera', '出行人数 Viaggiatori', '用餐日期 Data cena', '用餐人数 Coperti',
+    '房间数 Camere', '间夜 Notti-camera', '出行人数 Viaggiatori', '用餐日期 Data cena', '用餐人数 Coperti', '晚餐预订状态 Stato cena',
     '状态 Stato', '酒店实付 Hotel', '交通实付 Viaggio', '晚餐实付 Cena', '费用合计 Totale costi', '下单金额 Ordine', '管理员备注 Nota'];
   const rows = list.map(v => {
     const s = stats(v);
     return [v.id, v.salesName, v.company, v.region, v.clientNames, num(v.clientCount) || '', v.visitFrom, v.sesDate, v.sesSlot ? T.zh['sl_' + v.sesSlot] : '', v.salesNote,
-      s.rooms, s.nights, s.travelers, v.dinnerDate, num(v.dinnerPeople) || '',
-      tr('st_' + (v.status || 'pending')), num(v.hotelCost), num(v.travelCost), num(v.dinnerCost), s.cost, num(v.orderAmount), v.adminNote];
+      s.rooms, s.nights, s.travelers, v.dinnerDate, num(v.dinnerPeople) || '', v.dinnerDate || num(v.dinnerPeople) ? tr('bs_' + (v.dinnerStatus || 'pending')) : '',
+      tr('st_' + (v.status || 'pending')), s.hotel, s.travel, s.dinnerCost, s.cost, num(v.orderAmount), v.adminNote];
   });
   const wb = XLSX.utils.book_new();
   const add = (name, aoa) => { const ws = XLSX.utils.aoa_to_sheet(aoa); ws['!cols'] = aoa[0].map(() => ({ wch: 16 })); XLSX.utils.book_append_sheet(wb, ws, name); };
   add('来访 Visite', [H].concat(rows));
-  add('酒店 Hotel', [['来访编号 N.', '客户公司 Cliente', '房间 Camera', '入住人 Ospite', '证件号码 Documento', '入住 Check-in', '退房 Check-out', '晚数 Notti']]
-    .concat(list.flatMap(v => arr(v.rooms).map((r, i) => [v.id, v.company, i + 1, r.guests, r.idNo, r.checkIn, r.checkOut, days(r.checkIn, r.checkOut)]))));
-  add('交通 Viaggi', [['来访编号 N.', '客户公司 Cliente', '出行方式 Mezzo', '出行人 Viaggiatore', '去程出发地 Andata da', '去程日期 Data andata', '返程出发地 Ritorno da', '返程日期 Data ritorno']]
-    .concat(list.flatMap(v => arr(v.travels).map(r => [v.id, v.company, tr('tm_' + (r.mode || 'flight')), r.name, r.from, r.outDate, r.backFrom, r.backDate]))));
+  add('酒店 Hotel', [['来访编号 N.', '客户公司 Cliente', '房间 Camera', '入住人 Ospite', '证件号码 Documento', '入住 Check-in', '退房 Check-out', '晚数 Notti', '预订状态 Stato', '实付 Pagato']]
+    .concat(list.flatMap(v => arr(v.rooms).map((r, i) => [v.id, v.company, i + 1, r.guests, r.idNo, r.checkIn, r.checkOut, days(r.checkIn, r.checkOut), tr('bs_' + (r.bst || 'pending')), num(r.paid)]))));
+  add('交通 Viaggi', [['来访编号 N.', '客户公司 Cliente', '出行方式 Mezzo', '出行人 Viaggiatore', '去程出发地 Andata da', '去程日期 Data andata', '返程出发地 Ritorno da', '返程日期 Data ritorno', '预订状态 Stato', '实付 Pagato']]
+    .concat(list.flatMap(v => arr(v.travels).map(r => [v.id, v.company, tr('tm_' + (r.mode || 'flight')), r.name, r.from, r.outDate, r.backFrom, r.backDate, tr('bs_' + (r.bst || 'pending')), num(r.paid)]))));
   const b = boardRows();
   add('统计 Riepilogo', [['推销员 Venditore', '来访 Visite', '客户人数 Clienti', '房间 Camere', '间夜 Notti-camera', '酒店 Hotel', '交通 Viaggio', '晚餐 Cena', '费用合计 Totale', '下单金额 Ordini']]
     .concat(b.map(r => [r.name, r.n, r.clients, r.rooms, r.nights, r.hotel, r.travel, r.dinner, r.cost, r.order])));
@@ -817,7 +829,7 @@ const MANUAL = {
     ['登录', ['每个人有自己的访问码，格式像 ABCD-1234，输入后点「进入」。', '推销员只能看到自己填的记录；管理员能看到所有人的。']],
     ['推销员：新增一次来访', ['点右下角「新增来访」。', '客户来访：公司名称（必填）、大区、客户姓名、人数、到访日期、预约来展厅看货的日期和时段，有特殊要求写在备注里。', '酒店：选「需要」，每个房间填入住人姓名、证件号码、入住和退房日期。要几个房间就点「再加一个房间」。', '交通：选「需要」，每位出行人选飞机或火车，填去程出发地和日期、返程出发地和日期。要几个人就点「再加一位出行人」。', '晚餐：选「需要」，填用餐日期和人数。', '可以上传证件照片，然后点「保存」。不用填任何金额。']],
     ['之后怎么跟进', ['新登记的是「待预订」，公司订好后会改成「已预订」。', '已预订以后还能改，改了会变成「有变更待处理」，公司会重新处理。', '「已结束」「已取消」的记录不能再改，需要更正请联系管理员。']],
-    ['管理员后台', ['「来访台账」：看所有来访，按推销员、状态筛选。点开一条可以看客户需要订什么，改预订状态，订好后填酒店、交通、晚餐的实际费用和客户下单金额。', '「费用统计」：每个推销员的来访批次、客户人数、房间、间夜和各项实际费用汇总。', '「访问码」：给每个推销员生成、停用、更换访问码，新增推销员。', '「导出 Excel」：导出来访、酒店明细、交通明细和统计四张表。']],
+    ['管理员后台', ['「来访台账」：看所有来访，按推销员、状态筛选。点开一条可以看客户需要订什么，改预订状态，订好后在每个房间、每位出行人和晚餐下面分别填预订状态和实付金额，系统自动合计；还可以填客户下单金额。', '「费用统计」：每个推销员的来访批次、客户人数、房间、间夜和各项实际费用汇总。', '「访问码」：给每个推销员生成、停用、更换访问码，新增推销员。', '「导出 Excel」：导出来访、酒店明细、交通明细和统计四张表。']],
     ['试用版说明', ['现在是试用版：里面是演示数据，填的内容不会保存，关掉页面就没了。', '试用码：管理员 ADMN-DEMO；推销员 SALE-0001 或 SALE-0002。']]
   ],
   it: [
