@@ -65,7 +65,8 @@ tr:last-child td{border-bottom:0}
 tfoot td{font-weight:600;background:#f1f4ef}
 /* login */
 .login{min-height:100vh;display:grid;place-items:center;padding:16px;background:radial-gradient(120% 80% at 50% 0%,#17463a 0%,var(--deep) 60%,#061713 100%)}
-.login-logo{display:block;width:calc(100% + 44px);max-width:none;height:auto;margin:-26px -22px 4px;border-radius:16px 16px 0 0;background:var(--deep);border-bottom:1px solid var(--gold)}
+.login-band{margin:-26px -22px 4px;padding:14px 0;background:#0b2420;border-bottom:1px solid var(--gold);border-radius:16px 16px 0 0}
+.login-logo{display:block;width:200px;max-width:70%;height:auto;margin:0 auto;-webkit-mask-image:linear-gradient(to right,transparent,#000 5%,#000 95%,transparent),linear-gradient(to bottom,transparent,#000 14%,#000 86%,transparent);-webkit-mask-composite:source-in;mask-image:linear-gradient(to right,transparent,#000 5%,#000 95%,transparent),linear-gradient(to bottom,transparent,#000 14%,#000 86%,transparent);mask-composite:intersect}
 .login-box{background:#fff;border-radius:16px;padding:26px 22px;width:100%;max-width:380px;display:grid;gap:14px;overflow:hidden;box-shadow:0 24px 60px rgba(0,0,0,.35);border:1px solid rgba(184,146,74,.5)}
 .login-box h1{font:600 24px/1.2 var(--serif);margin:0;color:var(--navy)}
 .login-box p{margin:0;color:var(--mute);font-size:13.5px}
@@ -139,7 +140,7 @@ label.f.wide{grid-column:1/-1}
 
 <section class="login" id="login" hidden>
   <form class="login-box" id="loginForm" novalidate>
-    <img class="login-logo" src="logo.jpg" alt="EVENOVA · Christmas · Lights · Decor" width="900" height="399">
+    <div class="login-band"><img class="login-logo" src="logo.jpg" alt="EVENOVA · Christmas · Lights · Decor" width="900" height="399"></div>
     <div style="display:flex;justify-content:space-between;align-items:center">
       <h1 data-t="appTitle"></h1>
       <button type="button" class="btn ghost small" data-lang-toggle></button>
