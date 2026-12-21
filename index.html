@@ -52,7 +52,7 @@ button,input,select,textarea{font:inherit;color:inherit}
 .card .meta{color:var(--mute);font-size:13px;display:flex;gap:12px;flex-wrap:wrap}
 .card .money{display:flex;gap:14px;flex-wrap:wrap;font-size:13px;font-variant-numeric:tabular-nums}
 .pill{font-size:12px;border-radius:999px;padding:2px 9px;white-space:nowrap}
-.p-pending{background:var(--goldbg);color:var(--gold-ink)}.p-changed{background:var(--warnbg);color:var(--warn)}.p-booked{background:var(--okbg);color:var(--ok)}.p-done{background:#eceee9;color:var(--mute)}.p-cancelled{background:var(--badbg);color:var(--bad)}
+.p-pending{background:var(--goldbg);color:var(--gold-ink)}.p-bchanged{background:var(--warnbg);color:var(--warn)}.p-changed{background:var(--warnbg);color:var(--warn)}.p-booked{background:var(--okbg);color:var(--ok)}.p-done{background:#eceee9;color:var(--mute)}.p-cancelled{background:var(--badbg);color:var(--bad)}
 .p-none{background:#eceee9;color:var(--mute)}.p-uploaded{background:var(--infobg);color:var(--info)}.p-ok{background:var(--okbg);color:var(--ok)}.p-missing{background:var(--warnbg);color:var(--warn)}
 .over,.calc b.over,.sum b.over,.stat b.over{color:var(--bad)}
 .empty{text-align:center;color:var(--mute);padding:40px 10px}
@@ -78,6 +78,16 @@ tfoot td{font-weight:600;background:#f1f4ef}
 dialog{border:0;border-radius:16px;padding:0;width:min(760px,100vw - 16px);max-height:calc(100vh - 16px);background:var(--bg)}
 dialog::backdrop{background:rgba(6,23,19,.55)}
 .dlg{display:flex;flex-direction:column;max-height:calc(100vh - 16px)}
+dialog{max-height:calc(100dvh - 16px)}.dlg{max-height:calc(100dvh - 16px)}
+.dlg-h .hsave{display:none}
+@media (max-width:640px){
+  dialog#edit{width:100%;max-width:100%;height:100%;max-height:none;margin:0;border-radius:0}
+  #edit .dlg{height:100vh;height:100dvh;max-height:none}
+  #edit .dlg-h{padding-top:calc(10px + env(safe-area-inset-top));position:sticky;top:0;z-index:2}
+  #edit .dlg-h .hsave{display:inline-block}
+  #edit .dlg-b{-webkit-overflow-scrolling:touch;padding-bottom:24px}
+  #edit .dlg-f{padding-bottom:calc(14px + env(safe-area-inset-bottom))}
+}
 .dlg-h{display:flex;align-items:center;gap:10px;padding:14px 16px;background:#fff;border-bottom:1px solid var(--line);box-shadow:inset 0 3px 0 var(--gold)}
 .dlg-h h2{margin:0;font:600 21px/1.2 var(--serif);color:var(--navy);flex:1}
 .x{border:0;background:none;font-size:26px;line-height:1;cursor:pointer;color:var(--mute)}
@@ -134,6 +144,22 @@ label.f.wide{grid-column:1/-1}
 .card .bk{color:var(--ink)}
 .sec.admin{border-color:#e2d3ad;background:#fdfaf2}
 @media (prefers-reduced-motion:reduce){*{transition:none!important}}
+.in.miss{border-color:var(--bad);background:#fff7f6}
+.missbox{background:var(--badbg);color:var(--bad);border-radius:10px;padding:10px 12px;font-size:13.5px}
+.missbox ul{margin:6px 0 0;padding-left:18px;display:grid;gap:2px}
+.idrow{display:flex;align-items:center;gap:8px;flex-wrap:wrap;padding:8px 0;border-bottom:1px solid var(--line)}
+.idrow:last-child{border-bottom:0}.idrow .nm{font-weight:600;min-width:120px}
+.idok{color:var(--ok);font-size:12.5px}.idno{color:var(--bad);font-size:12.5px}
+.leg{grid-column:1/-1;font-size:12.5px;font-weight:600;color:var(--navy);margin-top:2px;border-top:1px dashed var(--line);padding-top:8px}
+.chg{background:var(--warnbg);color:var(--warn);border-radius:8px;padding:7px 10px;font-size:12.5px;margin-bottom:8px}
+.chg ul{margin:4px 0 0;padding-left:18px}
+.rep.changed{border-color:#e7b866;background:#fffaf0}
+.lself{background:#efe8fb;color:#6b3fb8}
+.pkday{margin:16px 0 8px;font:600 18px/1.2 var(--serif);color:var(--navy)}
+.pk td,.pk th{text-align:left;white-space:normal}
+.pk .tm{font-weight:600;font-variant-numeric:tabular-nums;white-space:nowrap}
+.pk .ty{font-size:12px;border-radius:6px;padding:1px 7px;white-space:nowrap}
+.ty-a{background:var(--okbg);color:var(--ok)}.ty-d{background:var(--infobg);color:var(--info)}
 </style>
 </head>
 <body>
@@ -172,7 +198,7 @@ label.f.wide{grid-column:1/-1}
 </div>
 
 <dialog id="edit"><form class="dlg" id="editForm" novalidate>
-  <div class="dlg-h"><h2 id="editTitle"></h2><button type="button" class="x" data-close aria-label="close">×</button></div>
+  <div class="dlg-h"><h2 id="editTitle"></h2><button class="btn small hsave" type="submit" data-t="save"></button><button type="button" class="x" data-close aria-label="close">×</button></div>
   <div class="dlg-b" id="editBody"></div>
   <div class="dlg-f">
     <button class="btn" type="submit" id="saveBtn" data-t="save"></button>
@@ -227,8 +253,8 @@ const T = {
     search: '搜索客户、编号、推销员、入住人…', searchSales: '搜索客户名称或姓名…', allSales: '全部推销员', allStatus: '全部状态', exportXlsx: '导出 Excel',
     nVisits: '来访批次', none: '还没有记录。点右下角「新增来访」开始填写。', noMatch: '没有符合条件的记录。',
     manual: '使用说明', manualShort: '说明', loggedAs: '当前登录', demoTag: '测试账号', yes: '需要', no: '不需要', persons: '人', andOthers: '等', lblClient: '客户', lblSales: '推销员',
-    h1: '客户是谁、几个人、哪天到，约哪天来展厅看货（方便展厅安排接待）。', h2: '需要公司订酒店的，每个房间选房型、住几个人，填每位入住人的姓名，再填入住和退房日期。一个客户要几个房间就加几个。证件照片可以在下面「附件」里上传。', h3: '需要公司订机票或火车票的，每位出行人填去程和返程的出发地、日期和预计出发时间。', h4: '需要公司订晚餐的，填日期、几个人、是不是团体用餐；团体用餐再填集团名称。', h5: '可以上传证件照片，方便公司订票订房。', h6: '只有管理员能看到和修改这一栏。每个房间、每位出行人和晚餐的预订状态、实付金额，在上面各自的信息下面填，这里自动合计。',
-    guideTitle: '怎么用（3 步）', guide: ['点右下角「新增来访」，填客户是谁、哪天到。', '依次填需要公司订的酒店、机票火车票和餐厅，不需要的就选「不需要」。', '保存。公司会按你填的去订，费用由公司直接付。之后有变化再打开这条改。'],
+    h1: '客户是谁、几个人、哪天到，约哪天来展厅看货（方便展厅安排接待）。', h2: '需要公司订酒店的，每个房间选房型、住几个人，填每位入住人的姓名，再填入住和退房日期。一个客户要几个房间就加几个。证件照片可以在下面「附件」里上传。', h3: '需要公司订机票或火车票的，每位出行人先选「往返 / 只要去程 / 只要返程」，再填出发地、日期和大概几点出发。', h4: '需要公司订晚餐的，填日期、几个人、是不是团体用餐；团体用餐再填集团名称。', h5: '每位订房或订票的人都要传一张证件照片（拍照就行），没传齐不能保存。', h6: '只有管理员能看到和修改这一栏。每个房间、每位出行人和晚餐的预订状态、实付金额，在上面各自的信息下面填，这里自动合计。',
+    guideTitle: '怎么用（3 步）', guide: ['点右下角「新增来访」，填客户公司信息和哪天到。所有项目都要填，红框就是没填的。', '依次填需要公司订的酒店、机票火车票和餐厅，不需要的就选「不需要」；每位订房订票的人传一张证件照。', '保存。公司会按你填的去订。之后行程有变化，打开这条直接改，公司会看到你改了什么并重新预订。自己陪客户要住酒店，点「推销员自用酒店」。'],
     myCount: '我登记的来访', myPending: '等公司预订', myBooked: '已预订',
     aClients: '来访客户人数', aPending: '待处理', aCost: '实际费用合计', aOrder: '客户下单合计',
     newVisit: '新增来访', editVisit: '来访',
@@ -253,6 +279,16 @@ const T = {
     confirmDel: '确定删除这条来访？附件也会一起删除。', confirmLogout: '退出？下次要重新输入访问码。', confirmRegen: '给这个人换新码？旧码会立刻失效。',
     saved: '已保存', deleted: '已删除', uploaded: '已上传',
     e_unauthorized: '访问码无效或已停用。', e_setup: '后台还没初始化：请在 Apps Script 里运行 setup。', e_not_found: '这条记录已经不存在了。', e_invalid: '有内容没填对，客户公司名称必填。', e_dates: '退房日期不能早于入住日期，返程日期不能早于去程日期。', e_busy: '服务器忙，请稍后再试。', e_network: '网络连接有问题，请重试。', e_server_error: '服务器出错，请重试。', e_locked: '已结束或已取消的记录不能修改。', e_too_big: '文件太大（最多 8 MB）。',
+    piva: 'Partita IVA / 税号（海外客户填当地税号）', address: '发货地址', sdi: 'Codice SDI（海外客户可以不填）', email: '客户邮箱', phone: '客户联系电话', estero: '海外 Estero',
+    hotelNote: '酒店备注 / 特殊要求', travelNote: '交通备注 / 特殊要求', mealNote: '晚餐备注 / 特殊要求', optional: '（选填）',
+    travels_trip: '行程', trip_rt: '往返', trip_out: '只要去程（来米兰）', trip_back: '只要返程（离开米兰）', legOut: '去程：来米兰', legBack: '返程：离开米兰',
+    travels_outNo: '去程航班号 / 车次', travels_outArr: '去程抵达时间', travels_outPlace: '抵达机场 / 车站', travels_backNo: '返程航班号 / 车次', travels_backDep: '返程出发时间', travels_backPlace: '返程出发机场 / 车站',
+    bs_changed: '有变更，需重订', chgTitle: '推销员改了这一项，需要重新预订：', chgLogTitle: '推销员的修改记录', chgDel: '删掉了（之前已预订，记得取消）', chgAdd: '新加的', chgBy: '修改人',
+    idTitle: '证件照片（每位订房或订票的人一张，必传）', idNone: '先在上面填好入住人或出行人的姓名，这里会列出需要传证件照的人。', idOk: '已传', idMissing: '还没传', upIdOther: '其他证件',
+    missTitle: '还有 {n} 项没填，填好才能保存：', missId: '{name} 的证件照片', e_email: '客户邮箱格式不对', e_required: '还有必填项没填',
+    selfBtn: '+ 推销员自用酒店', selfNew: '推销员自用酒店', selfEdit: '自用酒店', selfName: '推销员姓名', lblSelf: '自用酒店', s1self: '一、推销员', h1self: '陪客户点货时推销员自己住的酒店，只需要填房间和入住信息。',
+    tabPickup: '接送安排', pkArr: '接', pkDep: '送', pkTime: '时间', pkType: '接 / 送', pkPlace: '机场 / 车站', pkWho: '客户', pkNo: '航班 / 车次', pkClient: '客户公司', pkSales: '推销员', pkHotel: '酒店', pkPhone: '电话', pkPast: '也显示已经过去的', pkNone: '还没有已预订的机票或火车票。', pkNoTime: '时间未填',
+    pkHint: '这里自动列出所有已预订的机票和火车票：来米兰的是「接」，离开米兰的是「送」。抵达时间、机场或车站、航班号在每位出行人的管理员栏里填；同一天、同一时间、同一地点的人排在一起，方便安排一辆车。',
     synced: '已同步', offline: '离线，重试中…', loading: '加载中…'
   },
   it: {
@@ -264,8 +300,8 @@ const T = {
     search: 'Cerca cliente, numero, venditore, ospite…', searchSales: 'Cerca cliente…', allSales: 'Tutti i venditori', allStatus: 'Tutti gli stati', exportXlsx: 'Esporta Excel',
     nVisits: 'visite', none: 'Nessuna visita. Tocca «Nuova visita» per iniziare.', noMatch: 'Nessun risultato.',
     manual: 'Istruzioni', manualShort: 'Aiuto', loggedAs: 'Accesso come', demoTag: 'account di prova', yes: 'Serve', no: 'Non serve', persons: 'pers.', andOthers: '+', lblClient: 'Cliente', lblSales: 'Venditore',
-    h1: 'Chi è il cliente, quante persone, quando arriva e quando viene in showroom.', h2: 'Se l’azienda deve prenotare l’hotel: per ogni camera tipo e numero di persone, nome di ogni ospite, check-in e check-out. Aggiungi tutte le camere necessarie. Le foto dei documenti si caricano in «Allegati».', h3: 'Se l’azienda deve prenotare aereo o treno: per ogni viaggiatore partenza, data e ora prevista di andata e di ritorno.', h4: 'Se l’azienda deve prenotare la cena: data, persone e se è una cena di gruppo; per i gruppi indica anche il nome del gruppo.', h5: 'Puoi caricare la foto dei documenti per le prenotazioni.', h6: 'Visibile e modificabile solo dall’amministratore. Stato e importo pagato di ogni camera, viaggiatore e cena si inseriscono sotto ciascuno; qui il totale.',
-    guideTitle: 'Come si usa (3 passi)', guide: ['Tocca «Nuova visita» e indica cliente e data di arrivo.', 'Compila hotel, aereo/treno e cena che l’azienda deve prenotare; scegli «Non serve» per quello che non serve.', 'Salva. L’azienda prenota e paga direttamente. Se cambia qualcosa, riapri la visita e correggi.'],
+    h1: 'Chi è il cliente, quante persone, quando arriva e quando viene in showroom.', h2: 'Se l’azienda deve prenotare l’hotel: per ogni camera tipo e numero di persone, nome di ogni ospite, check-in e check-out. Aggiungi tutte le camere necessarie. Le foto dei documenti si caricano in «Allegati».', h3: 'Se l’azienda deve prenotare aereo o treno: per ogni viaggiatore scegli andata e ritorno, solo andata o solo ritorno, poi partenza, data e ora indicativa.', h4: 'Se l’azienda deve prenotare la cena: data, persone e se è una cena di gruppo; per i gruppi indica anche il nome del gruppo.', h5: 'Per ogni persona con hotel o biglietto serve una foto del documento (basta una foto): senza non si può salvare.', h6: 'Visibile e modificabile solo dall’amministratore. Stato e importo pagato di ogni camera, viaggiatore e cena si inseriscono sotto ciascuno; qui il totale.',
+    guideTitle: 'Come si usa (3 passi)', guide: ['Tocca «Nuova visita» e inserisci i dati del cliente e la data di arrivo. Tutti i campi sono obbligatori: quelli in rosso mancano.', 'Compila hotel, aereo/treno e cena da prenotare («Non serve» se non servono) e carica una foto del documento per ogni persona.', 'Salva. Se il programma cambia, riapri la visita e correggi: l’azienda vede cosa è cambiato e riprenota. Per il tuo hotel usa «Hotel per il venditore».'],
     myCount: 'Visite registrate', myPending: 'Da prenotare', myBooked: 'Prenotate',
     aClients: 'Clienti in visita', aPending: 'Da gestire', aCost: 'Costi reali totali', aOrder: 'Ordini clienti',
     newVisit: 'Nuova visita', editVisit: 'Visita',
@@ -290,6 +326,16 @@ const T = {
     confirmDel: 'Eliminare questa visita? Anche gli allegati verranno eliminati.', confirmLogout: 'Uscire? Dovrai reinserire il codice.', confirmRegen: 'Generare un nuovo codice? Quello attuale smetterà di funzionare.',
     saved: 'Salvato', deleted: 'Eliminato', uploaded: 'Caricato',
     e_unauthorized: 'Codice non valido o disattivato.', e_setup: 'Backend non inizializzato: esegui setup in Apps Script.', e_not_found: 'Questa visita non esiste più.', e_invalid: 'Alcuni dati non sono validi; la ragione sociale è obbligatoria.', e_dates: 'Il check-out non può precedere il check-in, né il ritorno l’andata.', e_busy: 'Server occupato, riprova.', e_network: 'Connessione assente, riprova.', e_server_error: 'Errore del server, riprova.', e_locked: 'Le visite concluse o annullate non si possono modificare.', e_too_big: 'File troppo grande (max 8 MB).',
+    piva: 'Partita IVA / codice fiscale estero', address: 'Indirizzo di consegna', sdi: 'Codice SDI (facoltativo per clienti esteri)', email: 'Email cliente', phone: 'Telefono cliente', estero: 'Estero',
+    hotelNote: 'Note / richieste hotel', travelNote: 'Note / richieste viaggio', mealNote: 'Note / richieste cena', optional: '(facoltativo)',
+    travels_trip: 'Tratta', trip_rt: 'Andata e ritorno', trip_out: 'Solo andata (verso Milano)', trip_back: 'Solo ritorno (da Milano)', legOut: 'Andata: verso Milano', legBack: 'Ritorno: da Milano',
+    travels_outNo: 'Andata: volo / treno n.', travels_outArr: 'Andata: ora di arrivo', travels_outPlace: 'Arrivo a (aeroporto / stazione)', travels_backNo: 'Ritorno: volo / treno n.', travels_backDep: 'Ritorno: ora di partenza', travels_backPlace: 'Partenza da (aeroporto / stazione)',
+    bs_changed: 'Modificato, da riprenotare', chgTitle: 'Il venditore ha modificato questa voce, da riprenotare:', chgLogTitle: 'Modifiche del venditore', chgDel: 'eliminato (era già prenotato: ricordati di annullare)', chgAdd: 'aggiunto', chgBy: 'da',
+    idTitle: 'Foto documento (una per ogni persona con hotel o biglietto, obbligatoria)', idNone: 'Inserisci prima i nomi di ospiti e viaggiatori: qui comparirà l’elenco.', idOk: 'caricata', idMissing: 'mancante', upIdOther: 'Altri documenti',
+    missTitle: 'Mancano {n} dati obbligatori:', missId: 'Foto documento di {name}', e_email: 'Email del cliente non valida', e_required: 'Mancano dati obbligatori',
+    selfBtn: '+ Hotel per il venditore', selfNew: 'Hotel per il venditore', selfEdit: 'Hotel venditore', selfName: 'Nome venditore', lblSelf: 'Hotel venditore', s1self: '1. Venditore', h1self: 'Hotel per il venditore che accompagna i clienti in showroom: basta indicare camera e date.',
+    tabPickup: 'Transfer', pkArr: 'Arrivo', pkDep: 'Partenza', pkTime: 'Ora', pkType: 'Tipo', pkPlace: 'Aeroporto / stazione', pkWho: 'Clienti', pkNo: 'Volo / treno', pkClient: 'Azienda', pkSales: 'Venditore', pkHotel: 'Hotel', pkPhone: 'Telefono', pkPast: 'mostra anche i giorni passati', pkNone: 'Nessun volo o treno prenotato.', pkNoTime: 'ora mancante',
+    pkHint: 'Elenco automatico di voli e treni prenotati: «Arrivo» verso Milano, «Partenza» da Milano. Ora, aeroporto/stazione e numero si inseriscono nella parte amministratore di ogni viaggiatore; chi arriva lo stesso giorno, alla stessa ora e nello stesso posto è raggruppato per un’unica auto.',
     synced: 'Aggiornato', offline: 'Offline, riprovo…', loading: 'Caricamento…'
   }
 };
@@ -309,7 +355,10 @@ document.addEventListener('click', e => {
   if (e.target.closest('[data-lang-toggle]')) { lang = lang === 'zh' ? 'it' : 'zh'; store.set(LANG_KEY, lang); applyStatic(); if (me) render(); if ($('edit').open && cur) { readForm(); openEdit(cur, true); } }
 });
 
-const REGIONS = ['Piemonte', 'Valle d\'Aosta', 'Lombardia', 'Trentino-Alto Adige', 'Veneto', 'Friuli-Venezia Giulia', 'Liguria', 'Emilia-Romagna', 'Toscana', 'Umbria', 'Marche', 'Lazio', 'Abruzzo', 'Molise', 'Campania', 'Puglia', 'Basilicata', 'Calabria', 'Sicilia', 'Sardegna'];
+const REGIONS = ['Piemonte', 'Valle d\'Aosta', 'Lombardia', 'Trentino-Alto Adige', 'Veneto', 'Friuli-Venezia Giulia', 'Liguria', 'Emilia-Romagna', 'Toscana', 'Umbria', 'Marche', 'Lazio', 'Abruzzo', 'Molise', 'Campania', 'Puglia', 'Basilicata', 'Calabria', 'Sicilia', 'Sardegna', 'Estero'];
+const rid = () => Math.random().toString(36).slice(2, 12);
+const normRef = s => String(s || '').trim().replace(/\s+/g, ' ').toLowerCase();
+const PLACES = ['Milano Linate (LIN)', 'Milano Malpensa (MXP)', 'Bergamo Orio al Serio (BGY)', 'Milano Centrale', 'Milano Porta Garibaldi', 'Milano Rogoredo', 'Rho Fiera Milano'];
 
 /* ---------- 统计 ---------- */
 const days = (a, b) => (a && b) ? Math.max(0, Math.round((new Date(b) - new Date(a)) / 864e5)) : 0;
@@ -366,9 +415,9 @@ const demo = (() => {
   let seq = 3;
   return { users, visits, receipts: [], next: () => '202701-' + String(++seq).padStart(3, '0') };
 })();
-const SALES_FIELDS = ['company', 'region', 'clientNames', 'clientCount', 'visitFrom', 'sesDate', 'sesSlot', 'salesNote', 'rooms', 'travels', 'meals', 'dinnerDate', 'dinnerPeople'];
+const SALES_FIELDS = ['kind', 'company', 'region', 'clientNames', 'clientCount', 'visitFrom', 'sesDate', 'sesSlot', 'salesNote', 'rooms', 'travels', 'meals', 'dinnerDate', 'dinnerPeople', 'piva', 'address', 'sdi', 'email', 'phone', 'hotelNote', 'travelNote', 'mealNote'];
 const ADMIN_FIELDS = ['status', 'dinnerStatus', 'dinnerCost', 'dinnerDetail', 'orderAmount', 'adminNote'];
-const BST = ['pending', 'booked', 'cancelled'];
+const BST = ['pending', 'booked', 'changed', 'cancelled'];
 const LOCKED = ['done', 'cancelled'];
 async function demoApi(action, p) {
   await new Promise(r => setTimeout(r, 150));
@@ -383,14 +432,15 @@ async function demoApi(action, p) {
     case 'save': {
       const inp = p.visit; let v;
       if (inp.id) { v = demo.visits.find(x => x.id === inp.id); if (!v) throw new Error('not_found'); if (!admin && v.owner !== u.code) throw new Error('unauthorized'); if (!admin && LOCKED.includes(v.status)) throw new Error('locked'); }
-      else { v = { id: demo.next(), owner: u.code, salesName: u.name, status: 'pending' }; demo.visits.push(v); }
-      (admin ? SALES_FIELDS.concat(ADMIN_FIELDS) : SALES_FIELDS).forEach(k => { if (inp[k] !== undefined) v[k] = inp[k]; });
+      else { v = { id: demo.next(), owner: u.code, salesName: u.name, status: 'pending', kind: inp.kind === 'self' ? 'self' : 'client' }; demo.visits.push(v); }
+      (admin ? SALES_FIELDS.concat(ADMIN_FIELDS) : SALES_FIELDS).forEach(k => { if (inp[k] !== undefined && k !== 'kind') v[k] = JSON.parse(JSON.stringify(inp[k])); });
+      ['rooms', 'travels', 'meals'].forEach(g => (v[g] || []).forEach(o => { if (!o.uid) o.uid = rid(); }));
       if (!admin && inp.id && v.status === 'booked') v.status = 'changed';
-      if (!v.company) { if (!inp.id) demo.visits.pop(); throw new Error('invalid'); }
+      if (!v.company && v.kind !== 'self') { if (!inp.id) demo.visits.pop(); throw new Error('invalid'); }
       return { ok: true, visit: clone(v) };
     }
     case 'delete': { const i = demo.visits.findIndex(x => x.id === p.id); if (i < 0) throw new Error('not_found'); if (!admin && (demo.visits[i].owner !== u.code || LOCKED.includes(demo.visits[i].status))) throw new Error('locked'); demo.visits.splice(i, 1); return { ok: true }; }
-    case 'upload': { const r = { id: 'r' + Date.now() + Math.random(), visitId: p.visitId, category: p.category, name: p.name, mime: p.mime, data: p.data, uploadedAt: new Date().toISOString() }; demo.receipts.push(r); const c = clone(r); delete c.data; return { ok: true, receipt: c }; }
+    case 'upload': { const r = { id: 'r' + Date.now() + Math.random(), visitId: p.visitId, category: p.category, ref: p.ref || '', name: p.name, mime: p.mime, data: p.data, uploadedAt: new Date().toISOString() }; demo.receipts.push(r); const c = clone(r); delete c.data; return { ok: true, receipt: c }; }
     case 'file': { const r = demo.receipts.find(x => x.id === p.id); if (!r) throw new Error('not_found'); return { ok: true, file: { name: r.name, mime: r.mime, data: r.data } }; }
     case 'deleteReceipt': { const i = demo.receipts.findIndex(x => x.id === p.id); if (i >= 0) demo.receipts.splice(i, 1); return { ok: true }; }
     case 'users': if (!admin) throw new Error('unauthorized'); return { ok: true, users: clone(demo.users) };
@@ -458,12 +508,13 @@ function render() {
   if (!me) return;
   applyStatic();
   $('who').textContent = t('loggedAs') + '：' + t(isAdmin() ? 'admin' : 'sales') + ' · ' + me.name + (DEMO ? '（' + t('demoTag') + '）' : '');
-  const tabs = isAdmin() ? [['visits', 'tabVisits'], ['board', 'tabBoard'], ['settings', 'tabSettings']] : [];
+  const tabs = isAdmin() ? [['visits', 'tabVisits'], ['pickup', 'tabPickup'], ['board', 'tabBoard'], ['settings', 'tabSettings']] : [];
   $('tabs').innerHTML = tabs.map(([k, l]) => `<button type="button" class="tab${tab === k ? ' on' : ''}" data-tab="${k}">${esc(t(l))}</button>`).join('');
   $('tabs').hidden = !tabs.length;
   $('addBtn').hidden = tab !== 'visits';
   if (tab === 'visits') renderVisits();
   else if (tab === 'board') renderBoard();
+  else if (tab === 'pickup') renderPickup();
   else renderSettings();
 }
 $('tabs').addEventListener('click', e => { const b = e.target.closest('[data-tab]'); if (!b) return; tab = b.dataset.tab; render(); if (tab === 'settings') loadUsers(); });
@@ -482,6 +533,7 @@ function renderVisits() {
   if (isAdmin()) h += `<select id="fSales"><option value="">${esc(t('allSales'))}</option>${owners.map(([c, nm]) => `<option value="${esc(c)}"${fSales === c ? ' selected' : ''}>${esc(nm)}</option>`).join('')}</select>`;
   h += `<select id="fStatus"><option value="">${esc(t('allStatus'))}</option>${STATUSES.map(s => `<option value="${s}"${fStatus === s ? ' selected' : ''}>${esc(t('st_' + s))}</option>`).join('')}</select>`;
   if (isAdmin()) h += `<button class="btn ghost" type="button" id="exportBtn">${esc(t('exportXlsx'))}</button>`;
+  h += `<button class="btn ghost" type="button" id="selfBtn">${esc(t('selfBtn'))}</button>`;
   h += `</div>`;
   if (isAdmin()) {
     const tot = list.reduce((a, v) => { a.clients += num(v.clientCount); a.cost += stats(v).cost; a.order += num(v.orderAmount); if (['pending', 'changed'].includes(v.status || 'pending')) a.todo++; return a; }, { clients: 0, cost: 0, order: 0, todo: 0 });
@@ -503,7 +555,7 @@ function renderVisits() {
     const s = stats(v), nr = receipts.filter(r => r.visitId === v.id).length;
     const need = [s.rooms ? `🏨 ${s.rooms} ${esc(t('nRooms'))} · ${s.nights} ${esc(t('nNights'))}` : '', s.travelers ? `✈️ ${s.travelers} ${esc(t('nTravelers'))}` : '', s.dinner ? `🍽 ${s.dinner} ${esc(t('nDinner'))}` : ''].filter(Boolean);
     return `<div class="card" data-id="${esc(v.id)}" tabindex="0" role="button">
-      <div class="l1"><span class="co"><span class="lbl lc">${esc(t('lblClient'))}</span>${esc(v.company || '—')}${v.clientNames || v.clientCount ? `<span class="sub"> · ${esc(v.clientNames || '')}${num(v.clientCount) > 1 ? ' ' + esc(t('andOthers')) + ' ' + num(v.clientCount) + ' ' + esc(t('persons')) : num(v.clientCount) === 1 ? ' (1 ' + esc(t('persons')) + ')' : ''}</span>` : ''}</span>${pill(v.status)}</div>
+      <div class="l1"><span class="co">${v.kind === 'self' ? `<span class="lbl lself">${esc(t('lblSelf'))}</span>${esc(v.clientNames || v.salesName || '—')}` : `<span class="lbl lc">${esc(t('lblClient'))}</span>${esc(v.company || '—')}`}${v.kind !== 'self' && (v.clientNames || v.clientCount) ? `<span class="sub"> · ${esc(v.clientNames || '')}${num(v.clientCount) > 1 ? ' ' + esc(t('andOthers')) + ' ' + num(v.clientCount) + ' ' + esc(t('persons')) : num(v.clientCount) === 1 ? ' (1 ' + esc(t('persons')) + ')' : ''}</span>` : ''}</span>${pill(v.status)}</div>
       ${isAdmin() ? `<div class="sp"><span class="lbl ls">${esc(t('lblSales'))}</span>${esc(v.salesName)}</div>` : ''}
       <div class="meta"><span>📅 ${esc(v.visitFrom || '—')}</span>${v.sesDate ? `<span>🏛 ${esc(v.sesDate)}${v.sesSlot ? ' ' + esc(t('sl_' + v.sesSlot)) : ''}</span>` : ''}${nr ? `<span>📎 ${nr}</span>` : ''}<span>${esc(v.id)}</span></div>
       ${need.length ? `<div class="meta need">${need.map(x => `<span>${x}</span>`).join('')}</div>` : ''}
@@ -516,6 +568,7 @@ function renderVisits() {
   if ($('fSales')) $('fSales').addEventListener('change', e => { fSales = e.target.value; renderVisits(); });
   $('fStatus').addEventListener('change', e => { fStatus = e.target.value; renderVisits(); });
   if ($('exportBtn')) $('exportBtn').addEventListener('click', exportXlsx);
+  $('selfBtn').addEventListener('click', () => openEdit(null, false, 'self'));
 }
 $('view').addEventListener('click', e => { const c = e.target.closest('.card[data-id]'); if (c) openEdit(visits.find(v => v.id === c.dataset.id)); });
 $('view').addEventListener('keydown', e => { if (e.key === 'Enter') { const c = e.target.closest('.card[data-id]'); if (c) openEdit(visits.find(v => v.id === c.dataset.id)); } });
@@ -544,6 +597,38 @@ function renderBoard() {
   $('exportBtn').addEventListener('click', exportXlsx);
 }
 
+let pkPast = false;
+/* 接送清单：已预订的机票 / 火车票，来米兰的「接」、离开米兰的「送」，同一天同一时间同一地点的人放在一起 */
+function pickupRows(all) {
+  const today = new Date(); const td = today.getFullYear() + '-' + String(today.getMonth() + 1).padStart(2, '0') + '-' + String(today.getDate()).padStart(2, '0');
+  const rows = [];
+  visits.filter(v => v.status !== 'cancelled' && v.kind !== 'self').forEach(v => {
+    const hotel = arr(v.rooms).map(r => r.detail).filter(Boolean)[0] || '';
+    arr(v.travels).filter(r => r.bst === 'booked' || r.bst === 'changed').forEach(r => {
+      const tr = r.trip || 'rt';
+      if (tr !== 'back' && r.outDate) rows.push({ type: 'a', date: r.outDate, time: r.outArr || '', plan: r.outTime || '', place: r.outPlace || '', no: r.outNo || '', name: r.name, mode: r.mode, v, hotel, changed: r.bst === 'changed' });
+      if (tr !== 'out' && r.backDate) rows.push({ type: 'd', date: r.backDate, time: r.backDep || '', plan: r.backTime || '', place: r.backPlace || '', no: r.backNo || '', name: r.name, mode: r.mode, v, hotel, changed: r.bst === 'changed' });
+    });
+  });
+  const keep = rows.filter(r => all || r.date >= td);
+  const groups = new Map();
+  keep.forEach(r => { const k = [r.date, r.type, r.time || r.plan, r.place, r.no].join('|'); const g = groups.get(k) || Object.assign({}, r, { names: [], clients: new Set(), sales: new Set(), hotels: new Set(), phones: new Set(), changed: false }); g.names.push(r.name); g.clients.add(r.v.company); g.sales.add(r.v.salesName); if (r.hotel) g.hotels.add(r.hotel); if (r.v.phone) g.phones.add(r.v.phone); g.changed = g.changed || r.changed; groups.set(k, g); });
+  return [...groups.values()].sort((a, b) => (a.date + (a.time || a.plan || '99') + a.type).localeCompare(b.date + (b.time || b.plan || '99') + b.type));
+}
+function renderPickup() {
+  const list = pickupRows(pkPast);
+  let h = `<div class="toolbar"><label style="display:flex;gap:6px;align-items:center;font-size:13.5px;white-space:nowrap"><input type="checkbox" id="pkPast"${pkPast ? ' checked' : ''}> ${esc(t('pkPast'))}</label><span style="flex:1"></span><button class="btn ghost" type="button" id="exportBtn">${esc(t('exportXlsx'))}</button></div><p class="hint" style="margin:0 0 10px">${esc(t('pkHint'))}</p>`;
+  if (!list.length) h += `<div class="empty">${esc(t('pkNone'))}</div>`;
+  const days = [...new Set(list.map(r => r.date))];
+  days.forEach(d => {
+    h += `<h3 class="pkday">${esc(d)}</h3><div class="tablewrap"><table class="pk"><thead><tr><th>${esc(t('pkTime'))}</th><th>${esc(t('pkType'))}</th><th>${esc(t('pkPlace'))}</th><th>${esc(t('pkNo'))}</th><th>${esc(t('pkWho'))}</th><th>${esc(t('pkClient'))}</th><th>${esc(t('pkHotel'))}</th><th>${esc(t('pkPhone'))}</th><th>${esc(t('pkSales'))}</th></tr></thead><tbody>
+    ${list.filter(r => r.date === d).map(r => `<tr${r.changed ? ' style="background:#fffaf0"' : ''}><td class="tm">${esc(r.time || (r.plan ? '~' + r.plan : t('pkNoTime')))}</td><td><span class="ty ${r.type === 'a' ? 'ty-a' : 'ty-d'}">${esc(t(r.type === 'a' ? 'pkArr' : 'pkDep'))}</span> ${esc(t('tm_' + (r.mode || 'flight')))}</td><td>${esc(r.place || '—')}</td><td>${esc(r.no || '—')}</td><td>${esc(r.names.join('、'))} (${r.names.length})${r.changed ? ' ⚠' : ''}</td><td>${esc([...r.clients].join('、'))}</td><td>${esc([...r.hotels].join('、') || '—')}</td><td>${esc([...r.phones].join('、') || '—')}</td><td>${esc([...r.sales].join('、'))}</td></tr>`).join('')}</tbody></table></div>`;
+  });
+  $('view').innerHTML = h;
+  $('pkPast').addEventListener('change', e => { pkPast = e.target.checked; renderPickup(); });
+  $('exportBtn').addEventListener('click', exportXlsx);
+}
+
 function renderSettings() {
   $('view').innerHTML = `<div class="sec"><h3>${esc(t('codes'))}</h3><p class="hint" style="margin:0 0 10px">${esc(t('codesNote'))}</p>
     <div class="tablewrap users"><table><thead><tr><th>${esc(t('uCode'))}</th><th style="text-align:left">${esc(t('uName'))}</th><th style="text-align:left">${esc(t('uRegion'))}</th><th>${esc(t('uRole'))}</th><th>${esc(t('uActive'))}</th><th></th></tr></thead><tbody>
@@ -569,11 +654,11 @@ let cur = null, pendingFiles = [], locked = false, xOpen = {};
 function field(k, type, opts) {
   const v = cur[k] == null ? '' : cur[k];
   const ro = opts && opts.ro;
-  if (type === 'region') return `<label class="f">${esc(t(k))}<select class="in" name="${k}"${ro ? ' disabled' : ''}><option value="">${esc(t('choose'))}</option>${REGIONS.map(z => `<option value="${esc(z)}"${v === z ? ' selected' : ''}>${esc(z)}</option>`).join('')}${v && !REGIONS.includes(v) ? `<option value="${esc(v)}" selected>${esc(v)}</option>` : ''}</select></label>`;
+  if (type === 'region') return `<label class="f">${esc(t(k))}<select class="in" name="${k}"${ro ? ' disabled' : ''}><option value="">${esc(t('choose'))}</option>${REGIONS.map(z => `<option value="${esc(z)}"${v === z ? ' selected' : ''}>${esc(z === 'Estero' ? t('estero') : z)}</option>`).join('')}${v && !REGIONS.includes(v) ? `<option value="${esc(v)}" selected>${esc(v)}</option>` : ''}</select></label>`;
   if (type === 'count') return `<label class="f">${esc(t(k))}<select class="in" name="${k}"${ro ? ' disabled' : ''}><option value="">${esc(t('choose'))}</option>${Array.from({ length: 20 }, (_, i) => i + 1).map(n => `<option value="${n}"${String(v) === String(n) ? ' selected' : ''}>${n} ${esc(t('persons'))}</option>`).join('')}</select></label>`;
   if (type === 'select') return `<label class="f">${esc(t(k))}<select class="in" name="${k}"${ro ? ' disabled' : ''}>${opts.blank === false ? '' : `<option value="">${esc(t('choose'))}</option>`}${opts.list.map(o => `<option value="${o}"${String(v) === o ? ' selected' : ''}>${esc(t(opts.p + '_' + o))}</option>`).join('')}</select></label>`;
-  const attrs = type === 'num' ? ' inputmode="decimal"' : type === 'date' ? ' type="date"' : '';
-  return `<label class="f${opts && opts.wide ? ' wide' : ''}">${esc(t(k))}${k === 'company' ? ' <span class="req">*</span>' : ''}<input class="in" name="${k}"${attrs} value="${esc(v)}"${ro ? ' readonly' : ''} autocomplete="off"></label>`;
+  const attrs = type === 'num' ? ' inputmode="decimal"' : type === 'date' ? ' type="date"' : type === 'email' ? ' type="email" inputmode="email" autocapitalize="off"' : type === 'tel' ? ' type="tel" inputmode="tel"' : '';
+  return `<label class="f${opts && opts.wide ? ' wide' : ''}"><span>${esc(t(k))}${/Note$/.test(k) ? ' <span class="hint" style="margin:0">' + esc(t('optional')) + '</span>' : ''}</span><input class="in" name="${k}"${attrs} value="${esc(v)}"${ro ? ' readonly' : ''} autocomplete="off"></label>`;
 }
 /* 可重复的房间 / 出行人 */
 function sub(g, i, k, type) {
@@ -583,6 +668,11 @@ function sub(g, i, k, type) {
   if (type === 'detail') return `<label class="f wide">${esc(t(g + '_' + k))}<input class="in" ${a} value="${esc(v)}" autocomplete="off"></label>`;
   if (type === 'paid') return `<label class="f">${esc(t(g + '_' + k))}<input class="in" ${a} inputmode="decimal" value="${esc(v)}" autocomplete="off"></label>`;
   const pick = (list, p, blank) => `<label class="f">${esc(t(g + '_' + k))}<select class="in" ${a}${locked ? ' disabled' : ''}>${blank ? `<option value="">${esc(t('choose'))}</option>` : ''}${list.map(o => `<option value="${o}"${String(v) === String(o) ? ' selected' : ''}>${esc(p ? t(p + '_' + o) : p === null ? o + ' ' + t('persons') : o)}</option>`).join('')}</select></label>`;
+  if (type === 'trip') return pick(['rt', 'out', 'back'], 'trip', false);
+  if (type === 'leg') return `<div class="leg">${esc(t(k))}</div>`;
+  if (type === 'time') return `<label class="f">${esc(t(g + '_' + k))}<input class="in" ${a} type="time" value="${esc(v)}" autocomplete="off"></label>`;
+  if (type === 'place') return `<label class="f">${esc(t(g + '_' + k))}<input class="in" ${a} list="plc" value="${esc(v)}" autocomplete="off"></label>`;
+  if (type === 'admintext') return `<label class="f">${esc(t(g + '_' + k))}<input class="in" ${a} value="${esc(v)}" autocomplete="off"></label>`;
   if (type === 'roomType') return pick(['double', 'twin', 'single', 'triple', 'other'], 'rt', true);
   if (type === 'occ') return pick(['1', '2', '3'], null, false);
   if (type === 'count') return pick(Array.from({ length: 30 }, (_, n) => String(n + 1)), null, true);
@@ -593,14 +683,16 @@ function sub(g, i, k, type) {
   return `<label class="f">${esc(t(g + '_' + k))}<input class="in" ${a}${type === 'date' ? ' type="date"' : ''} value="${esc(v)}"${locked ? ' readonly' : ''} autocomplete="off"></label>`;
 }
 const GROUPS = {
-  rooms: { label: 'room', add: 'addRoom', fields: it => [['roomType', 'roomType'], ['occupants', 'occ'], ['guests', 'text']].concat(num(it.occupants) >= 2 ? [['guests2', 'text']] : [], num(it.occupants) >= 3 ? [['guests3', 'text']] : [], [['checkIn', 'date'], ['checkOut', 'date']]), blank: () => ({ roomType: '', occupants: '1', guests: '', checkIn: cur.visitFrom || '', checkOut: '' }) },
-  travels: { label: 'traveler', add: 'addTraveler', fields: () => [['mode', 'mode'], ['name', 'text'], ['from', 'text'], ['outDate', 'date'], ['outTime', 'hour'], ['backFrom', 'text'], ['backDate', 'date'], ['backTime', 'hour']], blank: () => { const p = cur.travels[cur.travels.length - 1]; return { mode: p ? p.mode : 'flight', name: '', from: p ? p.from : '', outDate: p ? p.outDate : (cur.visitFrom || ''), outTime: p ? p.outTime || '' : '', backFrom: 'Milano', backDate: p ? p.backDate : '', backTime: p ? p.backTime || '' : '' }; } },
-  meals: { label: 'meal', add: 'addMeal', fields: it => [['date', 'date'], ['people', 'count'], ['group', 'group']].concat(it.group === 'yes' ? [['groupName', 'text']] : []), blank: () => { const p = cur.meals[cur.meals.length - 1]; return { date: p ? p.date : (cur.visitFrom || ''), kind: 'dinner', people: p ? p.people : (cur.clientCount || ''), group: '', groupName: '' }; } }
+  rooms: { label: 'room', add: 'addRoom', fields: it => [['roomType', 'roomType'], ['occupants', 'occ'], ['guests', 'text']].concat(num(it.occupants) >= 2 ? [['guests2', 'text']] : [], num(it.occupants) >= 3 ? [['guests3', 'text']] : [], [['checkIn', 'date'], ['checkOut', 'date']]), blank: () => ({ uid: rid(), roomType: '', occupants: '1', guests: '', checkIn: cur.visitFrom || '', checkOut: '' }) },
+  travels: { label: 'traveler', add: 'addTraveler', fields: it => { const tr = it.trip || 'rt'; return [['mode', 'mode'], ['trip', 'trip'], ['name', 'text']].concat(tr !== 'back' ? [['legOut', 'leg'], ['from', 'text'], ['outDate', 'date'], ['outTime', 'hour']] : [], tr !== 'out' ? [['legBack', 'leg'], ['backFrom', 'text'], ['backDate', 'date'], ['backTime', 'hour']] : []); }, blank: () => { const p = cur.travels[cur.travels.length - 1]; return { uid: rid(), trip: p ? p.trip || 'rt' : 'rt', mode: p ? p.mode : 'flight', name: '', from: p ? p.from : '', outDate: p ? p.outDate : (cur.visitFrom || ''), outTime: p ? p.outTime || '' : '', backFrom: 'Milano', backDate: p ? p.backDate : '', backTime: p ? p.backTime || '' : '' }; } },
+  meals: { label: 'meal', add: 'addMeal', fields: it => [['date', 'date'], ['people', 'count'], ['group', 'group']].concat(it.group === 'yes' ? [['groupName', 'text']] : []), blank: () => { const p = cur.meals[cur.meals.length - 1]; return { uid: rid(), date: p ? p.date : (cur.visitFrom || ''), kind: 'dinner', people: p ? p.people : (cur.clientCount || ''), group: '', groupName: '' }; } }
 };
 function renderGroup(g) {
   const G = GROUPS[g], box = $('g_' + g); if (!box) return;
-  box.innerHTML = cur[g].map((it, i) => `<div class="rep"><div class="rep-h"><b>${esc(t(G.label))} ${i + 1}</b>${g === 'rooms' ? `<span class="hint" style="margin:0" data-nights="${i}"></span>` : ''}<span style="flex:1"></span>${locked || cur[g].length < 2 ? '' : `<button type="button" class="linkdel" data-rm="${g}" data-i="${i}">${esc(t('remove'))}</button>`}</div>
-    <div class="grid">${G.fields(it).map(([k, ty]) => sub(g, i, k, ty)).join('')}</div>${isAdmin() ? `<div class="adminrow"><span class="adtag">${esc(t('adminOnly'))}</span><div class="grid">${sub(g, i, 'bst', 'bst')}${sub(g, i, 'paid', 'paid')}${sub(g, i, 'detail', 'detail')}</div></div>` : ''}</div>`).join('') +
+  const adminExtra = (it, i) => g !== 'travels' ? '' : ((it.trip || 'rt') !== 'back' ? sub(g, i, 'outNo', 'admintext') + sub(g, i, 'outArr', 'time') + sub(g, i, 'outPlace', 'place') : '') + ((it.trip || 'rt') !== 'out' ? sub(g, i, 'backNo', 'admintext') + sub(g, i, 'backDep', 'time') + sub(g, i, 'backPlace', 'place') : '');
+  const chgBox = it => isAdmin() && arr(it.chg).length && it.bst === 'changed' ? `<div class="chg">${esc(t('chgTitle'))}<ul>${arr(it.chg).map(c => `<li>${esc(fmtVal(g, c.k, '', true))}：${esc(fmtVal(g, c.k, c.from))} → ${esc(fmtVal(g, c.k, c.to))}</li>`).join('')}</ul></div>` : '';
+  box.innerHTML = cur[g].map((it, i) => `<div class="rep${isAdmin() && it.bst === 'changed' ? ' changed' : ''}"><div class="rep-h"><b>${esc(t(G.label))} ${i + 1}</b>${g === 'rooms' ? `<span class="hint" style="margin:0" data-nights="${i}"></span>` : ''}<span style="flex:1"></span>${locked || cur[g].length < 2 ? '' : `<button type="button" class="linkdel" data-rm="${g}" data-i="${i}">${esc(t('remove'))}</button>`}</div>
+    ${chgBox(it)}<div class="grid">${G.fields(it).map(([k, ty]) => sub(g, i, k, ty)).join('')}</div>${isAdmin() ? `<div class="adminrow"><span class="adtag">${esc(t('adminOnly'))}</span><div class="grid">${sub(g, i, 'bst', 'bst')}${sub(g, i, 'paid', 'paid')}${adminExtra(it, i)}${sub(g, i, 'detail', 'detail')}</div></div>` : ''}</div>`).join('') +
     (locked || g === 'meals' ? '' : `<button type="button" class="btn ghost small addrow" data-add="${g}">${esc(t(G.add))}</button>`);
   if (g === 'rooms') updateNights();
 }
@@ -620,24 +712,29 @@ $('editBody').addEventListener('click', e => {
     const k = b.dataset.yn, on = b.dataset.v === '1'; readForm(); xOpen[k] = on;
     const g = k === 'H' ? 'rooms' : k === 'T' ? 'travels' : 'meals';
     if (g) { if (on && !cur[g].length) cur[g].push(GROUPS[g].blank()); if (!on) cur[g] = []; renderGroup(g); }
-    syncX(); return;
+    syncX(); renderReceipts(); return;
   }
   const add = e.target.closest('[data-add]');
   if (add) { readForm(); const g = add.dataset.add; cur[g].push(GROUPS[g].blank()); renderGroup(g); return; }
   const rm = e.target.closest('[data-rm]');
-  if (rm) { const g = rm.dataset.rm; cur[g].splice(Number(rm.dataset.i), 1); renderGroup(g); updateCost(); }
+  if (rm) { const g = rm.dataset.rm; cur[g].splice(Number(rm.dataset.i), 1); renderGroup(g); updateCost(); renderReceipts(); }
 });
 $('editBody').addEventListener('input', e => {
   const el = e.target.closest('[data-g]'); if (!el) return;
   cur[el.dataset.g][Number(el.dataset.i)][el.dataset.k] = el.value;
   if (el.dataset.g === 'rooms' && el.type === 'date') updateNights();
   if (el.dataset.k === 'paid') updateCost();
+  el.classList.remove('miss');
 });
+$('editBody').addEventListener('focusout', e => { const el = e.target.closest('[data-g]'); if (el && ['guests', 'guests2', 'guests3', 'name'].includes(el.dataset.k)) renderReceipts(); });
 $('editBody').addEventListener('change', e => {
   const el = e.target.closest('[data-g]'); if (!el) return;
   cur[el.dataset.g][Number(el.dataset.i)][el.dataset.k] = el.value;
   if (el.dataset.k === 'occupants') renderGroup('rooms');
   if (el.dataset.k === 'group') renderGroup('meals');
+  if (el.dataset.k === 'trip') renderGroup('travels');
+  if (['guests', 'guests2', 'guests3', 'name', 'occupants'].includes(el.dataset.k)) renderReceipts();
+  el.classList.remove('miss');
   if (el.dataset.g === 'rooms') updateNights();
 });
 function updateNights() {
@@ -645,37 +742,72 @@ function updateNights() {
   const s = stats(cur); $('sumH').textContent = s.rooms ? t('sumHotel').replace('{r}', s.rooms).replace('{n}', s.nights) : '';
 }
 
-function openEdit(v, keep) {
+/* 把选项值换成看得懂的文字（变更记录里用） */
+function fmtVal(g, k, v, label) {
+  if (label) return k && T[lang][g + '_' + k] ? t(g + '_' + k) : t(k);
+  if (v === '' || v == null) return '—';
+  if (k === 'roomType') return t('rt_' + v);
+  if (k === 'trip') return t('trip_' + v);
+  if (k === 'mode') return t('tm_' + v);
+  if (k === 'group') return t(v === 'yes' ? 'gp_yes' : 'gp_no');
+  if (k === 'sesSlot') return t('sl_' + v);
+  return String(v);
+}
+function fmtChange(c) {
+  const lab = c.g ? t(GROUPS[c.g].label) + (c.n ? ' ' + c.n : '') + (c.who ? '（' + c.who + '）' : '') : '';
+  if (c.op === 'del') return lab + '：' + t('chgDel');
+  if (c.op === 'add') return lab + '：' + t('chgAdd');
+  if (c.f) return t(c.f) + '：' + fmtVal('', c.f, c.from) + ' → ' + fmtVal('', c.f, c.to);
+  return lab + '：' + fmtVal(c.g, c.k, '', true) + '：' + fmtVal(c.g, c.k, c.from) + ' → ' + fmtVal(c.g, c.k, c.to);
+}
+const isSelf = () => cur && cur.kind === 'self';
+function openEdit(v, keep, kind) {
   const isNew = !v || !v.id;
-  cur = keep ? v : Object.assign({}, v || { status: 'pending' });
+  cur = keep ? v : Object.assign({}, v || { status: 'pending', kind: kind === 'self' ? 'self' : 'client' });
+  if (!cur.kind) cur.kind = 'client';
+  if (isNew && cur.kind === 'self' && !cur.clientNames && me) cur.clientNames = me.name;
   cur.rooms = arr(cur.rooms).map(r => Object.assign({}, r)); cur.travels = arr(cur.travels).map(r => Object.assign({}, r)); cur.meals = mealsOf(cur).map(r => Object.assign({}, r));
   if (!keep && !v) pendingFiles = [];
+  if (isSelf() && !cur.rooms.length) cur.rooms.push(GROUPS.rooms.blank());
   locked = !isAdmin() && LOCKED.includes(cur.status);
-  const ro = { ro: locked };
-  $('editTitle').textContent = isNew ? t('newVisit') : t('editVisit') + ' ' + cur.id;
-  let h = '';
+  const ro = { ro: locked }, nro = { ro: locked, wide: true };
+  $('editTitle').textContent = isSelf() ? (isNew ? t('selfNew') : t('selfEdit') + ' ' + cur.id) : (isNew ? t('newVisit') : t('editVisit') + ' ' + cur.id);
+  let h = '<div id="missBox" hidden></div>';
   if (locked) h += `<p class="banner" style="margin:0">${esc(t('lockedNote'))}</p>`;
   else if (!isAdmin() && cur.status === 'booked') h += `<p class="banner" style="margin:0">${esc(t('bookedNote'))}</p>`;
   if (!isNew && !isAdmin() && cur.adminNote) h += `<p class="banner info" style="margin:0">${esc(cur.adminNote)}</p>`;
-  h += `<div class="sec"><h3>${esc(t('s1'))}</h3><p class="hint" style="margin:-4px 0 10px">${esc(t('h1'))}</p><div class="grid">
+  const log = arr(cur.changeLog);
+  if (isAdmin() && log.length) h += `<div class="chg" style="margin:0"><b>${esc(t('chgLogTitle'))}</b>${log.slice(-5).reverse().map(e => `<div style="margin-top:6px">${esc(e.at || '')} · ${esc(e.by || '')}<ul>${arr(e.items).map(c => `<li>${esc(fmtChange(c))}</li>`).join('')}</ul></div>`).join('')}</div>`;
+  if (isSelf()) {
+    h += `<div class="sec"><h3>${esc(t('s1self'))}</h3><p class="hint" style="margin:-4px 0 10px">${esc(t('h1self'))}</p><div class="grid">
+      <label class="f">${esc(t('selfName'))}<input class="in" name="clientNames" value="${esc(cur.clientNames || '')}"${locked ? ' readonly' : ''} autocomplete="off"></label>
+    </div></div>
+    <div class="sec"><h3>${esc(t('s2'))}</h3><div id="g_rooms"></div><p class="hint sumline" id="sumH"></p><div class="grid" style="margin-top:6px">${field('hotelNote', 'text', nro)}</div></div>`;
+  } else {
+    h += `<div class="sec"><h3>${esc(t('s1'))}</h3><p class="hint" style="margin:-4px 0 10px">${esc(t('h1'))}</p><div class="grid">
     ${isAdmin() && !isNew ? `<label class="f">${esc(t('salesName'))}<input class="in" value="${esc(cur.salesName)}" readonly></label>` : ''}
-    ${field('company', 'text', ro)}${field('region', 'region', ro)}${field('clientNames', 'text', ro)}${field('clientCount', 'count', ro)}
+    ${field('company', 'text', ro)}${field('piva', 'text', ro)}${field('sdi', 'text', ro)}${field('region', 'region', ro)}
+    ${field('address', 'text', nro)}${field('email', 'email', ro)}${field('phone', 'tel', ro)}
+    ${field('clientNames', 'text', ro)}${field('clientCount', 'count', ro)}
     ${field('visitFrom', 'date', ro)}${field('sesDate', 'date', ro)}${field('sesSlot', 'select', { list: ['am', 'pm', 'day'], p: 'sl', ro: locked })}
-    ${field('salesNote', 'text', { ro: locked, wide: true })}
+    ${field('salesNote', 'text', nro)}
   </div></div>
-  <div class="sec" data-x="H"><div class="sh"><h3>${esc(t('s2'))}</h3>${yn('H')}</div><div class="xb"><p class="hint" style="margin:-4px 0 10px">${esc(t('h2'))}</p><div id="g_rooms"></div><p class="hint sumline" id="sumH"></p></div></div>
-  <div class="sec" data-x="T"><div class="sh"><h3>${esc(t('s3'))}</h3>${yn('T')}</div><div class="xb"><p class="hint" style="margin:-4px 0 10px">${esc(t('h3'))}</p><div id="g_travels"></div></div></div>
-  <div class="sec" data-x="D"><div class="sh"><h3>${esc(t('s4'))}</h3>${yn('D')}</div><div class="xb"><p class="hint" style="margin:-4px 0 10px">${esc(t('h4'))}</p><div id="g_meals"></div></div></div>
-  <div class="sec"><h3>${esc(t('s5'))}</h3><p class="hint" style="margin:-4px 0 10px">${esc(t('h5'))}</p><div id="rcBox"></div></div>`;
+  <div class="sec" data-x="H"><div class="sh"><h3>${esc(t('s2'))}</h3>${yn('H')}</div><div class="xb"><p class="hint" style="margin:-4px 0 10px">${esc(t('h2'))}</p><div id="g_rooms"></div><p class="hint sumline" id="sumH"></p><div class="grid" style="margin-top:6px">${field('hotelNote', 'text', nro)}</div></div></div>
+  <div class="sec" data-x="T"><div class="sh"><h3>${esc(t('s3'))}</h3>${yn('T')}</div><div class="xb"><p class="hint" style="margin:-4px 0 10px">${esc(t('h3'))}</p><div id="g_travels"></div><div class="grid" style="margin-top:6px">${field('travelNote', 'text', nro)}</div></div></div>
+  <div class="sec" data-x="D"><div class="sh"><h3>${esc(t('s4'))}</h3>${yn('D')}</div><div class="xb"><p class="hint" style="margin:-4px 0 10px">${esc(t('h4'))}</p><div id="g_meals"></div><div class="grid" style="margin-top:6px">${field('mealNote', 'text', nro)}</div></div></div>`;
+  }
+  h += `<div class="sec"><h3>${esc(t('s5'))}</h3><p class="hint" style="margin:-4px 0 10px">${esc(t('h5'))}</p><div id="rcBox"></div></div>
+  <datalist id="plc">${PLACES.map(p => `<option value="${esc(p)}">`).join('')}</datalist>`;
   if (isAdmin()) h += `<div class="sec admin"><h3>${esc(t('s6'))}</h3><p class="hint" style="margin:-4px 0 10px">${esc(t('h6'))}</p><div class="grid">
     ${field('status', 'select', { list: STATUSES, p: 'st', blank: false })}
-    ${field('orderAmount', 'num')}${field('adminNote', 'text', { wide: true })}</div><p class="hint" id="costSum"></p></div>`;
+    ${isSelf() ? '' : field('orderAmount', 'num')}${field('adminNote', 'text', { wide: true })}</div><p class="hint" id="costSum"></p></div>`;
   $('editBody').innerHTML = h;
-  $('saveBtn').hidden = locked;
+  $('saveBtn').hidden = locked; document.querySelector('#edit .hsave').hidden = locked;
   $('delBtn').hidden = isNew || locked;
   xOpen = { H: cur.rooms.length > 0, T: cur.travels.length > 0, D: cur.meals.length > 0 };
   renderGroup('rooms'); renderGroup('travels'); renderGroup('meals'); renderReceipts(); syncX(); updateCost();
   if (!$('edit').open) $('edit').showModal();
+  $('editBody').scrollTop = 0;
 }
 function readForm() {
   $('editForm').querySelectorAll('[name]').forEach(el => { cur[el.name] = el.value; });
@@ -685,32 +817,49 @@ function updateCost() {
   const s = stats(cur);
   el.innerHTML = `${esc(t('sHotel'))} <b>${money(s.hotel)}</b> · ${esc(t('sTravel'))} <b>${money(s.travel)}</b> · ${esc(t('sDinner'))} <b>${money(s.dinnerCost)}</b> · ${esc(t('totalCost'))}：<b>${money(s.cost)}</b>`;
 }
-$('editForm').addEventListener('input', e => { if (e.target.name) updateCost(); });
+$('editForm').addEventListener('input', e => { if (e.target.name) { updateCost(); e.target.classList.remove('miss'); } });
 
+/* 需要证件照的人：所有入住人和出行人（同名的人算一个） */
+function idPeople() {
+  const names = [];
+  if (isSelf() || xOpen.H) cur.rooms.forEach(r => { const n = num(r.occupants) || 1; [r.guests, n >= 2 ? r.guests2 : '', n >= 3 ? r.guests3 : ''].forEach(x => { if (String(x || '').trim()) names.push(String(x).trim()); }); });
+  if (!isSelf() && xOpen.T) cur.travels.forEach(r => { if (String(r.name || '').trim()) names.push(String(r.name).trim()); });
+  const seen = new Set(); return names.filter(n => { const k = normRef(n); if (seen.has(k)) return false; seen.add(k); return true; });
+}
+const idFilesOf = name => ({ rs: cur.id ? receipts.filter(r => r.visitId === cur.id && r.category === 'id' && normRef(r.ref) === normRef(name)) : [], ps: pendingFiles.map((p, i) => [p, i]).filter(([p]) => p.category === 'id' && normRef(p.ref) === normRef(name)) });
 function renderReceipts() {
-  const box = $('rcBox');
-  const cats = [['id', 'upId'], ['ticket', 'upTicket'], ['invoice', 'upInvoice'], ['other', 'upOther']].filter(c => isAdmin() || c[0] === 'id' || c[0] === 'other' || receipts.some(r => r.visitId === cur.id && r.category === c[0]));
-  box.innerHTML = cats.map(([c, l]) => {
-    const rs = cur.id ? receipts.filter(r => r.visitId === cur.id && r.category === c) : [];
-    const ps = pendingFiles.map((p, i) => [p, i]).filter(([p]) => p.category === c);
-    return `<div style="margin-bottom:10px"><b style="font-size:13px">${esc(t(l))}</b> <span class="hint">(${rs.length + ps.length})</span><div class="rc">
-      ${ps.map(([p, i]) => `<span class="thumb">${p.mime === 'application/pdf' ? 'PDF' : '🖼'} <span class="hint" style="margin:0">${esc(t('willUpload'))}</span><button type="button" class="del" data-delp="${i}">✕</button></span>`).join('')}
-      ${rs.map(r => `<span class="thumb">${r.mime === 'application/pdf' ? 'PDF' : '🖼'} <button type="button" data-view="${esc(r.id)}">${esc(t('view'))}</button>${locked ? '' : `<button type="button" class="del" data-delr="${esc(r.id)}">✕</button>`}</span>`).join('')}
-      ${locked ? '' : `<label class="up">＋ ${esc(t('add'))}<input type="file" accept="image/*,application/pdf" multiple data-cat="${c}"></label>`}</div></div>`;
+  const box = $('rcBox'); if (!box) return;
+  const thumbs = (rs, ps) => `${ps.map(([p, i]) => `<span class="thumb">${p.mime === 'application/pdf' ? 'PDF' : '🖼'} <span class="hint" style="margin:0">${esc(t('willUpload'))}</span><button type="button" class="del" data-delp="${i}">✕</button></span>`).join('')}
+      ${rs.map(r => `<span class="thumb">${r.mime === 'application/pdf' ? 'PDF' : '🖼'} <button type="button" data-view="${esc(r.id)}">${esc(t('view'))}</button>${locked ? '' : `<button type="button" class="del" data-delr="${esc(r.id)}">✕</button>`}</span>`).join('')}`;
+  const ppl = idPeople();
+  let h = `<div style="margin-bottom:12px"><b style="font-size:13px">${esc(t('idTitle'))}</b>`;
+  h += ppl.length ? ppl.map(n => { const { rs, ps } = idFilesOf(n), ok = rs.length + ps.length > 0;
+    return `<div class="idrow" data-idrow="${esc(normRef(n))}"><span class="nm">${esc(n)}</span><span class="${ok ? 'idok' : 'idno'}">${ok ? '✓ ' + esc(t('idOk')) : '✗ ' + esc(t('idMissing'))}</span><span class="rc" style="margin:0">${thumbs(rs, ps)}</span>${locked ? '' : `<label class="up">＋ ${esc(t('add'))}<input type="file" accept="image/*,application/pdf" data-cat="id" data-ref="${esc(n)}"></label>`}</div>`; }).join('')
+    : `<p class="hint">${esc(t('idNone'))}</p>`;
+  h += '</div>';
+  const known = new Set(ppl.map(normRef));
+  const cats = [['idx', 'upIdOther'], ['ticket', 'upTicket'], ['invoice', 'upInvoice'], ['other', 'upOther']].filter(c => isAdmin() || c[0] === 'other' || (cur.id && receipts.some(r => r.visitId === cur.id && (c[0] === 'idx' ? r.category === 'id' && !known.has(normRef(r.ref)) : r.category === c[0]))));
+  h += cats.map(([c, l]) => {
+    const match = r => c === 'idx' ? r.category === 'id' && !known.has(normRef(r.ref)) : r.category === c;
+    const rs = cur.id ? receipts.filter(r => r.visitId === cur.id && match(r)) : [];
+    const ps = pendingFiles.map((p, i) => [p, i]).filter(([p]) => match(p));
+    return `<div style="margin-bottom:10px"><b style="font-size:13px">${esc(t(l))}</b> <span class="hint">(${rs.length + ps.length})</span><div class="rc">${thumbs(rs, ps)}
+      ${locked ? '' : `<label class="up">＋ ${esc(t('add'))}<input type="file" accept="image/*,application/pdf" multiple data-cat="${c === 'idx' ? 'id' : c}"></label>`}</div></div>`;
   }).join('');
+  box.innerHTML = h;
 }
 $('editBody').addEventListener('change', async e => {
   const inp = e.target.closest('input[type=file][data-cat]'); if (!inp) return;
-  const files = [...inp.files]; inp.value = '';
+  const files = [...inp.files]; inp.value = ''; const ref = inp.dataset.ref || '';
   if (!cur.id) {
-    for (const f of files) { try { const pf = await prepFile(f); pendingFiles.push(Object.assign(pf, { category: inp.dataset.cat })); } catch (err) { toast(errMsg(err), true); } }
+    for (const f of files) { try { const pf = await prepFile(f); pendingFiles.push(Object.assign(pf, { category: inp.dataset.cat, ref })); } catch (err) { toast(errMsg(err), true); } }
     renderReceipts(); return;
   }
   for (const f of files) {
     toast(t('uploading'));
     try {
       const { data, mime, name } = await prepFile(f);
-      const d = await api('upload', { visitId: cur.id, category: inp.dataset.cat, name, mime, data });
+      const d = await api('upload', { visitId: cur.id, category: inp.dataset.cat, ref, name, mime, data });
       receipts.push(d.receipt); renderReceipts(); toast(t('uploaded'));
     } catch (err) { toast(errMsg(err), true); }
   }
@@ -747,20 +896,48 @@ function showFile(f) {
   $('viewer').showModal();
 }
 
+/* 推销员必填检查：返回没填的项目，并把对应的框标红 */
+function checkRequired() {
+  const miss = [], blank = v => !String(v == null ? '' : v).trim();
+  const top = (k, label) => { if (blank(cur[k])) { miss.push(t(label || k)); const el = document.querySelector(`#editForm [name="${k}"]`); if (el) el.classList.add('miss'); } };
+  const item = (g, i, k) => { const it = cur[g][i]; if (blank(it[k])) { miss.push(`${t(GROUPS[g].label)} ${i + 1}：${t(g + '_' + k)}`); const el = document.querySelector(`#editForm [data-g="${g}"][data-i="${i}"][data-k="${k}"]`); if (el) el.classList.add('miss'); } };
+  document.querySelectorAll('#editForm .miss').forEach(el => el.classList.remove('miss'));
+  if (isSelf()) top('clientNames', 'selfName');
+  else {
+    ['company', 'piva', 'region', 'address', 'email', 'phone', 'clientNames', 'clientCount', 'visitFrom', 'sesDate', 'sesSlot'].forEach(k => top(k));
+    if (cur.region !== 'Estero') top('sdi');
+    if (!blank(cur.email) && !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(String(cur.email).trim())) { miss.push(t('e_email')); const el = document.querySelector('#editForm [name="email"]'); if (el) el.classList.add('miss'); }
+  }
+  if (isSelf() || xOpen.H) cur.rooms.forEach((r, i) => { const n = num(r.occupants) || 1; ['roomType', 'occupants', 'guests'].concat(n >= 2 ? ['guests2'] : [], n >= 3 ? ['guests3'] : [], ['checkIn', 'checkOut']).forEach(k => item('rooms', i, k)); });
+  if (!isSelf() && xOpen.T) cur.travels.forEach((r, i) => { const tr = r.trip || 'rt'; ['mode', 'trip', 'name'].concat(tr !== 'back' ? ['from', 'outDate', 'outTime'] : [], tr !== 'out' ? ['backFrom', 'backDate', 'backTime'] : []).forEach(k => item('travels', i, k)); });
+  if (!isSelf() && xOpen.D) cur.meals.forEach((r, i) => { ['date', 'people'].concat(r.group === 'yes' ? ['groupName'] : []).forEach(k => item('meals', i, k)); });
+  idPeople().forEach(n => { const { rs, ps } = idFilesOf(n); if (!rs.length && !ps.length) { miss.push(t('missId').replace('{name}', n)); const el = document.querySelector(`#rcBox [data-idrow="${CSS.escape(normRef(n))}"]`); if (el) el.querySelector('.idno').classList.add('miss'); } });
+  return miss;
+}
+function showMissing(miss) {
+  const box = $('missBox'); if (!box) return;
+  box.hidden = !miss.length;
+  if (miss.length) { box.className = 'missbox'; box.innerHTML = `<b>${esc(t('missTitle').replace('{n}', miss.length))}</b><ul>${miss.slice(0, 15).map(m => `<li>${esc(m)}</li>`).join('')}${miss.length > 15 ? '<li>…</li>' : ''}</ul>`; $('editBody').scrollTop = 0; }
+}
 $('editForm').addEventListener('submit', async e => {
   e.preventDefault(); readForm();
+  if (!isAdmin() && !locked) { const miss = checkRequired(); showMissing(miss); if (miss.length) { toast(t('e_required'), true); return; } }
+  if (isSelf()) { xOpen = { H: true, T: false, D: false }; cur.company = ''; }
   if (!xOpen.H) cur.rooms = []; if (!xOpen.T) cur.travels = [];
   if (!xOpen.D) cur.meals = [];
   const payload = {}; (isAdmin() ? SALES_FIELDS.concat(ADMIN_FIELDS) : SALES_FIELDS).forEach(k => { if (cur[k] !== undefined) payload[k] = cur[k]; });
   payload.rooms = cur.rooms.filter(r => Object.values(r).some(x => String(x || '').trim()));
-  payload.travels = cur.travels.filter(r => r.name || r.from || r.outDate || r.backDate);
+  payload.travels = cur.travels.filter(r => r.name || r.from || r.outDate || r.backDate || r.backFrom);
   payload.rooms.forEach(r => { const n = num(r.occupants); if (n < 3) r.guests3 = ''; if (n < 2) r.guests2 = ''; });
+  payload.travels.forEach(r => { r.trip = r.trip || 'rt'; if (r.trip === 'out') { r.backFrom = ''; r.backDate = ''; r.backTime = ''; } if (r.trip === 'back') { r.from = ''; r.outDate = ''; r.outTime = ''; } });
+  if (!xOpen.H) payload.hotelNote = ''; if (!xOpen.T) payload.travelNote = ''; if (!xOpen.D) payload.mealNote = '';
+  payload.kind = cur.kind || 'client';
   payload.meals = cur.meals.filter(r => r.date || num(r.people));
   payload.meals.forEach(r => { r.kind = 'dinner'; if (r.group !== 'yes') r.groupName = ''; });
   payload.dinnerDate = ''; payload.dinnerPeople = '';
   if (isAdmin()) { payload.dinnerStatus = 'pending'; payload.dinnerCost = ''; payload.dinnerDetail = ''; }
   if (cur.id) payload.id = cur.id;
-  if (!String(payload.company || '').trim()) { toast(t('e_invalid'), true); return; }
+  if (!isSelf() && !String(payload.company || '').trim()) { toast(t('e_invalid'), true); return; }
   if (payload.rooms.some(r => r.checkIn && r.checkOut && r.checkOut < r.checkIn) || payload.travels.some(r => r.outDate && r.backDate && r.backDate < r.outDate)) { toast(t('e_dates'), true); return; }
   $('saveBtn').disabled = true; busy++;
   try {
@@ -770,7 +947,7 @@ $('editForm').addEventListener('submit', async e => {
     if (!cur.id && pendingFiles.length) {
       toast(t('uploading'));
       for (const pf of pendingFiles) {
-        try { const r = await api('upload', { visitId: d.visit.id, category: pf.category, name: pf.name, mime: pf.mime, data: pf.data }); receipts.push(r.receipt); }
+        try { const r = await api('upload', { visitId: d.visit.id, category: pf.category, ref: pf.ref || '', name: pf.name, mime: pf.mime, data: pf.data }); receipts.push(r.receipt); }
         catch (err) { toast(errMsg(err), true); }
       }
       pendingFiles = [];
@@ -793,24 +970,26 @@ function exportXlsx() {
   if (!window.XLSX) { toast(t('e_network'), true); return; }
   const tr = k => T.zh[k] + ' ' + T.it[k];
   const list = filtered();
-  const H = ['来访编号 N.', '推销员 Venditore', '客户公司 Cliente', '大区 Regione', '客户姓名 Nome', '人数 Persone', '到访日期 Arrivo', '看货日期 Showroom', '时段 Fascia', '备注 Note',
+  const H = ['来访编号 N.', '类型 Tipo', '推销员 Venditore', '客户公司 Cliente', 'Partita IVA', 'Codice SDI', '发货地址 Indirizzo', '邮箱 Email', '电话 Telefono', '大区 Regione', '客户姓名 Nome', '人数 Persone', '到访日期 Arrivo', '看货日期 Showroom', '时段 Fascia', '备注 Note',
     '房间数 Camere', '间夜 Notti-camera', '出行人数 Viaggiatori', '晚餐次数 Cene', '晚餐人数 Coperti',
-    '状态 Stato', '酒店实付 Hotel', '交通实付 Viaggio', '晚餐实付 Cena', '费用合计 Totale costi', '下单金额 Ordine', '管理员备注 Nota'];
+    '状态 Stato', '酒店实付 Hotel', '交通实付 Viaggio', '晚餐实付 Cena', '费用合计 Totale costi', '下单金额 Ordine', '管理员备注 Nota', '酒店备注 Note hotel', '交通备注 Note viaggio', '晚餐备注 Note cena'];
   const rows = list.map(v => {
     const s = stats(v);
-    return [v.id, v.salesName, v.company, v.region, v.clientNames, num(v.clientCount) || '', v.visitFrom, v.sesDate, v.sesSlot ? T.zh['sl_' + v.sesSlot] : '', v.salesNote,
+    return [v.id, v.kind === 'self' ? '自用酒店 Hotel venditore' : '客户 Cliente', v.salesName, v.company, v.piva || '', v.sdi || '', v.address || '', v.email || '', v.phone || '', v.region, v.clientNames, num(v.clientCount) || '', v.visitFrom, v.sesDate, v.sesSlot ? T.zh['sl_' + v.sesSlot] : '', v.salesNote,
       s.rooms, s.nights, s.travelers, s.meals, s.dinner || '',
-      tr('st_' + (v.status || 'pending')), s.hotel, s.travel, s.dinnerCost, s.cost, num(v.orderAmount), v.adminNote];
+      tr('st_' + (v.status || 'pending')), s.hotel, s.travel, s.dinnerCost, s.cost, num(v.orderAmount), v.adminNote, v.hotelNote || '', v.travelNote || '', v.mealNote || ''];
   });
   const wb = XLSX.utils.book_new();
   const add = (name, aoa) => { const ws = XLSX.utils.aoa_to_sheet(aoa); ws['!cols'] = aoa[0].map(() => ({ wch: 16 })); XLSX.utils.book_append_sheet(wb, ws, name); };
   add('来访 Visite', [H].concat(rows));
   add('酒店 Hotel', [['来访编号 N.', '客户公司 Cliente', '房间 Camera', '房型 Tipo', '入住人数 Persone', '入住人 Ospite', '入住人2 Ospite 2', '入住人3 Ospite 3', '入住 Check-in', '退房 Check-out', '晚数 Notti', '预订状态 Stato', '实付 Pagato', '预订详情 Dettagli']]
     .concat(list.flatMap(v => arr(v.rooms).map((r, i) => [v.id, v.company, i + 1, r.roomType ? tr('rt_' + r.roomType) : '', num(r.occupants) || 1, r.guests, r.guests2 || '', r.guests3 || '', r.checkIn, r.checkOut, days(r.checkIn, r.checkOut), tr('bs_' + (r.bst || 'pending')), num(r.paid), r.detail || '']))));
-  add('交通 Viaggi', [['来访编号 N.', '客户公司 Cliente', '出行方式 Mezzo', '出行人 Viaggiatore', '去程出发地 Andata da', '去程日期 Data andata', '去程出发时间 Ora andata', '返程出发地 Ritorno da', '返程日期 Data ritorno', '返程出发时间 Ora ritorno', '预订状态 Stato', '实付 Pagato', '预订详情 Dettagli']]
-    .concat(list.flatMap(v => arr(v.travels).map(r => [v.id, v.company, tr('tm_' + (r.mode || 'flight')), r.name, r.from, r.outDate, r.outTime || '', r.backFrom, r.backDate, r.backTime || '', tr('bs_' + (r.bst || 'pending')), num(r.paid), r.detail || '']))));
+  add('交通 Viaggi', [['来访编号 N.', '客户公司 Cliente', '出行方式 Mezzo', '行程 Tratta', '出行人 Viaggiatore', '去程出发地 Andata da', '去程日期 Data andata', '去程出发时间 Ora andata', '返程出发地 Ritorno da', '返程日期 Data ritorno', '返程出发时间 Ora ritorno', '预订状态 Stato', '实付 Pagato', '预订详情 Dettagli', '去程航班/车次 N. andata', '抵达时间 Ora arrivo', '抵达地点 Arrivo a', '返程航班/车次 N. ritorno', '返程出发时间(实际) Ora partenza', '返程出发地点 Partenza da']]
+    .concat(list.flatMap(v => arr(v.travels).map(r => [v.id, v.company, tr('tm_' + (r.mode || 'flight')), tr('trip_' + (r.trip || 'rt')), r.name, r.from, r.outDate, r.outTime || '', r.backFrom, r.backDate, r.backTime || '', tr('bs_' + (r.bst || 'pending')), num(r.paid), r.detail || '', r.outNo || '', r.outArr || '', r.outPlace || '', r.backNo || '', r.backDep || '', r.backPlace || '']))));
   add('晚餐 Cena', [['来访编号 N.', '客户公司 Cliente', '第几次 N.', '日期 Data', '午餐/晚餐 Pranzo/cena', '人数 Coperti', '团体用餐 Di gruppo', '集团名称 Gruppo', '预订状态 Stato', '实付 Pagato', '预订详情 Dettagli']]
     .concat(list.flatMap(v => mealsOf(v).map((r, i) => [v.id, v.company, i + 1, r.date, tr('mk_' + (r.kind || 'dinner')), num(r.people) || '', r.group === 'yes' ? '是 Sì' : '', r.groupName || '', tr('bs_' + (r.bst || 'pending')), num(r.paid), r.detail || '']))));
+  add('接送 Transfer', [['日期 Data', '时间 Ora', '接/送 Tipo', '机场/车站 Luogo', '航班/车次 N.', '客户 Persone', '人数 N.', '客户公司 Azienda', '酒店 Hotel', '电话 Telefono', '推销员 Venditore']]
+    .concat(pickupRows(true).map(r => [r.date, r.time || (r.plan ? '~' + r.plan : ''), r.type === 'a' ? '接 Arrivo' : '送 Partenza', r.place, r.no, r.names.join(', '), r.names.length, [...r.clients].join(', '), [...r.hotels].join(', '), [...r.phones].join(', '), [...r.sales].join(', ')])));
   const b = boardRows();
   add('统计 Riepilogo', [['推销员 Venditore', '来访 Visite', '客户人数 Clienti', '房间 Camere', '间夜 Notti-camera', '酒店 Hotel', '交通 Viaggio', '晚餐 Cena', '费用合计 Totale', '下单金额 Ordini']]
     .concat(b.map(r => [r.name, r.n, r.clients, r.rooms, r.nights, r.hotel, r.travel, r.dinner, r.cost, r.order])));
@@ -831,6 +1010,7 @@ function ask(msg) {
 /* ---------- 使用说明 ---------- */
 const MANUAL = {
   zh: [
+    ['12 月 21 日更新', ['客户信息新增 Partita IVA / 税号、发货地址、Codice SDI、邮箱、电话。海外客户大区选「海外 Estero」，SDI 可以不填。', '推销员端除了备注，所有项目都必填，没填的会标红并列在最上面。每位订房或订票的人要传一张证件照，否则不能保存。', '交通每位出行人先选「往返 / 只要去程 / 只要返程」，只显示需要填的部分。酒店、交通、晚餐下面各有一个「备注 / 特殊要求」。', '已经预订的项目，推销员再改：那一项变成「有变更，需重订」，管理员打开能看到改了什么（之前 → 现在），删掉的已订项目会提醒取消。', '主页新增「推销员自用酒店」：只填推销员姓名、房型、人数、入住和退房日期，再传证件照。', '管理员新增「接送安排」：把已预订机票、火车票的抵达 / 出发时间、机场或车站列成清单，同一时间同一地点的人排在一起，可导出 Excel。时间、地点、航班号在每位出行人的管理员栏里填。']],
     ['这个网页是做什么的', ['推销员在这里登记要来米兰展厅的客户，写清楚客户需要公司订哪些酒店、机票火车票和餐厅。', '公司按登记的内容统一预订，费用由公司直接付款。实际花了多少钱由管理员在后台补上，方便以后统计每个客户、每个推销员的接待费用。', '手机和电脑都能用，界面默认中文，右上角可以切换意大利语。']],
     ['登录', ['每个人有自己的访问码，格式像 ABCD-1234，输入后点「进入」。', '推销员只能看到自己填的记录；管理员能看到所有人的。']],
     ['推销员：新增一次来访', ['点右下角「新增来访」。', '客户来访：公司名称（必填）、大区、客户姓名、人数、到访日期、预约来展厅看货的日期和时段，有特殊要求写在备注里。', '酒店：选「需要」，每个房间选房型（大床房、双床房等）和住几个人，填每位入住人的姓名，再填入住和退房日期。要几个房间就点「再加一个房间」。', '交通：选「需要」，每位出行人选飞机或火车，填去程出发地、日期和预计出发时间，返程也一样。要几个人就点「再加一位出行人」。', '晚餐：选「需要」，填日期、人数、是不是团体用餐；团体用餐再填集团名称。', '可以上传证件照片，然后点「保存」。不用填任何金额。']],
@@ -839,6 +1019,7 @@ const MANUAL = {
     ['数据保存', ['填的内容都会保存在公司的后台，换手机或电脑，用同一个访问码登录就能看到。', '访问码只给自己用，不要转给别人。丢了或泄露了，找管理员换新码。']]
   ],
   it: [
+    ['Novità 21 dicembre', ['Nuovi dati cliente: Partita IVA / codice fiscale estero, indirizzo di consegna, codice SDI, email, telefono. Per i clienti esteri scegli la regione «Estero»: l’SDI è facoltativo.', 'Per il venditore tutti i campi sono obbligatori (tranne le note): quelli mancanti sono in rosso ed elencati in alto. Serve una foto del documento per ogni persona con hotel o biglietto.', 'Viaggio: per ogni viaggiatore scegli andata e ritorno, solo andata o solo ritorno. Hotel, viaggio e cena hanno ciascuno un campo «Note / richieste».', 'Se il venditore modifica una voce già prenotata, la voce diventa «Modificato, da riprenotare» e l’amministratore vede cosa è cambiato (prima → dopo); le voci prenotate eliminate sono segnalate da annullare.', 'Nuovo «Hotel per il venditore»: nome, tipo camera, persone, check-in, check-out e foto documento.', 'Nuova scheda «Transfer» per l’amministratore: arrivi e partenze di voli e treni prenotati, raggruppati per giorno, ora e luogo, esportabili in Excel.']],
     ['A cosa serve', ['I venditori registrano i clienti che vengono allo showroom di Milano e indicano hotel, aereo/treno e ristorante che l’azienda deve prenotare.', 'L’azienda prenota e paga direttamente. L’amministratore inserisce poi i costi reali, per avere le statistiche per cliente e per venditore.', 'Funziona su telefono e computer; lingua italiana o cinese dal pulsante in alto.']],
     ['Accesso', ['Ognuno ha il proprio codice (es. ABCD-1234): inseriscilo e tocca «Entra».', 'Il venditore vede solo le proprie visite; l’amministratore vede tutto.']],
     ['Venditore: nuova visita', ['Tocca «Nuova visita».', 'Cliente: ragione sociale (obbligatoria), regione, nome, persone, data di arrivo, giorno e fascia della visita in showroom, eventuali note.', 'Hotel: «Serve», poi per ogni camera tipo (matrimoniale, doppia…) e numero di persone, nome di ogni ospite, check-in e check-out. «Aggiungi camera» per altre camere.', 'Viaggio: «Serve», poi per ogni viaggiatore aereo o treno, partenza, data e ora prevista di andata e di ritorno.', 'Cena: «Serve», poi data, coperti e se è una cena di gruppo (con il nome del gruppo).', 'Carica eventualmente le foto dei documenti e tocca «Salva». Nessun importo da inserire.']],
