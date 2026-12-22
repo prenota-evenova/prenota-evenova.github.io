@@ -35,7 +35,11 @@ button,input,select,textarea{font:inherit;color:inherit}
 .btn.danger{background:#fff;color:var(--bad);border:1px solid #f1c4bf}
 .btn.small{padding:6px 11px;font-size:13px;font-weight:500}
 .btn:disabled{opacity:.55;cursor:default}
-.fab{position:fixed;right:16px;bottom:calc(16px + env(safe-area-inset-bottom));box-shadow:0 6px 18px rgba(11,36,32,.35);background:var(--deep);color:var(--champ);border:1px solid var(--gold);border-radius:999px;padding:14px 20px;z-index:6}
+.fab,.btn.fabstyle{box-shadow:0 6px 18px rgba(11,36,32,.35);background:var(--deep);color:var(--champ);border:1px solid var(--gold);border-radius:999px;padding:14px 20px}
+.fab{position:fixed;right:16px;bottom:calc(16px + env(safe-area-inset-bottom));z-index:6}
+.btn.fabstyle{padding:10px 20px}
+.fab:hover:not(:disabled),.btn.fabstyle:hover:not(:disabled){background:var(--navy2)}
+.fab:active,.btn.fabstyle:active{transform:translateY(1px);box-shadow:0 3px 10px rgba(11,36,32,.35)}
 .stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px;margin-bottom:14px}
 .stat{background:#fff;border:1px solid var(--line);border-radius:var(--r);padding:12px}
 .stat b{display:block;font-size:20px;font-variant-numeric:tabular-nums}
@@ -283,7 +287,7 @@ const T = {
     hotelNote: '酒店备注 / 特殊要求', travelNote: '交通备注 / 特殊要求', mealNote: '晚餐备注 / 特殊要求', optional: '（选填）',
     travels_trip: '行程', trip_rt: '往返', trip_out: '只要去程（来米兰）', trip_back: '只要返程（离开米兰）', legOut: '去程：来米兰', legBack: '返程：离开米兰',
     travels_outNo: '去程航班号 / 车次', travels_outArr: '去程抵达时间', travels_outPlace: '抵达机场 / 车站', travels_backNo: '返程航班号 / 车次', travels_backDep: '返程出发时间', travels_backPlace: '返程出发机场 / 车站',
-    bs_changed: '有变更，需重订', chgTitle: '推销员改了这一项，需要重新预订：', chgLogTitle: '推销员的修改记录', chgDel: '删掉了（之前已预订，记得取消）', chgAdd: '新加的', chgBy: '修改人',
+    bs_changed: '有变更，需重订', nNeedRebook: '项有变更，需重订', chgTitle: '推销员改了这一项，需要重新预订：', chgLogTitle: '推销员的修改记录', chgDel: '删掉了（之前已预订，记得取消）', chgAdd: '新加的', chgBy: '修改人',
     idTitle: '证件照片（每位订房或订票的人一张，必传）', idNone: '先在上面填好入住人或出行人的姓名，这里会列出需要传证件照的人。', idOk: '已传', idMissing: '还没传', upIdOther: '其他证件',
     missTitle: '还有 {n} 项没填，填好才能保存：', missId: '{name} 的证件照片', e_email: '客户邮箱格式不对', e_required: '还有必填项没填',
     selfBtn: '+ 推销员自用酒店', selfNew: '推销员自用酒店', selfEdit: '自用酒店', selfName: '推销员姓名', lblSelf: '自用酒店', s1self: '一、推销员', h1self: '陪客户点货时推销员自己住的酒店，只需要填房间和入住信息。',
@@ -330,7 +334,7 @@ const T = {
     hotelNote: 'Note / richieste hotel', travelNote: 'Note / richieste viaggio', mealNote: 'Note / richieste cena', optional: '(facoltativo)',
     travels_trip: 'Tratta', trip_rt: 'Andata e ritorno', trip_out: 'Solo andata (verso Milano)', trip_back: 'Solo ritorno (da Milano)', legOut: 'Andata: verso Milano', legBack: 'Ritorno: da Milano',
     travels_outNo: 'Andata: volo / treno n.', travels_outArr: 'Andata: ora di arrivo', travels_outPlace: 'Arrivo a (aeroporto / stazione)', travels_backNo: 'Ritorno: volo / treno n.', travels_backDep: 'Ritorno: ora di partenza', travels_backPlace: 'Partenza da (aeroporto / stazione)',
-    bs_changed: 'Modificato, da riprenotare', chgTitle: 'Il venditore ha modificato questa voce, da riprenotare:', chgLogTitle: 'Modifiche del venditore', chgDel: 'eliminato (era già prenotato: ricordati di annullare)', chgAdd: 'aggiunto', chgBy: 'da',
+    bs_changed: 'Modificato, da riprenotare', nNeedRebook: 'da riprenotare', chgTitle: 'Il venditore ha modificato questa voce, da riprenotare:', chgLogTitle: 'Modifiche del venditore', chgDel: 'eliminato (era già prenotato: ricordati di annullare)', chgAdd: 'aggiunto', chgBy: 'da',
     idTitle: 'Foto documento (una per ogni persona con hotel o biglietto, obbligatoria)', idNone: 'Inserisci prima i nomi di ospiti e viaggiatori: qui comparirà l’elenco.', idOk: 'caricata', idMissing: 'mancante', upIdOther: 'Altri documenti',
     missTitle: 'Mancano {n} dati obbligatori:', missId: 'Foto documento di {name}', e_email: 'Email del cliente non valida', e_required: 'Mancano dati obbligatori',
     selfBtn: '+ Hotel per il venditore', selfNew: 'Hotel per il venditore', selfEdit: 'Hotel venditore', selfName: 'Nome venditore', lblSelf: 'Hotel venditore', s1self: '1. Venditore', h1self: 'Hotel per il venditore che accompagna i clienti in showroom: basta indicare camera e date.',
@@ -503,6 +507,8 @@ async function loadUsers() { try { users = (await api('users')).users; if (tab =
 let q = '', fSales = '', fStatus = '';
 const isAdmin = () => me && me.role === 'admin';
 const pill = v => `<span class="pill p-${esc(v || 'pending')}">${esc(t('st_' + (v || 'pending')))}</span>`;
+const nChanged = v => arr(v.rooms).concat(arr(v.travels), mealsOf(v)).filter(r => r.bst === 'changed').length;
+const visitStatus = v => nChanged(v) && ['pending', 'booked'].includes(v.status || 'pending') ? 'changed' : (v.status || 'pending');
 
 function render() {
   if (!me) return;
@@ -521,7 +527,7 @@ $('tabs').addEventListener('click', e => { const b = e.target.closest('[data-tab
 
 function filtered() {
   const n = s => String(s || '').toLowerCase();
-  return visits.filter(v => (!fSales || v.owner === fSales) && (!fStatus || (v.status || 'pending') === fStatus) &&
+  return visits.filter(v => (!fSales || v.owner === fSales) && (!fStatus || visitStatus(v) === fStatus) &&
     (!q || (isAdmin() ? [v.id, v.company, v.salesName, v.clientNames, v.region, ...arr(v.rooms).flatMap(r => [r.guests, r.guests2, r.guests3]), ...arr(v.travels).map(r => r.name)] : [v.company, v.clientNames]).some(x => n(x).includes(n(q)))))
     .sort((a, b) => String(b.visitFrom || b.id).localeCompare(String(a.visitFrom || a.id)));
 }
@@ -533,10 +539,10 @@ function renderVisits() {
   if (isAdmin()) h += `<select id="fSales"><option value="">${esc(t('allSales'))}</option>${owners.map(([c, nm]) => `<option value="${esc(c)}"${fSales === c ? ' selected' : ''}>${esc(nm)}</option>`).join('')}</select>`;
   h += `<select id="fStatus"><option value="">${esc(t('allStatus'))}</option>${STATUSES.map(s => `<option value="${s}"${fStatus === s ? ' selected' : ''}>${esc(t('st_' + s))}</option>`).join('')}</select>`;
   if (isAdmin()) h += `<button class="btn ghost" type="button" id="exportBtn">${esc(t('exportXlsx'))}</button>`;
-  h += `<button class="btn ghost" type="button" id="selfBtn">${esc(t('selfBtn'))}</button>`;
+  h += `<button class="btn fabstyle" type="button" id="selfBtn">${esc(t('selfBtn'))}</button>`;
   h += `</div>`;
   if (isAdmin()) {
-    const tot = list.reduce((a, v) => { a.clients += num(v.clientCount); a.cost += stats(v).cost; a.order += num(v.orderAmount); if (['pending', 'changed'].includes(v.status || 'pending')) a.todo++; return a; }, { clients: 0, cost: 0, order: 0, todo: 0 });
+    const tot = list.reduce((a, v) => { a.clients += num(v.clientCount); a.cost += stats(v).cost; a.order += num(v.orderAmount); if (['pending', 'changed'].includes(visitStatus(v))) a.todo++; return a; }, { clients: 0, cost: 0, order: 0, todo: 0 });
     h += `<div class="stats">
     <div class="stat"><b>${list.length}</b><span>${esc(t('nVisits'))}</span></div>
     <div class="stat"><b>${tot.clients}</b><span>${esc(t('aClients'))}</span></div>
@@ -555,7 +561,7 @@ function renderVisits() {
     const s = stats(v), nr = receipts.filter(r => r.visitId === v.id).length;
     const need = [s.rooms ? `🏨 ${s.rooms} ${esc(t('nRooms'))} · ${s.nights} ${esc(t('nNights'))}` : '', s.travelers ? `✈️ ${s.travelers} ${esc(t('nTravelers'))}` : '', s.dinner ? `🍽 ${s.dinner} ${esc(t('nDinner'))}` : ''].filter(Boolean);
     return `<div class="card" data-id="${esc(v.id)}" tabindex="0" role="button">
-      <div class="l1"><span class="co">${v.kind === 'self' ? `<span class="lbl lself">${esc(t('lblSelf'))}</span>${esc(v.clientNames || v.salesName || '—')}` : `<span class="lbl lc">${esc(t('lblClient'))}</span>${esc(v.company || '—')}`}${v.kind !== 'self' && (v.clientNames || v.clientCount) ? `<span class="sub"> · ${esc(v.clientNames || '')}${num(v.clientCount) > 1 ? ' ' + esc(t('andOthers')) + ' ' + num(v.clientCount) + ' ' + esc(t('persons')) : num(v.clientCount) === 1 ? ' (1 ' + esc(t('persons')) + ')' : ''}</span>` : ''}</span>${pill(v.status)}</div>
+      <div class="l1"><span class="co">${v.kind === 'self' ? `<span class="lbl lself">${esc(t('lblSelf'))}</span>${esc(v.clientNames || v.salesName || '—')}` : `<span class="lbl lc">${esc(t('lblClient'))}</span>${esc(v.company || '—')}`}${v.kind !== 'self' && (v.clientNames || v.clientCount) ? `<span class="sub"> · ${esc(v.clientNames || '')}${num(v.clientCount) > 1 ? ' ' + esc(t('andOthers')) + ' ' + num(v.clientCount) + ' ' + esc(t('persons')) : num(v.clientCount) === 1 ? ' (1 ' + esc(t('persons')) + ')' : ''}</span>` : ''}</span>${pill(visitStatus(v))}${nChanged(v) ? `<span class="pill p-changed">⚠ ${nChanged(v)} ${esc(t('nNeedRebook'))}</span>` : ''}</div>
       ${isAdmin() ? `<div class="sp"><span class="lbl ls">${esc(t('lblSales'))}</span>${esc(v.salesName)}</div>` : ''}
       <div class="meta"><span>📅 ${esc(v.visitFrom || '—')}</span>${v.sesDate ? `<span>🏛 ${esc(v.sesDate)}${v.sesSlot ? ' ' + esc(t('sl_' + v.sesSlot)) : ''}</span>` : ''}${nr ? `<span>📎 ${nr}</span>` : ''}<span>${esc(v.id)}</span></div>
       ${need.length ? `<div class="meta need">${need.map(x => `<span>${x}</span>`).join('')}</div>` : ''}
@@ -937,7 +943,7 @@ $('editForm').addEventListener('submit', async e => {
   payload.dinnerDate = ''; payload.dinnerPeople = '';
   if (isAdmin()) { payload.dinnerStatus = 'pending'; payload.dinnerCost = ''; payload.dinnerDetail = ''; }
   if (cur.id) payload.id = cur.id;
-  if (!isSelf() && !String(payload.company || '').trim()) { toast(t('e_invalid'), true); return; }
+  if (!isSelf() && !String(payload.company || '').trim()) { const el = document.querySelector('#editForm [name="company"]'); if (el) el.classList.add('miss'); showMissing([t('company')]); toast(t('e_invalid'), true); return; }
   if (payload.rooms.some(r => r.checkIn && r.checkOut && r.checkOut < r.checkIn) || payload.travels.some(r => r.outDate && r.backDate && r.backDate < r.outDate)) { toast(t('e_dates'), true); return; }
   $('saveBtn').disabled = true; busy++;
   try {
@@ -962,7 +968,10 @@ $('delBtn').addEventListener('click', async () => {
   if (!cur.id || !(await ask(t('confirmDel')))) return;
   try { await api('delete', { id: cur.id }); visits = visits.filter(v => v.id !== cur.id); $('edit').close(); render(); toast(t('deleted')); } catch (err) { toast(errMsg(err), true); }
 });
-document.querySelectorAll('dialog').forEach(d => d.addEventListener('click', e => { if (e.target.closest('[data-close]')) d.close(); }));
+document.querySelectorAll('dialog').forEach(d => { d.addEventListener('click', e => { if (e.target.closest('[data-close]')) d.close(); }); d.addEventListener('close', () => { const el = $('toast'); if (el.parentNode === d) { el.hidden = true; document.body.appendChild(el); } }); });
+/* 填好后自动收起「还有 N 项没填」的提示 */
+$('editBody').addEventListener('input', e => { if (e.target.classList) e.target.classList.remove('miss'); const b = $('missBox'); if (b && !b.hidden && !document.querySelector('#editForm .in.miss')) b.hidden = true; });
+$('editBody').addEventListener('change', e => { if (e.target.classList && e.target.value) e.target.classList.remove('miss'); const b = $('missBox'); if (b && !b.hidden && !document.querySelector('#editForm .in.miss')) b.hidden = true; });
 $('addBtn').addEventListener('click', () => openEdit(null));
 
 /* ---------- 导出 Excel ---------- */
@@ -1037,7 +1046,7 @@ $('helpBtn2').addEventListener('click', openHelp);
 
 /* ---------- 提示 ---------- */
 let toastTimer;
-function toast(msg, bad) { const el = $('toast'); el.textContent = msg; el.classList.toggle('bad', !!bad); el.hidden = false; clearTimeout(toastTimer); toastTimer = setTimeout(() => el.hidden = true, 2600); }
+function toast(msg, bad) { const el = $('toast'); const dlg = [...document.querySelectorAll('dialog[open]')].pop(); const host = dlg || document.body; if (el.parentNode !== host) host.appendChild(el); el.textContent = msg; el.classList.toggle('bad', !!bad); el.hidden = false; clearTimeout(toastTimer); toastTimer = setTimeout(() => el.hidden = true, 2600); }
 
 /* ---------- 启动 ---------- */
 applyStatic();
