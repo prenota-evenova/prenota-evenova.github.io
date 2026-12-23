@@ -154,6 +154,7 @@ label.f.wide{grid-column:1/-1}
 .idrow{display:flex;align-items:center;gap:8px;flex-wrap:wrap;padding:8px 0;border-bottom:1px solid var(--line)}
 .idrow:last-child{border-bottom:0}.idrow .nm{font-weight:600;min-width:120px}
 .idok{color:var(--ok);font-size:12.5px}.idno{color:var(--bad);font-size:12.5px}
+.reqm{color:#b3261e;font-size:11.5px;font-weight:600;white-space:nowrap}
 .leg{grid-column:1/-1;font-size:12.5px;font-weight:600;color:var(--navy);margin-top:2px;border-top:1px dashed var(--line);padding-top:8px}
 .chg{background:var(--warnbg);color:var(--warn);border-radius:8px;padding:7px 10px;font-size:12.5px;margin-bottom:8px}
 .chg ul{margin:4px 0 0;padding-left:18px}
@@ -257,13 +258,13 @@ const T = {
     search: '搜索客户、编号、推销员、入住人…', searchSales: '搜索客户名称或姓名…', allSales: '全部推销员', allStatus: '全部状态', exportXlsx: '导出 Excel',
     nVisits: '来访批次', none: '还没有记录。点右下角「新增来访」开始填写。', noMatch: '没有符合条件的记录。',
     manual: '使用说明', manualShort: '说明', loggedAs: '当前登录', demoTag: '测试账号', yes: '需要', no: '不需要', persons: '人', andOthers: '等', lblClient: '客户', lblSales: '推销员',
-    h1: '客户是谁、几个人、哪天到，约哪天来展厅看货（方便展厅安排接待）。', h2: '需要公司订酒店的，每个房间选房型、住几个人，填每位入住人的姓名，再填入住和退房日期。一个客户要几个房间就加几个。证件照片可以在下面「附件」里上传。', h3: '需要公司订机票或火车票的，每位出行人先选「往返 / 只要去程 / 只要返程」，再填出发地、日期和大概几点出发。', h4: '需要公司订晚餐的，填日期、几个人、是不是团体用餐；团体用餐再填集团名称。', h5: '每位订房或订票的人都要传一张证件照片（拍照就行），没传齐不能保存。', h6: '只有管理员能看到和修改这一栏。每个房间、每位出行人和晚餐的预订状态、实付金额，在上面各自的信息下面填，这里自动合计。',
-    guideTitle: '怎么用（3 步）', guide: ['点右下角「新增来访」，填客户公司信息和哪天到。所有项目都要填，红框就是没填的。', '依次填需要公司订的酒店、机票火车票和餐厅，不需要的就选「不需要」；每位订房订票的人传一张证件照。', '保存。公司会按你填的去订。之后行程有变化，打开这条直接改，公司会看到你改了什么并重新预订。自己陪客户要住酒店，点「推销员自用酒店」。'],
+    h1: '客户是谁、几个人；知道哪天来展厅看货的话也填上（方便展厅安排接待）。', h2: '需要公司订酒店的，每个房间选房型、住几个人，填每位入住人的姓名，再填入住和退房日期。一个客户要几个房间就加几个。证件照片可以在下面「附件」里上传。', h3: '需要公司订机票或火车票的，每位出行人先选「往返 / 只要去程 / 只要返程」，再填出发地、日期和大概几点出发。', h4: '需要公司订晚餐的，填日期、几个人、是不是团体用餐；团体用餐再填集团名称。', h5: '每位订房或订票的人都要传一张证件照片（拍照就行），没传齐不能保存。', h6: '只有管理员能看到和修改这一栏。每个房间、每位出行人和晚餐的预订状态、实付金额，在上面各自的信息下面填，这里自动合计。',
+    guideTitle: '怎么用（3 步）', guide: ['点右下角「新增来访」，填客户公司信息。标「*必填」的要填，红框就是还没填的。', '依次填需要公司订的酒店、机票火车票和餐厅，不需要的就选「不需要」；每位订房订票的人传一张证件照。', '保存。公司会按你填的去订。之后行程有变化，打开这条直接改，公司会看到你改了什么并重新预订。自己陪客户要住酒店，点「推销员自用酒店」。'],
     myCount: '我登记的来访', myPending: '等公司预订', myBooked: '已预订',
     aClients: '来访客户人数', aPending: '待处理', aCost: '实际费用合计', aOrder: '客户下单合计',
     newVisit: '新增来访', editVisit: '来访',
     s1: '一、客户来访', s2: '二、酒店', s3: '三、交通', s4: '四、晚餐', s5: '五、附件', s6: '六、预订状态与实际费用（管理员）',
-    company: '客户公司名称', region: '客户所在大区', clientNames: '客户姓名（写一个就行）', clientCount: '来访人数', visitFrom: '到访日期',
+    company: '客户公司名称', region: '客户所在大区', clientNames: '客户姓名（写一个就行）', clientCount: '来访人数', visitFrom: '到访日期', reqMark: '*必填', upCompany: '客户公司信息（照片或文件）',
     sesDate: '预约来展厅看货的日期', sesSlot: '时段', sl_am: '上午', sl_pm: '下午', sl_day: '全天', salesNote: '备注 / 特殊要求', salesName: '负责推销员',
     room: '房间', addRoom: '+ 再加一个房间', remove: '删除',
     rooms_roomType: '房型', rooms_occupants: '这间住几个人', rooms_guests: '入住人姓名', rooms_idNo: '证件号码（身份证 / 护照）', rooms_guests2: '第 2 位入住人姓名', rooms_idNo2: '第 2 位证件号码', rooms_guests3: '第 3 位入住人姓名', rooms_idNo3: '第 3 位证件号码', rt_double: '大床房', rt_twin: '双床房', rt_single: '单人房', rt_triple: '三人房', rt_other: '其他', rooms_checkIn: '入住日期', rooms_checkOut: '退房日期',
@@ -283,7 +284,7 @@ const T = {
     confirmDel: '确定删除这条来访？附件也会一起删除。', confirmLogout: '退出？下次要重新输入访问码。', confirmRegen: '给这个人换新码？旧码会立刻失效。',
     saved: '已保存', deleted: '已删除', uploaded: '已上传',
     e_unauthorized: '访问码无效或已停用。', e_setup: '后台还没初始化：请在 Apps Script 里运行 setup。', e_not_found: '这条记录已经不存在了。', e_invalid: '有内容没填对，客户公司名称必填。', e_dates: '退房日期不能早于入住日期，返程日期不能早于去程日期。', e_busy: '服务器忙，请稍后再试。', e_network: '网络连接有问题，请重试。', e_server_error: '服务器出错，请重试。', e_locked: '已结束或已取消的记录不能修改。', e_too_big: '文件太大（最多 8 MB）。',
-    piva: 'Partita IVA / 税号（海外客户填当地税号）', address: '发货地址', sdi: 'Codice SDI（海外客户可以不填）', email: '客户邮箱', phone: '客户联系电话', estero: '海外 Estero',
+    piva: 'Partita IVA / 税号（海外客户填当地税号）', address: '发货地址', sdi: 'Codice SDI', email: '客户邮箱', phone: '客户联系电话', estero: '海外 Estero',
     hotelNote: '酒店备注 / 特殊要求', travelNote: '交通备注 / 特殊要求', mealNote: '晚餐备注 / 特殊要求', optional: '（选填）',
     travels_trip: '行程', trip_rt: '往返', trip_out: '只要去程（来米兰）', trip_back: '只要返程（离开米兰）', legOut: '去程：来米兰', legBack: '返程：离开米兰',
     travels_outNo: '去程航班号 / 车次', travels_outArr: '去程抵达时间', travels_outPlace: '抵达机场 / 车站', travels_backNo: '返程航班号 / 车次', travels_backDep: '返程出发时间', travels_backPlace: '返程出发机场 / 车站',
@@ -304,13 +305,13 @@ const T = {
     search: 'Cerca cliente, numero, venditore, ospite…', searchSales: 'Cerca cliente…', allSales: 'Tutti i venditori', allStatus: 'Tutti gli stati', exportXlsx: 'Esporta Excel',
     nVisits: 'visite', none: 'Nessuna visita. Tocca «Nuova visita» per iniziare.', noMatch: 'Nessun risultato.',
     manual: 'Istruzioni', manualShort: 'Aiuto', loggedAs: 'Accesso come', demoTag: 'account di prova', yes: 'Serve', no: 'Non serve', persons: 'pers.', andOthers: '+', lblClient: 'Cliente', lblSales: 'Venditore',
-    h1: 'Chi è il cliente, quante persone, quando arriva e quando viene in showroom.', h2: 'Se l’azienda deve prenotare l’hotel: per ogni camera tipo e numero di persone, nome di ogni ospite, check-in e check-out. Aggiungi tutte le camere necessarie. Le foto dei documenti si caricano in «Allegati».', h3: 'Se l’azienda deve prenotare aereo o treno: per ogni viaggiatore scegli andata e ritorno, solo andata o solo ritorno, poi partenza, data e ora indicativa.', h4: 'Se l’azienda deve prenotare la cena: data, persone e se è una cena di gruppo; per i gruppi indica anche il nome del gruppo.', h5: 'Per ogni persona con hotel o biglietto serve una foto del documento (basta una foto): senza non si può salvare.', h6: 'Visibile e modificabile solo dall’amministratore. Stato e importo pagato di ogni camera, viaggiatore e cena si inseriscono sotto ciascuno; qui il totale.',
-    guideTitle: 'Come si usa (3 passi)', guide: ['Tocca «Nuova visita» e inserisci i dati del cliente e la data di arrivo. Tutti i campi sono obbligatori: quelli in rosso mancano.', 'Compila hotel, aereo/treno e cena da prenotare («Non serve» se non servono) e carica una foto del documento per ogni persona.', 'Salva. Se il programma cambia, riapri la visita e correggi: l’azienda vede cosa è cambiato e riprenota. Per il tuo hotel usa «Hotel per il venditore».'],
+    h1: 'Chi è il cliente e quante persone; se lo sai, quando viene in showroom.', h2: 'Se l’azienda deve prenotare l’hotel: per ogni camera tipo e numero di persone, nome di ogni ospite, check-in e check-out. Aggiungi tutte le camere necessarie. Le foto dei documenti si caricano in «Allegati».', h3: 'Se l’azienda deve prenotare aereo o treno: per ogni viaggiatore scegli andata e ritorno, solo andata o solo ritorno, poi partenza, data e ora indicativa.', h4: 'Se l’azienda deve prenotare la cena: data, persone e se è una cena di gruppo; per i gruppi indica anche il nome del gruppo.', h5: 'Per ogni persona con hotel o biglietto serve una foto del documento (basta una foto): senza non si può salvare.', h6: 'Visibile e modificabile solo dall’amministratore. Stato e importo pagato di ogni camera, viaggiatore e cena si inseriscono sotto ciascuno; qui il totale.',
+    guideTitle: 'Come si usa (3 passi)', guide: ['Tocca «Nuova visita» e inserisci i dati del cliente. I campi «*obbligatorio» vanno compilati: quelli in rosso mancano.', 'Compila hotel, aereo/treno e cena da prenotare («Non serve» se non servono) e carica una foto del documento per ogni persona.', 'Salva. Se il programma cambia, riapri la visita e correggi: l’azienda vede cosa è cambiato e riprenota. Per il tuo hotel usa «Hotel per il venditore».'],
     myCount: 'Visite registrate', myPending: 'Da prenotare', myBooked: 'Prenotate',
     aClients: 'Clienti in visita', aPending: 'Da gestire', aCost: 'Costi reali totali', aOrder: 'Ordini clienti',
     newVisit: 'Nuova visita', editVisit: 'Visita',
     s1: '1. Visita cliente', s2: '2. Hotel', s3: '3. Viaggio', s4: '4. Cena', s5: '5. Allegati', s6: '6. Stato prenotazione e costi reali (amministratore)',
-    company: 'Ragione sociale cliente', region: 'Regione cliente', clientNames: 'Nome cliente (basta uno)', clientCount: 'Numero di persone', visitFrom: 'Data arrivo',
+    company: 'Ragione sociale cliente', region: 'Regione cliente', clientNames: 'Nome cliente (basta uno)', clientCount: 'Numero di persone', visitFrom: 'Data arrivo', reqMark: '*obbligatorio', upCompany: 'Informazioni aziendali del cliente (foto o file)',
     sesDate: 'Data visita showroom', sesSlot: 'Fascia', sl_am: 'mattina', sl_pm: 'pomeriggio', sl_day: 'tutto il giorno', salesNote: 'Note / richieste', salesName: 'Venditore',
     room: 'Camera', addRoom: '+ Aggiungi camera', remove: 'Rimuovi',
     rooms_roomType: 'Tipo camera', rooms_occupants: 'Persone in camera', rooms_guests: 'Nome ospite/i', rooms_idNo: 'N. documento (carta d’identità / passaporto)', rooms_guests2: '2° ospite: nome', rooms_idNo2: '2° ospite: documento', rooms_guests3: '3° ospite: nome', rooms_idNo3: '3° ospite: documento', rt_double: 'Matrimoniale', rt_twin: 'Doppia (2 letti)', rt_single: 'Singola', rt_triple: 'Tripla', rt_other: 'Altro', rooms_checkIn: 'Check-in', rooms_checkOut: 'Check-out',
@@ -330,7 +331,7 @@ const T = {
     confirmDel: 'Eliminare questa visita? Anche gli allegati verranno eliminati.', confirmLogout: 'Uscire? Dovrai reinserire il codice.', confirmRegen: 'Generare un nuovo codice? Quello attuale smetterà di funzionare.',
     saved: 'Salvato', deleted: 'Eliminato', uploaded: 'Caricato',
     e_unauthorized: 'Codice non valido o disattivato.', e_setup: 'Backend non inizializzato: esegui setup in Apps Script.', e_not_found: 'Questa visita non esiste più.', e_invalid: 'Alcuni dati non sono validi; la ragione sociale è obbligatoria.', e_dates: 'Il check-out non può precedere il check-in, né il ritorno l’andata.', e_busy: 'Server occupato, riprova.', e_network: 'Connessione assente, riprova.', e_server_error: 'Errore del server, riprova.', e_locked: 'Le visite concluse o annullate non si possono modificare.', e_too_big: 'File troppo grande (max 8 MB).',
-    piva: 'Partita IVA / codice fiscale estero', address: 'Indirizzo di consegna', sdi: 'Codice SDI (facoltativo per clienti esteri)', email: 'Email cliente', phone: 'Telefono cliente', estero: 'Estero',
+    piva: 'Partita IVA / codice fiscale estero', address: 'Indirizzo di consegna', sdi: 'Codice SDI', email: 'Email cliente', phone: 'Telefono cliente', estero: 'Estero',
     hotelNote: 'Note / richieste hotel', travelNote: 'Note / richieste viaggio', mealNote: 'Note / richieste cena', optional: '(facoltativo)',
     travels_trip: 'Tratta', trip_rt: 'Andata e ritorno', trip_out: 'Solo andata (verso Milano)', trip_back: 'Solo ritorno (da Milano)', legOut: 'Andata: verso Milano', legBack: 'Ritorno: da Milano',
     travels_outNo: 'Andata: volo / treno n.', travels_outArr: 'Andata: ora di arrivo', travels_outPlace: 'Arrivo a (aeroporto / stazione)', travels_backNo: 'Ritorno: volo / treno n.', travels_backDep: 'Ritorno: ora di partenza', travels_backPlace: 'Partenza da (aeroporto / stazione)',
@@ -528,7 +529,7 @@ function filtered() {
   const n = s => String(s || '').toLowerCase();
   return visits.filter(v => (!fSales || v.owner === fSales) && (!fStatus || visitStatus(v) === fStatus) &&
     (!q || (isAdmin() ? [v.id, v.company, v.salesName, v.clientNames, v.region, ...arr(v.rooms).flatMap(r => [r.guests, r.guests2, r.guests3]), ...arr(v.travels).map(r => r.name)] : [v.company, v.clientNames]).some(x => n(x).includes(n(q)))))
-    .sort((a, b) => String(b.visitFrom || b.id).localeCompare(String(a.visitFrom || a.id)));
+    .sort((a, b) => String(b.sesDate || b.id).localeCompare(String(a.sesDate || a.id)));
 }
 
 function renderVisits() {
@@ -562,7 +563,7 @@ function renderVisits() {
     return `<div class="card" data-id="${esc(v.id)}" tabindex="0" role="button">
       <div class="l1"><span class="co">${v.kind === 'self' ? `<span class="lbl lself">${esc(t('lblSelf'))}</span>${esc(v.clientNames || v.salesName || '—')}` : `<span class="lbl lc">${esc(t('lblClient'))}</span>${esc(v.company || '—')}`}${v.kind !== 'self' && (v.clientNames || v.clientCount) ? `<span class="sub"> · ${esc(v.clientNames || '')}${num(v.clientCount) > 1 ? ' ' + esc(t('andOthers')) + ' ' + num(v.clientCount) + ' ' + esc(t('persons')) : num(v.clientCount) === 1 ? ' (1 ' + esc(t('persons')) + ')' : ''}</span>` : ''}</span>${pill(visitStatus(v))}${nChanged(v) ? `<span class="pill p-changed">⚠ ${nChanged(v)} ${esc(t('nNeedRebook'))}</span>` : ''}</div>
       ${isAdmin() ? `<div class="sp"><span class="lbl ls">${esc(t('lblSales'))}</span>${esc(v.salesName)}</div>` : ''}
-      <div class="meta"><span>📅 ${esc(v.visitFrom || '—')}</span>${v.sesDate ? `<span>🏛 ${esc(v.sesDate)}${v.sesSlot ? ' ' + esc(t('sl_' + v.sesSlot)) : ''}</span>` : ''}${nr ? `<span>📎 ${nr}</span>` : ''}<span>${esc(v.id)}</span></div>
+      <div class="meta">${v.sesDate ? `<span>🏛 ${esc(v.sesDate)}${v.sesSlot ? ' ' + esc(t('sl_' + v.sesSlot)) : ''}</span>` : ''}${nr ? `<span>📎 ${nr}</span>` : ''}<span>${esc(v.id)}</span></div>
       ${need.length ? `<div class="meta need">${need.map(x => `<span>${x}</span>`).join('')}</div>` : ''}
       ${isAdmin() && (s.rooms || s.travelers || s.meals) ? `<div class="meta bk">${s.rooms ? `<span>🏨 ${esc(t('bookedOf'))} ${s.roomsBooked}/${s.rooms} · <b>${money(s.hotel)}</b></span>` : ''}${s.travelers ? `<span>✈️ ${esc(t('bookedOf'))} ${s.travelsBooked}/${s.travelers} · <b>${money(s.travel)}</b></span>` : ''}${s.meals ? `<span>🍽 ${esc(t('bookedOf'))} ${s.mealsBooked}/${s.meals} · <b>${money(s.dinnerCost)}</b></span>` : ''}</div>` : ''}
       ${isAdmin() && (s.cost || num(v.orderAmount)) ? `<div class="money"><span>${esc(t('totalCost'))} <b>${money(s.cost)}</b></span>${num(v.orderAmount) ? `<span>${esc(t('orderAmount')).replace(' (€)', '')} <b>${money(v.orderAmount)}</b></span>` : ''}</div>` : ''}
@@ -656,41 +657,46 @@ function renderSettings() {
 
 /* ---------- 编辑 ---------- */
 let cur = null, pendingFiles = [], locked = false, xOpen = {};
+const REQ_TOP = ['company', 'region', 'phone', 'clientNames', 'clientCount'];
+const REQ_ITEM = { rooms: ['roomType', 'occupants', 'guests', 'guests2', 'guests3', 'checkIn', 'checkOut'], travels: ['mode', 'trip', 'name', 'from', 'outDate', 'outTime', 'backFrom', 'backDate', 'backTime'], meals: ['date', 'people', 'groupName'] };
+const reqMark = () => ` <span class="reqm">${esc(t('reqMark'))}</span>`;
 function field(k, type, opts) {
   const v = cur[k] == null ? '' : cur[k];
   const ro = opts && opts.ro;
-  if (type === 'region') return `<label class="f">${esc(t(k))}<select class="in" name="${k}"${ro ? ' disabled' : ''}><option value="">${esc(t('choose'))}</option>${REGIONS.map(z => `<option value="${esc(z)}"${v === z ? ' selected' : ''}>${esc(z === 'Estero' ? t('estero') : z)}</option>`).join('')}${v && !REGIONS.includes(v) ? `<option value="${esc(v)}" selected>${esc(v)}</option>` : ''}</select></label>`;
-  if (type === 'count') return `<label class="f">${esc(t(k))}<select class="in" name="${k}"${ro ? ' disabled' : ''}><option value="">${esc(t('choose'))}</option>${Array.from({ length: 20 }, (_, i) => i + 1).map(n => `<option value="${n}"${String(v) === String(n) ? ' selected' : ''}>${n} ${esc(t('persons'))}</option>`).join('')}</select></label>`;
-  if (type === 'select') return `<label class="f">${esc(t(k))}<select class="in" name="${k}"${ro ? ' disabled' : ''}>${opts.blank === false ? '' : `<option value="">${esc(t('choose'))}</option>`}${opts.list.map(o => `<option value="${o}"${String(v) === o ? ' selected' : ''}>${esc(t(opts.p + '_' + o))}</option>`).join('')}</select></label>`;
+  const lab = esc(t(k)) + (REQ_TOP.includes(k) ? reqMark() : '');
+  if (type === 'region') return `<label class="f"><span>${lab}</span><select class="in" name="${k}"${ro ? ' disabled' : ''}><option value="">${esc(t('choose'))}</option>${REGIONS.map(z => `<option value="${esc(z)}"${v === z ? ' selected' : ''}>${esc(z === 'Estero' ? t('estero') : z)}</option>`).join('')}${v && !REGIONS.includes(v) ? `<option value="${esc(v)}" selected>${esc(v)}</option>` : ''}</select></label>`;
+  if (type === 'count') return `<label class="f"><span>${lab}</span><select class="in" name="${k}"${ro ? ' disabled' : ''}><option value="">${esc(t('choose'))}</option>${Array.from({ length: 20 }, (_, i) => i + 1).map(n => `<option value="${n}"${String(v) === String(n) ? ' selected' : ''}>${n} ${esc(t('persons'))}</option>`).join('')}</select></label>`;
+  if (type === 'select') return `<label class="f"><span>${lab}</span><select class="in" name="${k}"${ro ? ' disabled' : ''}>${opts.blank === false ? '' : `<option value="">${esc(t('choose'))}</option>`}${opts.list.map(o => `<option value="${o}"${String(v) === o ? ' selected' : ''}>${esc(t(opts.p + '_' + o))}</option>`).join('')}</select></label>`;
   const attrs = type === 'num' ? ' inputmode="decimal"' : type === 'date' ? ' type="date"' : type === 'email' ? ' type="email" inputmode="email" autocapitalize="off"' : type === 'tel' ? ' type="tel" inputmode="tel"' : '';
-  return `<label class="f${opts && opts.wide ? ' wide' : ''}"><span>${esc(t(k))}${/Note$/.test(k) ? ' <span class="hint" style="margin:0">' + esc(t('optional')) + '</span>' : ''}</span><input class="in" name="${k}"${attrs} value="${esc(v)}"${ro ? ' readonly' : ''} autocomplete="off"></label>`;
+  return `<label class="f${opts && opts.wide ? ' wide' : ''}"><span>${lab}${/Note$/.test(k) ? ' <span class="hint" style="margin:0">' + esc(t('optional')) + '</span>' : ''}</span><input class="in" name="${k}"${attrs} value="${esc(v)}"${ro ? ' readonly' : ''} autocomplete="off"></label>`;
 }
 /* 可重复的房间 / 出行人 */
 function sub(g, i, k, type) {
   const v = (cur[g][i] || {})[k] == null ? '' : cur[g][i][k];
+  const lab = `<span>${esc(t(g + '_' + k))}${REQ_ITEM[g].includes(k) ? reqMark() : ''}</span>`;
   const a = `data-g="${g}" data-i="${i}" data-k="${k}"`;
-  if (type === 'bst') return `<label class="f">${esc(t(g + '_' + k))}<select class="in" ${a}>${BST.map(o => `<option value="${o}"${(v || 'pending') === o ? ' selected' : ''}>${esc(t('bs_' + o))}</option>`).join('')}</select></label>`;
-  if (type === 'detail') return `<label class="f wide">${esc(t(g + '_' + k))}<input class="in" ${a} value="${esc(v)}" autocomplete="off"></label>`;
-  if (type === 'paid') return `<label class="f">${esc(t(g + '_' + k))}<input class="in" ${a} inputmode="decimal" value="${esc(v)}" autocomplete="off"></label>`;
-  const pick = (list, p, blank) => `<label class="f">${esc(t(g + '_' + k))}<select class="in" ${a}${locked ? ' disabled' : ''}>${blank ? `<option value="">${esc(t('choose'))}</option>` : ''}${list.map(o => `<option value="${o}"${String(v) === String(o) ? ' selected' : ''}>${esc(p ? t(p + '_' + o) : p === null ? o + ' ' + t('persons') : o)}</option>`).join('')}</select></label>`;
+  if (type === 'bst') return `<label class="f">${lab}<select class="in" ${a}>${BST.map(o => `<option value="${o}"${(v || 'pending') === o ? ' selected' : ''}>${esc(t('bs_' + o))}</option>`).join('')}</select></label>`;
+  if (type === 'detail') return `<label class="f wide">${lab}<input class="in" ${a} value="${esc(v)}" autocomplete="off"></label>`;
+  if (type === 'paid') return `<label class="f">${lab}<input class="in" ${a} inputmode="decimal" value="${esc(v)}" autocomplete="off"></label>`;
+  const pick = (list, p, blank) => `<label class="f">${lab}<select class="in" ${a}${locked ? ' disabled' : ''}>${blank ? `<option value="">${esc(t('choose'))}</option>` : ''}${list.map(o => `<option value="${o}"${String(v) === String(o) ? ' selected' : ''}>${esc(p ? t(p + '_' + o) : p === null ? o + ' ' + t('persons') : o)}</option>`).join('')}</select></label>`;
   if (type === 'trip') return pick(['rt', 'out', 'back'], 'trip', false);
   if (type === 'leg') return `<div class="leg">${esc(t(k))}</div>`;
-  if (type === 'time') return `<label class="f">${esc(t(g + '_' + k))}<input class="in" ${a} type="time" value="${esc(v)}" autocomplete="off"></label>`;
-  if (type === 'place') return `<label class="f">${esc(t(g + '_' + k))}<input class="in" ${a} value="${esc(v)}" autocomplete="off"></label>`;
-  if (type === 'admintext') return `<label class="f">${esc(t(g + '_' + k))}<input class="in" ${a} value="${esc(v)}" autocomplete="off"></label>`;
+  if (type === 'time') return `<label class="f">${lab}<input class="in" ${a} type="time" value="${esc(v)}" autocomplete="off"></label>`;
+  if (type === 'place') return `<label class="f">${lab}<input class="in" ${a} value="${esc(v)}" autocomplete="off"></label>`;
+  if (type === 'admintext') return `<label class="f">${lab}<input class="in" ${a} value="${esc(v)}" autocomplete="off"></label>`;
   if (type === 'roomType') return pick(['double', 'twin', 'single', 'triple', 'other'], 'rt', true);
   if (type === 'occ') return pick(['1', '2', '3'], null, false);
   if (type === 'count') return pick(Array.from({ length: 30 }, (_, n) => String(n + 1)), null, true);
   if (type === 'hour') return pick(Array.from({ length: 24 }, (_, n) => String(n).padStart(2, '0') + ':00'), '', true);
   if (type === 'kind') return pick(['lunch', 'dinner', 'other'], 'mk', false);
-  if (type === 'group') return `<label class="f">${esc(t(g + '_' + k))}<select class="in" ${a}${locked ? ' disabled' : ''}>${[['', 'no'], ['yes', 'yes']].map(([o, l]) => `<option value="${o}"${String(v) === o ? ' selected' : ''}>${esc(t('gp_' + l))}</option>`).join('')}</select></label>`;
-  if (type === 'mode') return `<label class="f">${esc(t(g + '_' + k))}<select class="in" ${a}${locked ? ' disabled' : ''}>${['flight', 'train'].map(o => `<option value="${o}"${v === o ? ' selected' : ''}>${esc(t('tm_' + o))}</option>`).join('')}</select></label>`;
-  return `<label class="f">${esc(t(g + '_' + k))}<input class="in" ${a}${type === 'date' ? ' type="date"' : ''} value="${esc(v)}"${locked ? ' readonly' : ''} autocomplete="off"></label>`;
+  if (type === 'group') return `<label class="f">${lab}<select class="in" ${a}${locked ? ' disabled' : ''}>${[['', 'no'], ['yes', 'yes']].map(([o, l]) => `<option value="${o}"${String(v) === o ? ' selected' : ''}>${esc(t('gp_' + l))}</option>`).join('')}</select></label>`;
+  if (type === 'mode') return `<label class="f">${lab}<select class="in" ${a}${locked ? ' disabled' : ''}>${['flight', 'train'].map(o => `<option value="${o}"${v === o ? ' selected' : ''}>${esc(t('tm_' + o))}</option>`).join('')}</select></label>`;
+  return `<label class="f">${lab}<input class="in" ${a}${type === 'date' ? ' type="date"' : ''} value="${esc(v)}"${locked ? ' readonly' : ''} autocomplete="off"></label>`;
 }
 const GROUPS = {
-  rooms: { label: 'room', add: 'addRoom', fields: it => [['roomType', 'roomType'], ['occupants', 'occ'], ['guests', 'text']].concat(num(it.occupants) >= 2 ? [['guests2', 'text']] : [], num(it.occupants) >= 3 ? [['guests3', 'text']] : [], [['checkIn', 'date'], ['checkOut', 'date']]), blank: () => ({ uid: rid(), roomType: '', occupants: '1', guests: '', checkIn: cur.visitFrom || '', checkOut: '' }) },
-  travels: { label: 'traveler', add: 'addTraveler', fields: it => { const tr = it.trip || 'rt'; return [['mode', 'mode'], ['trip', 'trip'], ['name', 'text']].concat(tr !== 'back' ? [['legOut', 'leg'], ['from', 'text'], ['outDate', 'date'], ['outTime', 'hour']] : [], tr !== 'out' ? [['legBack', 'leg'], ['backFrom', 'text'], ['backDate', 'date'], ['backTime', 'hour']] : []); }, blank: () => { const p = cur.travels[cur.travels.length - 1]; return { uid: rid(), trip: p ? p.trip || 'rt' : 'rt', mode: p ? p.mode : 'flight', name: '', from: p ? p.from : '', outDate: p ? p.outDate : (cur.visitFrom || ''), outTime: p ? p.outTime || '' : '', backFrom: 'Milano', backDate: p ? p.backDate : '', backTime: p ? p.backTime || '' : '' }; } },
-  meals: { label: 'meal', add: 'addMeal', fields: it => [['date', 'date'], ['people', 'count'], ['group', 'group']].concat(it.group === 'yes' ? [['groupName', 'text']] : []), blank: () => { const p = cur.meals[cur.meals.length - 1]; return { uid: rid(), date: p ? p.date : (cur.visitFrom || ''), kind: 'dinner', people: p ? p.people : (cur.clientCount || ''), group: '', groupName: '' }; } }
+  rooms: { label: 'room', add: 'addRoom', fields: it => [['roomType', 'roomType'], ['occupants', 'occ'], ['guests', 'text']].concat(num(it.occupants) >= 2 ? [['guests2', 'text']] : [], num(it.occupants) >= 3 ? [['guests3', 'text']] : [], [['checkIn', 'date'], ['checkOut', 'date']]), blank: () => ({ uid: rid(), roomType: '', occupants: '1', guests: '', checkIn: cur.sesDate || '', checkOut: '' }) },
+  travels: { label: 'traveler', add: 'addTraveler', fields: it => { const tr = it.trip || 'rt'; return [['mode', 'mode'], ['trip', 'trip'], ['name', 'text']].concat(tr !== 'back' ? [['legOut', 'leg'], ['from', 'text'], ['outDate', 'date'], ['outTime', 'hour']] : [], tr !== 'out' ? [['legBack', 'leg'], ['backFrom', 'text'], ['backDate', 'date'], ['backTime', 'hour']] : []); }, blank: () => { const p = cur.travels[cur.travels.length - 1]; return { uid: rid(), trip: p ? p.trip || 'rt' : 'rt', mode: p ? p.mode : 'flight', name: '', from: p ? p.from : '', outDate: p ? p.outDate : (cur.sesDate || ''), outTime: p ? p.outTime || '' : '', backFrom: 'Milano', backDate: p ? p.backDate : '', backTime: p ? p.backTime || '' : '' }; } },
+  meals: { label: 'meal', add: 'addMeal', fields: it => [['date', 'date'], ['people', 'count'], ['group', 'group']].concat(it.group === 'yes' ? [['groupName', 'text']] : []), blank: () => { const p = cur.meals[cur.meals.length - 1]; return { uid: rid(), date: p ? p.date : (cur.sesDate || ''), kind: 'dinner', people: p ? p.people : (cur.clientCount || ''), group: '', groupName: '' }; } }
 };
 function renderGroup(g) {
   const G = GROUPS[g], box = $('g_' + g); if (!box) return;
@@ -785,7 +791,7 @@ function openEdit(v, keep, kind) {
   if (isAdmin() && log.length) h += `<div class="chg" style="margin:0"><b>${esc(t('chgLogTitle'))}</b>${log.slice(-5).reverse().map(e => `<div style="margin-top:6px">${esc(e.at || '')} · ${esc(e.by || '')}<ul>${arr(e.items).map(c => `<li>${esc(fmtChange(c))}</li>`).join('')}</ul></div>`).join('')}</div>`;
   if (isSelf()) {
     h += `<div class="sec"><h3>${esc(t('s1self'))}</h3><p class="hint" style="margin:-4px 0 10px">${esc(t('h1self'))}</p><div class="grid">
-      <label class="f">${esc(t('selfName'))}<input class="in" name="clientNames" value="${esc(cur.clientNames || '')}"${locked ? ' readonly' : ''} autocomplete="off"></label>
+      <label class="f"><span>${esc(t('selfName'))}${reqMark()}</span><input class="in" name="clientNames" value="${esc(cur.clientNames || '')}"${locked ? ' readonly' : ''} autocomplete="off"></label>
     </div></div>
     <div class="sec"><h3>${esc(t('s2'))}</h3><div id="g_rooms"></div><p class="hint sumline" id="sumH"></p><div class="grid" style="margin-top:6px">${field('hotelNote', 'text', nro)}</div></div>`;
   } else {
@@ -794,7 +800,7 @@ function openEdit(v, keep, kind) {
     ${field('company', 'text', ro)}${field('piva', 'text', ro)}${field('sdi', 'text', ro)}${field('region', 'region', ro)}
     ${field('address', 'text', nro)}${field('email', 'email', ro)}${field('phone', 'tel', ro)}
     ${field('clientNames', 'text', ro)}${field('clientCount', 'count', ro)}
-    ${field('visitFrom', 'date', ro)}${field('sesDate', 'date', ro)}${field('sesSlot', 'select', { list: ['am', 'pm', 'day'], p: 'sl', ro: locked })}
+    ${field('sesDate', 'date', ro)}${field('sesSlot', 'select', { list: ['am', 'pm', 'day'], p: 'sl', ro: locked })}
     ${field('salesNote', 'text', nro)}
   </div></div>
   <div class="sec" data-x="H"><div class="sh"><h3>${esc(t('s2'))}</h3>${yn('H')}</div><div class="xb"><p class="hint" style="margin:-4px 0 10px">${esc(t('h2'))}</p><div id="g_rooms"></div><p class="hint sumline" id="sumH"></p><div class="grid" style="margin-top:6px">${field('hotelNote', 'text', nro)}</div></div></div>
@@ -831,25 +837,33 @@ function idPeople() {
   const seen = new Set(); return names.filter(n => { const k = normRef(n); if (seen.has(k)) return false; seen.add(k); return true; });
 }
 const idFilesOf = name => ({ rs: cur.id ? receipts.filter(r => r.visitId === cur.id && r.category === 'id' && normRef(r.ref) === normRef(name)) : [], ps: pendingFiles.map((p, i) => [p, i]).filter(([p]) => p.category === 'id' && normRef(p.ref) === normRef(name)) });
+const COMPANY_REF = 'company-info';
+const isCompanyFile = r => r.category === 'other' && r.ref === COMPANY_REF;
 function renderReceipts() {
   const box = $('rcBox'); if (!box) return;
   const thumbs = (rs, ps) => `${ps.map(([p, i]) => `<span class="thumb">${p.mime === 'application/pdf' ? 'PDF' : '🖼'} <span class="hint" style="margin:0">${esc(t('willUpload'))}</span><button type="button" class="del" data-delp="${i}">✕</button></span>`).join('')}
       ${rs.map(r => `<span class="thumb">${r.mime === 'application/pdf' ? 'PDF' : '🖼'} <button type="button" data-view="${esc(r.id)}">${esc(t('view'))}</button>${locked ? '' : `<button type="button" class="del" data-delr="${esc(r.id)}">✕</button>`}</span>`).join('')}`;
   const ppl = idPeople();
-  let h = `<div style="margin-bottom:12px"><b style="font-size:13px">${esc(t('idTitle'))}</b>`;
+  let h = `<div style="margin-bottom:12px"><b style="font-size:13px">${esc(t('idTitle'))}</b>${reqMark()}`;
   h += ppl.length ? ppl.map(n => { const { rs, ps } = idFilesOf(n), ok = rs.length + ps.length > 0;
     return `<div class="idrow" data-idrow="${esc(normRef(n))}"><span class="nm">${esc(n)}</span><span class="${ok ? 'idok' : 'idno'}">${ok ? '✓ ' + esc(t('idOk')) : '✗ ' + esc(t('idMissing'))}</span><span class="rc" style="margin:0">${thumbs(rs, ps)}</span>${locked ? '' : `<label class="up">＋ ${esc(t('add'))}<input type="file" accept="image/*,application/pdf" data-cat="id" data-ref="${esc(n)}"></label>`}</div>`; }).join('')
     : `<p class="hint">${esc(t('idNone'))}</p>`;
   h += '</div>';
   const known = new Set(ppl.map(normRef));
-  const cats = [['idx', 'upIdOther'], ['ticket', 'upTicket'], ['invoice', 'upInvoice'], ['other', 'upOther']].filter(c => isAdmin() || c[0] === 'other' || (cur.id && receipts.some(r => r.visitId === cur.id && (c[0] === 'idx' ? r.category === 'id' && !known.has(normRef(r.ref)) : r.category === c[0]))));
+  const cats = [['idx', 'upIdOther'], ['ticket', 'upTicket'], ['invoice', 'upInvoice'], ['other', 'upOther']].filter(c => isAdmin() || c[0] === 'other' || (cur.id && receipts.some(r => r.visitId === cur.id && (c[0] === 'idx' ? r.category === 'id' && !known.has(normRef(r.ref)) : r.category === c[0] && !isCompanyFile(r)))));
   h += cats.map(([c, l]) => {
-    const match = r => c === 'idx' ? r.category === 'id' && !known.has(normRef(r.ref)) : r.category === c;
+    const match = r => c === 'idx' ? r.category === 'id' && !known.has(normRef(r.ref)) : r.category === c && !isCompanyFile(r);
     const rs = cur.id ? receipts.filter(r => r.visitId === cur.id && match(r)) : [];
     const ps = pendingFiles.map((p, i) => [p, i]).filter(([p]) => match(p));
     return `<div style="margin-bottom:10px"><b style="font-size:13px">${esc(t(l))}</b> <span class="hint">(${rs.length + ps.length})</span><div class="rc">${thumbs(rs, ps)}
       ${locked ? '' : `<label class="up">＋ ${esc(t('add'))}<input type="file" accept="image/*,application/pdf" multiple data-cat="${c === 'idx' ? 'id' : c}"></label>`}</div></div>`;
   }).join('');
+  if (!isSelf()) {
+    const rs = cur.id ? receipts.filter(r => r.visitId === cur.id && isCompanyFile(r)) : [];
+    const ps = pendingFiles.map((p, i) => [p, i]).filter(([p]) => isCompanyFile(p));
+    h += `<div id="companyFiles" style="border-top:1px solid var(--line);padding-top:10px"><b style="font-size:13px">${esc(t('upCompany'))}</b> <span class="hint">${esc(t('optional'))}(${rs.length + ps.length})</span><div class="rc">${thumbs(rs, ps)}
+      ${locked ? '' : `<label class="up">＋ ${esc(t('add'))}<input type="file" accept="image/*,application/pdf" multiple data-cat="other" data-ref="${COMPANY_REF}"></label>`}</div></div>`;
+  }
   box.innerHTML = h;
 }
 $('editBody').addEventListener('change', async e => {
@@ -908,8 +922,7 @@ function checkRequired() {
   document.querySelectorAll('#editForm .miss').forEach(el => el.classList.remove('miss'));
   if (isSelf()) top('clientNames', 'selfName');
   else {
-    ['company', 'piva', 'region', 'address', 'email', 'phone', 'clientNames', 'clientCount', 'visitFrom', 'sesDate', 'sesSlot'].forEach(k => top(k));
-    if (cur.region !== 'Estero') top('sdi');
+    REQ_TOP.forEach(k => top(k));
     if (!blank(cur.email) && !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(String(cur.email).trim())) { miss.push(t('e_email')); const el = document.querySelector('#editForm [name="email"]'); if (el) el.classList.add('miss'); }
   }
   if (isSelf() || xOpen.H) cur.rooms.forEach((r, i) => { const n = num(r.occupants) || 1; ['roomType', 'occupants', 'guests'].concat(n >= 2 ? ['guests2'] : [], n >= 3 ? ['guests3'] : [], ['checkIn', 'checkOut']).forEach(k => item('rooms', i, k)); });
@@ -977,12 +990,12 @@ function exportXlsx() {
   if (!window.XLSX) { toast(t('e_network'), true); return; }
   const tr = k => T.zh[k] + ' ' + T.it[k];
   const list = filtered();
-  const H = ['来访编号 N.', '类型 Tipo', '推销员 Venditore', '客户公司 Cliente', 'Partita IVA', 'Codice SDI', '发货地址 Indirizzo', '邮箱 Email', '电话 Telefono', '大区 Regione', '客户姓名 Nome', '人数 Persone', '到访日期 Arrivo', '看货日期 Showroom', '时段 Fascia', '备注 Note',
+  const H = ['来访编号 N.', '类型 Tipo', '推销员 Venditore', '客户公司 Cliente', 'Partita IVA', 'Codice SDI', '发货地址 Indirizzo', '邮箱 Email', '电话 Telefono', '大区 Regione', '客户姓名 Nome', '人数 Persone', '看货日期 Showroom', '时段 Fascia', '备注 Note',
     '房间数 Camere', '间夜 Notti-camera', '出行人数 Viaggiatori', '晚餐次数 Cene', '晚餐人数 Coperti',
     '状态 Stato', '酒店实付 Hotel', '交通实付 Viaggio', '晚餐实付 Cena', '费用合计 Totale costi', '下单金额 Ordine', '管理员备注 Nota', '酒店备注 Note hotel', '交通备注 Note viaggio', '晚餐备注 Note cena'];
   const rows = list.map(v => {
     const s = stats(v);
-    return [v.id, v.kind === 'self' ? '自用酒店 Hotel venditore' : '客户 Cliente', v.salesName, v.company, v.piva || '', v.sdi || '', v.address || '', v.email || '', v.phone || '', v.region, v.clientNames, num(v.clientCount) || '', v.visitFrom, v.sesDate, v.sesSlot ? T.zh['sl_' + v.sesSlot] : '', v.salesNote,
+    return [v.id, v.kind === 'self' ? '自用酒店 Hotel venditore' : '客户 Cliente', v.salesName, v.company, v.piva || '', v.sdi || '', v.address || '', v.email || '', v.phone || '', v.region, v.clientNames, num(v.clientCount) || '', v.sesDate, v.sesSlot ? T.zh['sl_' + v.sesSlot] : '', v.salesNote,
       s.rooms, s.nights, s.travelers, s.meals, s.dinner || '',
       tr('st_' + (v.status || 'pending')), s.hotel, s.travel, s.dinnerCost, s.cost, num(v.orderAmount), v.adminNote, v.hotelNote || '', v.travelNote || '', v.mealNote || ''];
   });
@@ -1017,19 +1030,21 @@ function ask(msg) {
 /* ---------- 使用说明 ---------- */
 const MANUAL = {
   zh: [
-    ['12 月 21 日更新', ['客户信息新增 Partita IVA / 税号、发货地址、Codice SDI、邮箱、电话。海外客户大区选「海外 Estero」，SDI 可以不填。', '推销员端除了备注，所有项目都必填，没填的会标红并列在最上面。每位订房或订票的人要传一张证件照，否则不能保存。', '交通每位出行人先选「往返 / 只要去程 / 只要返程」，只显示需要填的部分。酒店、交通、晚餐下面各有一个「备注 / 特殊要求」。', '已经预订的项目，推销员再改：那一项变成「有变更，需重订」，管理员打开能看到改了什么（之前 → 现在），删掉的已订项目会提醒取消。', '主页新增「推销员自用酒店」：只填推销员姓名、房型、人数、入住和退房日期，再传证件照。', '管理员新增「接送安排」：把已预订机票、火车票的抵达 / 出发时间、机场或车站列成清单，同一时间同一地点的人排在一起，可导出 Excel。时间、地点、航班号在每位出行人的管理员栏里填。']],
+    ['12 月 23 日更新', ['必填的项目标有「*必填」，没标的可以不填。', '客户来访里必填：公司名称、大区、联系电话、客户姓名、来访人数。税号、Codice SDI、发货地址、邮箱、看货日期和时段都可以不填。', '「到访日期」已取消。', '附件区最下面可以上传「客户公司信息」的照片或文件（选填）。']],
+    ['12 月 21 日更新', ['客户信息新增 Partita IVA / 税号、发货地址、Codice SDI、邮箱、电话。海外客户大区选「海外 Estero」。', '必填项没填会标红并列在最上面。每位订房或订票的人要传一张证件照，否则不能保存。', '交通每位出行人先选「往返 / 只要去程 / 只要返程」，只显示需要填的部分。酒店、交通、晚餐下面各有一个「备注 / 特殊要求」。', '已经预订的项目，推销员再改：那一项变成「有变更，需重订」，管理员打开能看到改了什么（之前 → 现在），删掉的已订项目会提醒取消。', '主页新增「推销员自用酒店」：只填推销员姓名、房型、人数、入住和退房日期，再传证件照。', '管理员新增「接送安排」：把已预订机票、火车票的抵达 / 出发时间、机场或车站列成清单，同一时间同一地点的人排在一起，可导出 Excel。时间、地点、航班号在每位出行人的管理员栏里填。']],
     ['这个网页是做什么的', ['推销员在这里登记要来米兰展厅的客户，写清楚客户需要公司订哪些酒店、机票火车票和餐厅。', '公司按登记的内容统一预订，费用由公司直接付款。实际花了多少钱由管理员在后台补上，方便以后统计每个客户、每个推销员的接待费用。', '手机和电脑都能用，界面默认中文，右上角可以切换意大利语。']],
     ['登录', ['每个人有自己的访问码，格式像 ABCD-1234，输入后点「进入」。', '推销员只能看到自己填的记录；管理员能看到所有人的。']],
-    ['推销员：新增一次来访', ['点右下角「新增来访」。', '客户来访：公司名称（必填）、大区、客户姓名、人数、到访日期、预约来展厅看货的日期和时段，有特殊要求写在备注里。', '酒店：选「需要」，每个房间选房型（大床房、双床房等）和住几个人，填每位入住人的姓名，再填入住和退房日期。要几个房间就点「再加一个房间」。', '交通：选「需要」，每位出行人选飞机或火车，填去程出发地、日期和预计出发时间，返程也一样。要几个人就点「再加一位出行人」。', '晚餐：选「需要」，填日期、人数、是不是团体用餐；团体用餐再填集团名称。', '可以上传证件照片，然后点「保存」。不用填任何金额。']],
+    ['推销员：新增一次来访', ['点右下角「新增来访」。', '客户来访：公司名称（必填）、大区、联系电话、客户姓名、人数；预约来展厅看货的日期和时段（选填），有特殊要求写在备注里。', '酒店：选「需要」，每个房间选房型（大床房、双床房等）和住几个人，填每位入住人的姓名，再填入住和退房日期。要几个房间就点「再加一个房间」。', '交通：选「需要」，每位出行人选飞机或火车，填去程出发地、日期和预计出发时间，返程也一样。要几个人就点「再加一位出行人」。', '晚餐：选「需要」，填日期、人数、是不是团体用餐；团体用餐再填集团名称。', '可以上传证件照片，然后点「保存」。不用填任何金额。']],
     ['之后怎么跟进', ['新登记的是「待预订」，公司订好后会改成「已预订」。', '已预订以后还能改，改了会变成「有变更待处理」，公司会重新处理。', '「已结束」「已取消」的记录不能再改，需要更正请联系管理员。']],
     ['管理员后台', ['「来访台账」：看所有来访，按推销员、状态筛选。点开一条可以看客户需要订什么，改预订状态，订好后在每个房间、每位出行人和晚餐下面分别填预订状态、实付金额和预订详情，系统自动合计；还可以填客户下单金额。', '「费用统计」：每个推销员的来访批次、客户人数、房间、间夜和各项实际费用汇总。', '「访问码」：给每个推销员生成、停用、更换访问码，新增推销员。', '「导出 Excel」：导出来访、酒店明细、交通明细、晚餐明细和统计五张表。']],
     ['数据保存', ['填的内容都会保存在公司的后台，换手机或电脑，用同一个访问码登录就能看到。', '访问码只给自己用，不要转给别人。丢了或泄露了，找管理员换新码。']]
   ],
   it: [
-    ['Novità 21 dicembre', ['Nuovi dati cliente: Partita IVA / codice fiscale estero, indirizzo di consegna, codice SDI, email, telefono. Per i clienti esteri scegli la regione «Estero»: l’SDI è facoltativo.', 'Per il venditore tutti i campi sono obbligatori (tranne le note): quelli mancanti sono in rosso ed elencati in alto. Serve una foto del documento per ogni persona con hotel o biglietto.', 'Viaggio: per ogni viaggiatore scegli andata e ritorno, solo andata o solo ritorno. Hotel, viaggio e cena hanno ciascuno un campo «Note / richieste».', 'Se il venditore modifica una voce già prenotata, la voce diventa «Modificato, da riprenotare» e l’amministratore vede cosa è cambiato (prima → dopo); le voci prenotate eliminate sono segnalate da annullare.', 'Nuovo «Hotel per il venditore»: nome, tipo camera, persone, check-in, check-out e foto documento.', 'Nuova scheda «Transfer» per l’amministratore: arrivi e partenze di voli e treni prenotati, raggruppati per giorno, ora e luogo, esportabili in Excel.']],
+    ['Novità 23 dicembre', ['I campi obbligatori sono indicati con «*obbligatorio»; gli altri si possono lasciare vuoti.', 'Obbligatori per il cliente: ragione sociale, regione, telefono, nome, numero di persone. Partita IVA, codice SDI, indirizzo di consegna, email, data e fascia della visita in showroom sono facoltativi.', 'La «data di arrivo» è stata tolta.', 'In fondo agli allegati si possono caricare le informazioni aziendali del cliente (foto o file, facoltativo).']],
+    ['Novità 21 dicembre', ['Nuovi dati cliente: Partita IVA / codice fiscale estero, indirizzo di consegna, codice SDI, email, telefono. Per i clienti esteri scegli la regione «Estero».', 'I campi obbligatori mancanti sono in rosso ed elencati in alto. Serve una foto del documento per ogni persona con hotel o biglietto.', 'Viaggio: per ogni viaggiatore scegli andata e ritorno, solo andata o solo ritorno. Hotel, viaggio e cena hanno ciascuno un campo «Note / richieste».', 'Se il venditore modifica una voce già prenotata, la voce diventa «Modificato, da riprenotare» e l’amministratore vede cosa è cambiato (prima → dopo); le voci prenotate eliminate sono segnalate da annullare.', 'Nuovo «Hotel per il venditore»: nome, tipo camera, persone, check-in, check-out e foto documento.', 'Nuova scheda «Transfer» per l’amministratore: arrivi e partenze di voli e treni prenotati, raggruppati per giorno, ora e luogo, esportabili in Excel.']],
     ['A cosa serve', ['I venditori registrano i clienti che vengono allo showroom di Milano e indicano hotel, aereo/treno e ristorante che l’azienda deve prenotare.', 'L’azienda prenota e paga direttamente. L’amministratore inserisce poi i costi reali, per avere le statistiche per cliente e per venditore.', 'Funziona su telefono e computer; lingua italiana o cinese dal pulsante in alto.']],
     ['Accesso', ['Ognuno ha il proprio codice (es. ABCD-1234): inseriscilo e tocca «Entra».', 'Il venditore vede solo le proprie visite; l’amministratore vede tutto.']],
-    ['Venditore: nuova visita', ['Tocca «Nuova visita».', 'Cliente: ragione sociale (obbligatoria), regione, nome, persone, data di arrivo, giorno e fascia della visita in showroom, eventuali note.', 'Hotel: «Serve», poi per ogni camera tipo (matrimoniale, doppia…) e numero di persone, nome di ogni ospite, check-in e check-out. «Aggiungi camera» per altre camere.', 'Viaggio: «Serve», poi per ogni viaggiatore aereo o treno, partenza, data e ora prevista di andata e di ritorno.', 'Cena: «Serve», poi data, coperti e se è una cena di gruppo (con il nome del gruppo).', 'Carica eventualmente le foto dei documenti e tocca «Salva». Nessun importo da inserire.']],
+    ['Venditore: nuova visita', ['Tocca «Nuova visita».', 'Cliente: ragione sociale (obbligatoria), regione, telefono, nome, persone, giorno e fascia della visita in showroom (facoltativi), eventuali note.', 'Hotel: «Serve», poi per ogni camera tipo (matrimoniale, doppia…) e numero di persone, nome di ogni ospite, check-in e check-out. «Aggiungi camera» per altre camere.', 'Viaggio: «Serve», poi per ogni viaggiatore aereo o treno, partenza, data e ora prevista di andata e di ritorno.', 'Cena: «Serve», poi data, coperti e se è una cena di gruppo (con il nome del gruppo).', 'Carica eventualmente le foto dei documenti e tocca «Salva». Nessun importo da inserire.']],
     ['Dopo', ['Una visita nuova è «Da prenotare»; quando l’azienda ha prenotato diventa «Prenotata».', 'Se modifichi una visita prenotata diventa «Modificata, da rivedere».', 'Le visite «Concluse» o «Annullate» non si possono più modificare.']],
     ['Amministratore', ['Registro visite: filtri, dettaglio delle prenotazioni, stato, costi reali di hotel, viaggio e cena, importo ordine.', 'Riepilogo costi per venditore, codici di accesso, esportazione Excel (visite, hotel, viaggi, cene, riepilogo).']],
     ['Salvataggio', ['I dati sono salvati sul server dell’azienda: con lo stesso codice li ritrovi da qualsiasi telefono o computer.', 'Il codice è personale. Se lo perdi, chiedine uno nuovo all’amministratore.']]
