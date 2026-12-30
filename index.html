@@ -273,7 +273,7 @@ const T = {
     room: '房间', addRoom: '+ 再加一个房间', remove: '删除',
     rooms_roomType: '房型', rooms_occupants: '这间住几个人', rooms_guests: '入住人姓名', rooms_idNo: '证件号码（身份证 / 护照）', rooms_guests2: '第 2 位入住人姓名', rooms_idNo2: '第 2 位证件号码', rooms_guests3: '第 3 位入住人姓名', rooms_idNo3: '第 3 位证件号码', rt_double: '大床房', rt_twin: '双床房', rt_single: '单人房', rt_triple: '三人房', rt_other: '其他', rooms_checkIn: '入住日期', rooms_checkOut: '退房日期',
     traveler: '出行人', addTraveler: '+ 再加一位出行人',
-    travels_mode: '出行方式', travels_name: '出行人姓名', travels_from: '去程出发地', travels_outDate: '去程日期', travels_outTime: '去程预计出发时间', travels_backFrom: '返程出发地', travels_backDate: '返程日期', travels_backTime: '返程预计出发时间',
+    travels_mode: '出行方式', travels_name: '出行人姓名', travels_from: '去程出发地', travels_outDate: '去程日期', travels_outTime: '去程预计出发时间', travels_backFrom: '返程出发地', travels_backTo: '返程目的地（回哪里）', travels_backDate: '返程日期', travels_backTime: '返程预计出发时间',
     tm_flight: '飞机', tm_train: '火车',
     dinnerDate: '用餐日期', dinnerPeople: '用餐人数', meal: '晚餐', addMeal: '+ 再加一次用餐', meals_date: '晚餐日期', meals_kind: '午餐 / 晚餐', meals_people: '用餐人数', meals_group: '是否团体用餐', mk_lunch: '午餐', mk_dinner: '晚餐', mk_other: '其他', gp_no: '不是', gp_yes: '是，团体用餐', meals_bst: '晚餐预订状态', meals_paid: '晚餐实付金额 (€)', meals_groupName: '集团名称', meals_detail: '预订详情（餐厅名称、地址、时间等）', groupTag: '团体',
     status: '整体状态', hotelCost: '酒店实付 (€)', travelCost: '交通实付 (€)', dinnerCost: '晚餐实付金额 (€)', dinnerStatus: '晚餐预订状态', rooms_bst: '这间房预订状态', rooms_paid: '这间房实付金额 (€)', travels_bst: '这位出行人预订状态', travels_paid: '这位出行人实付金额 (€)', rooms_detail: '预订详情（酒店名称、地址等）', travels_detail: '预订详情（航班号 / 车次、时间等）', dinnerDetail: '预订详情（餐厅名称、地址、时间等）', bs_pending: '待预订', bs_booked: '已预订', bs_cancelled: '已取消', adminOnly: '管理员填写', sHotel: '酒店', sTravel: '交通', sDinner: '晚餐', bookedOf: '已订', orderAmount: '客户下单金额 (€)', adminNote: '管理员备注', totalCost: '实际费用合计',
@@ -320,7 +320,7 @@ const T = {
     room: 'Camera', addRoom: '+ Aggiungi camera', remove: 'Rimuovi',
     rooms_roomType: 'Tipo camera', rooms_occupants: 'Persone in camera', rooms_guests: 'Nome ospite/i', rooms_idNo: 'N. documento (carta d’identità / passaporto)', rooms_guests2: '2° ospite: nome', rooms_idNo2: '2° ospite: documento', rooms_guests3: '3° ospite: nome', rooms_idNo3: '3° ospite: documento', rt_double: 'Matrimoniale', rt_twin: 'Doppia (2 letti)', rt_single: 'Singola', rt_triple: 'Tripla', rt_other: 'Altro', rooms_checkIn: 'Check-in', rooms_checkOut: 'Check-out',
     traveler: 'Viaggiatore', addTraveler: '+ Aggiungi viaggiatore',
-    travels_mode: 'Mezzo', travels_name: 'Nome viaggiatore', travels_from: 'Andata: partenza da', travels_outDate: 'Data andata', travels_outTime: 'Andata: ora di partenza prevista', travels_backFrom: 'Ritorno: partenza da', travels_backDate: 'Data ritorno', travels_backTime: 'Ritorno: ora di partenza prevista',
+    travels_mode: 'Mezzo', travels_name: 'Nome viaggiatore', travels_from: 'Andata: partenza da', travels_outDate: 'Data andata', travels_outTime: 'Andata: ora di partenza prevista', travels_backFrom: 'Ritorno: partenza da', travels_backTo: 'Ritorno: destinazione', travels_backDate: 'Data ritorno', travels_backTime: 'Ritorno: ora di partenza prevista',
     tm_flight: 'Aereo', tm_train: 'Treno',
     dinnerDate: 'Data cena', dinnerPeople: 'Coperti', meal: 'Cena', addMeal: '+ Aggiungi pasto', meals_date: 'Data cena', meals_kind: 'Pranzo / cena', meals_people: 'Coperti', meals_group: 'Cena di gruppo?', mk_lunch: 'Pranzo', mk_dinner: 'Cena', mk_other: 'Altro', gp_no: 'No', gp_yes: 'Sì, di gruppo', meals_bst: 'Stato prenotazione cena', meals_paid: 'Importo pagato cena (€)', meals_groupName: 'Nome del gruppo', meals_detail: 'Dettagli prenotazione (ristorante, indirizzo, ora…)', groupTag: 'gruppo',
     status: 'Stato generale', hotelCost: 'Hotel pagato (€)', travelCost: 'Viaggio pagato (€)', dinnerCost: 'Cena: importo pagato (€)', dinnerStatus: 'Cena: stato prenotazione', rooms_bst: 'Stato prenotazione camera', rooms_paid: 'Importo pagato camera (€)', travels_bst: 'Stato prenotazione viaggio', travels_paid: 'Importo pagato viaggio (€)', rooms_detail: 'Dettagli prenotazione (hotel, indirizzo…)', travels_detail: 'Dettagli prenotazione (volo / treno, orari…)', dinnerDetail: 'Dettagli prenotazione (ristorante, indirizzo, ora…)', bs_pending: 'Da prenotare', bs_booked: 'Prenotato', bs_cancelled: 'Annullato', adminOnly: 'a cura dell’amministratore', sHotel: 'Hotel', sTravel: 'Viaggio', sDinner: 'Cena', bookedOf: 'prenotati', orderAmount: 'Importo ordine cliente (€)', adminNote: 'Nota amministratore', totalCost: 'Costi reali totali',
@@ -687,9 +687,11 @@ function field(k, type, opts) {
   return `<label class="f${opts && opts.wide ? ' wide' : ''}"><span>${lab}${/Note$/.test(k) ? ' <span class="hint" style="margin:0">' + esc(t('optional')) + '</span>' : ''}</span><input class="in" name="${k}"${attrs} value="${esc(v)}"${ro ? ' readonly' : ''} autocomplete="off"></label>`;
 }
 /* 可重复的房间 / 出行人 */
+// 只要返程时，from 这一栏填的是返程目的地
+const labKey = (g, i, k) => g === 'travels' && k === 'from' && (cur.travels[i] || {}).trip === 'back' ? 'backTo' : k;
 function sub(g, i, k, type) {
   const v = (cur[g][i] || {})[k] == null ? '' : cur[g][i][k];
-  const lab = `<span>${esc(t(g + '_' + k))}${REQ_ITEM[g].includes(k) ? reqMark() : ''}</span>`;
+  const lab = `<span>${esc(t(g + '_' + labKey(g, i, k)))}${REQ_ITEM[g].includes(k) ? reqMark() : ''}</span>`;
   const a = `data-g="${g}" data-i="${i}" data-k="${k}"`;
   if (type === 'bst') return `<label class="f">${lab}<select class="in" ${a}>${BST.map(o => `<option value="${o}"${(v || 'pending') === o ? ' selected' : ''}>${esc(t('bs_' + o))}</option>`).join('')}</select></label>`;
   if (type === 'detail') return `<label class="f wide">${lab}<input class="in" ${a} value="${esc(v)}" autocomplete="off"></label>`;
@@ -711,13 +713,15 @@ function sub(g, i, k, type) {
 }
 const GROUPS = {
   rooms: { label: 'room', add: 'addRoom', fields: it => [['roomType', 'roomType'], ['occupants', 'occ'], ['guests', 'text']].concat(num(it.occupants) >= 2 ? [['guests2', 'text']] : [], num(it.occupants) >= 3 ? [['guests3', 'text']] : [], [['checkIn', 'date'], ['checkOut', 'date']]), blank: () => ({ uid: rid(), roomType: '', occupants: '1', guests: '', checkIn: cur.sesDate || '', checkOut: '' }) },
-  travels: { label: 'traveler', add: 'addTraveler', fields: it => { const tr = it.trip || 'rt'; return [['mode', 'mode'], ['trip', 'trip'], ['name', 'text']].concat(tr !== 'back' ? [['legOut', 'leg'], ['from', 'text'], ['outDate', 'date'], ['outTime', 'hour']] : [], tr !== 'out' ? [['legBack', 'leg'], ['backFrom', 'text'], ['backDate', 'date'], ['backTime', 'hour']] : []); }, blank: () => { const p = cur.travels[cur.travels.length - 1]; return { uid: rid(), trip: p ? p.trip || 'rt' : 'rt', mode: p ? p.mode : 'flight', name: '', from: p ? p.from : '', outDate: p ? p.outDate : (cur.sesDate || ''), outTime: p ? p.outTime || '' : '', backFrom: 'Milano', backDate: p ? p.backDate : '', backTime: p ? p.backTime || '' : '' }; } },
+  travels: { label: 'traveler', add: 'addTraveler', fields: it => { const tr = it.trip || 'rt'; return [['mode', 'mode'], ['trip', 'trip'], ['name', 'text']].concat(tr !== 'back' ? [['legOut', 'leg'], ['from', 'text'], ['outDate', 'date'], ['outTime', 'hour']] : [], tr !== 'out' ? [['legBack', 'leg'], tr === 'back' ? ['from', 'text'] : ['backFrom', 'text'], ['backDate', 'date'], ['backTime', 'hour']] : []); }, blank: () => { const p = cur.travels[cur.travels.length - 1]; return { uid: rid(), trip: p ? p.trip || 'rt' : 'rt', mode: p ? p.mode : 'flight', name: '', from: p ? p.from : '', outDate: p ? p.outDate : (cur.sesDate || ''), outTime: p ? p.outTime || '' : '', backFrom: 'Milano', backDate: p ? p.backDate : '', backTime: p ? p.backTime || '' : '' }; } },
   meals: { label: 'meal', add: 'addMeal', fields: it => [['date', 'date'], ['people', 'count'], ['group', 'group']].concat(it.group === 'yes' ? [['groupName', 'text']] : []), blank: () => { const p = cur.meals[cur.meals.length - 1]; return { uid: rid(), date: p ? p.date : (cur.sesDate || ''), kind: 'dinner', people: p ? p.people : (cur.clientCount || ''), group: '', groupName: '' }; } }
 };
 function renderGroup(g) {
   const G = GROUPS[g], box = $('g_' + g); if (!box) return;
+  // 旧记录：只要返程时城市若填在“返程出发地”里，挪到“返程目的地”
+  if (g === 'travels') cur.travels.forEach(r => { if (r.trip === 'back' && !r.from && r.backFrom && !/mil|米兰|malpensa|linate|bergamo|mxp|lin|bgy/i.test(r.backFrom)) { r.from = r.backFrom; r.backFrom = 'Milano'; } });
   const adminExtra = (it, i) => g !== 'travels' ? '' : ((it.trip || 'rt') !== 'back' ? sub(g, i, 'outNo', 'admintext') + sub(g, i, 'outArr', 'time') + sub(g, i, 'outPlace', 'place') : '') + ((it.trip || 'rt') !== 'out' ? sub(g, i, 'backNo', 'admintext') + sub(g, i, 'backDep', 'time') + sub(g, i, 'backPlace', 'place') : '');
-  const chgBox = it => isAdmin() && arr(it.chg).length && it.bst === 'changed' ? `<div class="chg">${esc(t('chgTitle'))}<ul>${arr(it.chg).map(c => `<li>${esc(fmtVal(g, c.k, '', true))}：${esc(fmtVal(g, c.k, c.from))} → ${esc(fmtVal(g, c.k, c.to))}</li>`).join('')}</ul></div>` : '';
+  const chgBox = it => isAdmin() && arr(it.chg).length && it.bst === 'changed' ? `<div class="chg">${esc(t('chgTitle'))}<ul>${arr(it.chg).map(c => `<li>${esc(fmtVal(g, g === 'travels' && c.k === 'from' && it.trip === 'back' ? 'backTo' : c.k, '', true))}：${esc(fmtVal(g, c.k, c.from))} → ${esc(fmtVal(g, c.k, c.to))}</li>`).join('')}</ul></div>` : '';
   box.innerHTML = cur[g].map((it, i) => `<div class="rep${isAdmin() && it.bst === 'changed' ? ' changed' : ''}"><div class="rep-h"><b>${esc(t(G.label))} ${i + 1}</b>${g === 'rooms' ? `<span class="hint" style="margin:0" data-nights="${i}"></span>` : ''}<span style="flex:1"></span>${locked || cur[g].length < 2 ? '' : `<button type="button" class="linkdel" data-rm="${g}" data-i="${i}">${esc(t('remove'))}</button>`}</div>
     ${chgBox(it)}<div class="grid">${G.fields(it).map(([k, ty]) => sub(g, i, k, ty)).join('')}</div>${isAdmin() ? `<div class="adminrow"><span class="adtag">${esc(t('adminOnly'))}</span><div class="grid">${sub(g, i, 'bst', 'bst')}${sub(g, i, 'paid', 'paid')}${adminExtra(it, i)}${sub(g, i, 'detail', 'detail')}</div></div>` : ''}</div>`).join('') +
     (locked || g === 'meals' ? '' : `<button type="button" class="btn ghost small addrow" data-add="${g}">${esc(t(G.add))}</button>`);
@@ -934,7 +938,7 @@ function showFile(f) {
 function checkRequired() {
   const miss = [], blank = v => !String(v == null ? '' : v).trim();
   const top = (k, label) => { if (blank(cur[k])) { miss.push(t(label || k)); const el = document.querySelector(`#editForm [name="${k}"]`); if (el) el.classList.add('miss'); } };
-  const item = (g, i, k) => { const it = cur[g][i]; if (blank(it[k])) { miss.push(`${t(GROUPS[g].label)} ${i + 1}：${t(g + '_' + k)}`); const el = document.querySelector(`#editForm [data-g="${g}"][data-i="${i}"][data-k="${k}"]`); if (el) el.classList.add('miss'); } };
+  const item = (g, i, k) => { const it = cur[g][i]; if (blank(it[k])) { miss.push(`${t(GROUPS[g].label)} ${i + 1}：${t(g + '_' + labKey(g, i, k))}`); const el = document.querySelector(`#editForm [data-g="${g}"][data-i="${i}"][data-k="${k}"]`); if (el) el.classList.add('miss'); } };
   document.querySelectorAll('#editForm .miss').forEach(el => el.classList.remove('miss'));
   if (isSelf()) top('clientNames', 'selfName');
   else {
@@ -942,7 +946,7 @@ function checkRequired() {
     if (!blank(cur.email) && !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(String(cur.email).trim())) { miss.push(t('e_email')); const el = document.querySelector('#editForm [name="email"]'); if (el) el.classList.add('miss'); }
   }
   if (isSelf() || xOpen.H) cur.rooms.forEach((r, i) => { const n = num(r.occupants) || 1; ['roomType', 'occupants', 'guests'].concat(n >= 2 ? ['guests2'] : [], n >= 3 ? ['guests3'] : [], ['checkIn', 'checkOut']).forEach(k => item('rooms', i, k)); });
-  if (!isSelf() && xOpen.T) cur.travels.forEach((r, i) => { const tr = r.trip || 'rt'; ['mode', 'trip', 'name'].concat(tr !== 'back' ? ['from', 'outDate', 'outTime'] : [], tr !== 'out' ? ['backFrom', 'backDate', 'backTime'] : []).forEach(k => item('travels', i, k)); });
+  if (!isSelf() && xOpen.T) cur.travels.forEach((r, i) => { const tr = r.trip || 'rt'; ['mode', 'trip', 'name'].concat(tr !== 'back' ? ['from', 'outDate', 'outTime'] : [], tr !== 'out' ? [tr === 'back' ? 'from' : 'backFrom', 'backDate', 'backTime'] : []).forEach(k => item('travels', i, k)); });
   if (!isSelf() && xOpen.D) cur.meals.forEach((r, i) => { ['date', 'people'].concat(r.group === 'yes' ? ['groupName'] : []).forEach(k => item('meals', i, k)); });
   idPeople().forEach(n => { const { rs, ps } = idFilesOf(n); if (!rs.length && !ps.length) { miss.push(t('missId').replace('{name}', n)); const el = document.querySelector(`#rcBox [data-idrow="${CSS.escape(normRef(n))}"]`); if (el) el.querySelector('.idno').classList.add('miss'); } });
   return miss;
@@ -962,7 +966,7 @@ $('editForm').addEventListener('submit', async e => {
   payload.rooms = cur.rooms.filter(r => Object.values(r).some(x => String(x || '').trim()));
   payload.travels = cur.travels.filter(r => r.name || r.from || r.outDate || r.backDate || r.backFrom);
   payload.rooms.forEach(r => { const n = num(r.occupants); if (n < 3) r.guests3 = ''; if (n < 2) r.guests2 = ''; });
-  payload.travels.forEach(r => { r.trip = r.trip || 'rt'; if (r.trip === 'out') { r.backFrom = ''; r.backDate = ''; r.backTime = ''; } if (r.trip === 'back') { r.from = ''; r.outDate = ''; r.outTime = ''; } });
+  payload.travels.forEach(r => { r.trip = r.trip || 'rt'; if (r.trip === 'out') { r.backFrom = ''; r.backDate = ''; r.backTime = ''; } if (r.trip === 'back') { r.backFrom = r.backFrom || 'Milano'; r.outDate = ''; r.outTime = ''; } });
   if (!xOpen.H) payload.hotelNote = ''; if (!xOpen.T) payload.travelNote = ''; if (!xOpen.D) payload.mealNote = '';
   payload.kind = cur.kind || 'client';
   payload.meals = cur.meals.filter(r => r.date || num(r.people));
@@ -1020,8 +1024,8 @@ function exportXlsx() {
   add('来访 Visite', [H].concat(rows));
   add('酒店 Hotel', [['来访编号 N.', '客户公司 Cliente', '房间 Camera', '房型 Tipo', '入住人数 Persone', '入住人 Ospite', '入住人2 Ospite 2', '入住人3 Ospite 3', '入住 Check-in', '退房 Check-out', '晚数 Notti', '预订状态 Stato', '实付 Pagato', '预订详情 Dettagli']]
     .concat(list.flatMap(v => arr(v.rooms).map((r, i) => [v.id, v.company, i + 1, r.roomType ? tr('rt_' + r.roomType) : '', num(r.occupants) || 1, r.guests, r.guests2 || '', r.guests3 || '', r.checkIn, r.checkOut, days(r.checkIn, r.checkOut), tr('bs_' + (r.bst || 'pending')), num(r.paid), r.detail || '']))));
-  add('交通 Viaggi', [['来访编号 N.', '客户公司 Cliente', '出行方式 Mezzo', '行程 Tratta', '出行人 Viaggiatore', '去程出发地 Andata da', '去程日期 Data andata', '去程出发时间 Ora andata', '返程出发地 Ritorno da', '返程日期 Data ritorno', '返程出发时间 Ora ritorno', '预订状态 Stato', '实付 Pagato', '预订详情 Dettagli', '去程航班/车次 N. andata', '抵达时间 Ora arrivo', '抵达地点 Arrivo a', '返程航班/车次 N. ritorno', '返程出发时间(实际) Ora partenza', '返程出发地点 Partenza da']]
-    .concat(list.flatMap(v => arr(v.travels).map(r => [v.id, v.company, tr('tm_' + (r.mode || 'flight')), tr('trip_' + (r.trip || 'rt')), r.name, r.from, r.outDate, r.outTime || '', r.backFrom, r.backDate, r.backTime || '', tr('bs_' + (r.bst || 'pending')), num(r.paid), r.detail || '', r.outNo || '', r.outArr || '', r.outPlace || '', r.backNo || '', r.backDep || '', r.backPlace || '']))));
+  add('交通 Viaggi', [['来访编号 N.', '客户公司 Cliente', '出行方式 Mezzo', '行程 Tratta', '出行人 Viaggiatore', '去程出发地 Andata da', '去程日期 Data andata', '去程出发时间 Ora andata', '返程出发地 Ritorno da', '返程日期 Data ritorno', '返程出发时间 Ora ritorno', '返程目的地 Ritorno a', '预订状态 Stato', '实付 Pagato', '预订详情 Dettagli', '去程航班/车次 N. andata', '抵达时间 Ora arrivo', '抵达地点 Arrivo a', '返程航班/车次 N. ritorno', '返程出发时间(实际) Ora partenza', '返程出发地点 Partenza da']]
+    .concat(list.flatMap(v => arr(v.travels).map(r => [v.id, v.company, tr('tm_' + (r.mode || 'flight')), tr('trip_' + (r.trip || 'rt')), r.name, r.trip === 'back' ? '' : r.from, r.outDate, r.outTime || '', r.backFrom, r.backDate, r.backTime || '', r.trip === 'back' ? r.from || '' : '', tr('bs_' + (r.bst || 'pending')), num(r.paid), r.detail || '', r.outNo || '', r.outArr || '', r.outPlace || '', r.backNo || '', r.backDep || '', r.backPlace || '']))));
   add('晚餐 Cena', [['来访编号 N.', '客户公司 Cliente', '第几次 N.', '日期 Data', '午餐/晚餐 Pranzo/cena', '人数 Coperti', '团体用餐 Di gruppo', '集团名称 Gruppo', '预订状态 Stato', '实付 Pagato', '预订详情 Dettagli']]
     .concat(list.flatMap(v => mealsOf(v).map((r, i) => [v.id, v.company, i + 1, r.date, tr('mk_' + (r.kind || 'dinner')), num(r.people) || '', r.group === 'yes' ? '是 Sì' : '', r.groupName || '', tr('bs_' + (r.bst || 'pending')), num(r.paid), r.detail || '']))));
   add('接送 Transfer', [['日期 Data', '时间 Ora', '接/送 Tipo', '机场/车站 Luogo', '航班/车次 N.', '客户 Persone', '人数 N.', '客户公司 Azienda', '酒店 Hotel', '电话 Telefono', '推销员 Venditore']]
