@@ -283,7 +283,7 @@ const T = {
     lockedNote: '这条已结束或已取消，不能再修改。如需更正请联系管理员。', bookedNote: '公司已经按这条预订了。如果现在修改，会标成「有变更待处理」，公司会重新处理。',
     choose: '— 请选择 —',
     bSales: '推销员', bVisits: '来访批次', bClients: '客户人数', bRooms: '房间', bNights: '间夜', bHotel: '酒店 (€)', bTravel: '交通 (€)', bDinner: '晚餐 (€)', bTotal: '费用合计 (€)', bOrder: '下单金额 (€)', bRatio: '费用/下单', total: '总计',
-    codes: '访问码', uCode: '访问码', uName: '姓名', uRegion: '大区', uRole: '角色', uActive: '启用', regen: '换新码', addUser: '新增推销员', admin: '管理员', sales: '推销员',
+    codes: '访问码', uCode: '访问码', uName: '姓名', uRegion: '大区', uRole: '角色', uActive: '启用', regen: '换新码', soDateDesc: '到展厅日期：远 → 近', soDateAsc: '到展厅日期：近 → 远', soNew: '最新登记在前', soTodo: '未预订优先', soSales: '按推销员', soName: '按客户公司名称', soLabel: '排序', addUser: '新增推销员', admin: '管理员', sales: '推销员',
     codesNote: '每个推销员只能看到自己的记录。换新码后旧码立即失效，记录会跟着转到新码下。',
     confirmDel: '确定删除这条来访？附件也会一起删除。', confirmLogout: '退出？下次要重新输入访问码。', confirmRegen: '给这个人换新码？旧码会立刻失效。',
     saved: '已保存', deleted: '已删除', uploaded: '已上传',
@@ -330,7 +330,7 @@ const T = {
     lockedNote: 'Visita conclusa o annullata: non modificabile. Per correzioni contatta l’amministratore.', bookedNote: 'L’azienda ha già prenotato. Se modifichi, la visita diventa «Modificata, da rivedere».',
     choose: '— scegli —',
     bSales: 'Venditore', bVisits: 'Visite', bClients: 'Clienti', bRooms: 'Camere', bNights: 'Notti-camera', bHotel: 'Hotel (€)', bTravel: 'Viaggio (€)', bDinner: 'Cena (€)', bTotal: 'Totale costi (€)', bOrder: 'Ordini (€)', bRatio: 'Costi/ordini', total: 'Totale',
-    codes: 'Codici di accesso', uCode: 'Codice', uName: 'Nome', uRegion: 'Regione', uRole: 'Ruolo', uActive: 'Attivo', regen: 'Nuovo codice', addUser: 'Aggiungi venditore', admin: 'Amministratore', sales: 'Venditore',
+    codes: 'Codici di accesso', uCode: 'Codice', uName: 'Nome', uRegion: 'Regione', uRole: 'Ruolo', uActive: 'Attivo', regen: 'Nuovo codice', soDateDesc: 'Data showroom: più lontana prima', soDateAsc: 'Data showroom: più vicina prima', soNew: 'Ultime registrate prima', soTodo: 'Da prenotare prima', soSales: 'Per venditore', soName: 'Per azienda cliente', soLabel: 'Ordina', addUser: 'Aggiungi venditore', admin: 'Amministratore', sales: 'Venditore',
     codesNote: 'Ogni venditore vede solo le proprie visite. Con un nuovo codice quello vecchio smette subito di funzionare.',
     confirmDel: 'Eliminare questa visita? Anche gli allegati verranno eliminati.', confirmLogout: 'Uscire? Dovrai reinserire il codice.', confirmRegen: 'Generare un nuovo codice? Quello attuale smetterà di funzionare.',
     saved: 'Salvato', deleted: 'Eliminato', uploaded: 'Caricato',
@@ -508,7 +508,30 @@ function stopPolling() { if (pollTimer) clearInterval(pollTimer); pollTimer = nu
 async function loadUsers() { try { users = (await api('users')).users; if (tab === 'settings') render(); } catch (e) {} }
 
 /* ---------- 渲染 ---------- */
-let q = '', fSales = '', fStatus = '';
+let q = '', fSales = '', fStatus = '', sortBy = '';
+const SORT_KEY = 'visit_sort';
+const sortOptions = () => ['dateDesc', 'dateAsc', 'new', 'todo', ...(isAdmin() ? ['sales'] : []), 'name'];
+const sortLabel = k => t('so' + k.charAt(0).toUpperCase() + k.slice(1));
+const curSort = () => { if (!sortBy) { try { sortBy = localStorage.getItem(SORT_KEY) || ''; } catch (e) {} } return sortOptions().includes(sortBy) ? sortBy : 'dateDesc'; };
+const cmpText = (a, b) => String(a || '').localeCompare(String(b || ''), undefined, { numeric: true, sensitivity: 'base' });
+const newestFirst = (a, b) => cmpText(b.id, a.id);
+/* 到展厅日期近的在前，没填日期的排最后 */
+const soonFirst = (a, b) => (!a.sesDate - !b.sesDate) || cmpText(a.sesDate, b.sesDate) || newestFirst(a, b);
+/* 还有酒店 / 交通 / 晚餐没订好 */
+function needsBooking(v) {
+  if (v.status === 'cancelled') return false;
+  const fallback = ['booked', 'done'].includes(v.status) ? 'booked' : 'pending';
+  return arr(v.rooms).concat(arr(v.travels), mealsOf(v)).some(r => ['pending', 'changed'].includes(r.bst || fallback));
+}
+const clientName = v => v.kind === 'self' ? v.clientNames || v.salesName : v.company;
+const SORTERS = {
+  dateDesc: (a, b) => String(b.sesDate || b.id).localeCompare(String(a.sesDate || a.id)),
+  dateAsc: soonFirst,
+  new: newestFirst,
+  todo: (a, b) => (needsBooking(b) - needsBooking(a)) || soonFirst(a, b),
+  sales: (a, b) => cmpText(a.salesName, b.salesName) || soonFirst(a, b),
+  name: (a, b) => (!clientName(a) - !clientName(b)) || cmpText(clientName(a), clientName(b)) || soonFirst(a, b)
+};
 const isAdmin = () => me && me.role === 'admin';
 const pill = v => `<span class="pill p-${esc(v || 'pending')}">${esc(t('st_' + (v || 'pending')))}</span>`;
 const nChanged = v => arr(v.rooms).concat(arr(v.travels), mealsOf(v)).filter(r => r.bst === 'changed').length;
@@ -533,7 +556,7 @@ function filtered() {
   const n = s => String(s || '').toLowerCase();
   return visits.filter(v => (!fSales || v.owner === fSales) && (!fStatus || visitStatus(v) === fStatus) &&
     (!q || (isAdmin() ? [v.id, v.company, v.salesName, v.clientNames, v.region, ...arr(v.rooms).flatMap(r => [r.guests, r.guests2, r.guests3]), ...arr(v.travels).map(r => r.name)] : [v.company, v.clientNames]).some(x => n(x).includes(n(q)))))
-    .sort((a, b) => String(b.sesDate || b.id).localeCompare(String(a.sesDate || a.id)));
+    .sort(SORTERS[curSort()]);
 }
 
 /* 推销员首页用：一类项目（酒店 / 交通 / 晚餐）合起来的预订状态 */
@@ -553,6 +576,7 @@ function renderVisits() {
   let h = `<div class="toolbar"><input type="search" id="q" placeholder="${esc(t(isAdmin() ? 'search' : 'searchSales'))}" value="${esc(q)}">`;
   if (isAdmin()) h += `<select id="fSales"><option value="">${esc(t('allSales'))}</option>${owners.map(([c, nm]) => `<option value="${esc(c)}"${fSales === c ? ' selected' : ''}>${esc(nm)}</option>`).join('')}</select>`;
   h += `<select id="fStatus"><option value="">${esc(t('allStatus'))}</option>${STATUSES.map(s => `<option value="${s}"${fStatus === s ? ' selected' : ''}>${esc(t('st_' + s))}</option>`).join('')}</select>`;
+  h += `<select id="fSort" aria-label="${esc(t('soLabel'))}">${sortOptions().map(k => `<option value="${k}"${curSort() === k ? ' selected' : ''}>${esc(t('soLabel'))}：${esc(sortLabel(k))}</option>`).join('')}</select>`;
   if (isAdmin()) h += `<button class="btn ghost" type="button" id="exportBtn">${esc(t('exportXlsx'))}</button>`;
   h += `<button class="btn fabstyle" type="button" id="selfBtn">${esc(t('selfBtn'))}</button>`;
   h += `</div>`;
@@ -589,6 +613,7 @@ function renderVisits() {
   const qi = $('q'); qi.addEventListener('input', () => { q = qi.value; const pos = qi.selectionStart; renderVisits(); const n = $('q'); n.focus(); n.setSelectionRange(pos, pos); });
   if ($('fSales')) $('fSales').addEventListener('change', e => { fSales = e.target.value; renderVisits(); });
   $('fStatus').addEventListener('change', e => { fStatus = e.target.value; renderVisits(); });
+  $('fSort').addEventListener('change', e => { sortBy = e.target.value; try { localStorage.setItem(SORT_KEY, sortBy); } catch (err) {} renderVisits(); });
   if ($('exportBtn')) $('exportBtn').addEventListener('click', exportXlsx);
   $('selfBtn').addEventListener('click', () => openEdit(null, false, 'self'));
 }
