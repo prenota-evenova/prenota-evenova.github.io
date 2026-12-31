@@ -259,7 +259,7 @@ const T = {
     demoHint: '测试模式：用 SALE-0001 体验推销员看到的页面（只能看自己的记录）；用 ADMN-DEMO 体验你的后台（看所有人）。',
     addVisit: '+ 新增来访', save: '保存', cancel: '取消', delete: '删除', close: '关闭',
     tabVisits: '来访台账', tabBoard: '费用统计', tabSettings: '访问码',
-    search: '搜索客户、编号、推销员、入住人…', searchSales: '搜索客户名称或姓名…', allSales: '全部推销员', allStatus: '全部状态', exportXlsx: '导出 Excel',
+    search: '搜索客户、编号、推销员、入住人…', searchSales: '搜索客户名称或姓名…', allSales: '全部推销员', allStatus: '全部状态', exportXlsx: '导出 Excel', xHotel: '酒店版 Excel', xSales: '按推销员分类 Excel', xNoRooms: '没有可导出的住宿记录',
     nVisits: '来访批次', none: '还没有记录。点右下角「新增来访」开始填写。', noMatch: '没有符合条件的记录。',
     manual: '使用说明', manualShort: '说明', loggedAs: '当前登录', demoTag: '测试账号', yes: '需要', no: '不需要', persons: '人', andOthers: '等', lblClient: '客户', lblSales: '推销员',
     h1: '客户是谁、几个人、约哪天来展厅看货（方便展厅安排接待）。', h2: '需要公司订酒店的，每个房间选房型、住几个人，填每位入住人的姓名，再填入住和退房日期。一个客户要几个房间就加几个。证件照片可以在下面「附件」里上传。', h3: '需要公司订机票或火车票的，每位出行人先选「往返 / 只要去程 / 只要返程」，再填出发地、日期和大概几点出发。', h4: '需要公司订晚餐的，填日期、几个人、是不是团体用餐；团体用餐再填集团名称。', h5: '每位订房或订票的人都要传一张证件照片（拍照就行），没传齐不能保存。', h6: '只有管理员能看到和修改这一栏。每个房间、每位出行人和晚餐的预订状态、实付金额，在上面各自的信息下面填，这里自动合计。',
@@ -306,7 +306,7 @@ const T = {
     demoHint: 'Demo: SALE-0001 mostra la vista del venditore (solo le sue visite); ADMN-DEMO mostra il pannello amministratore.',
     addVisit: '+ Nuova visita', save: 'Salva', cancel: 'Annulla', delete: 'Elimina', close: 'Chiudi',
     tabVisits: 'Registro visite', tabBoard: 'Riepilogo costi', tabSettings: 'Codici',
-    search: 'Cerca cliente, numero, venditore, ospite…', searchSales: 'Cerca cliente…', allSales: 'Tutti i venditori', allStatus: 'Tutti gli stati', exportXlsx: 'Esporta Excel',
+    search: 'Cerca cliente, numero, venditore, ospite…', searchSales: 'Cerca cliente…', allSales: 'Tutti i venditori', allStatus: 'Tutti gli stati', exportXlsx: 'Esporta Excel', xHotel: 'Excel per hotel', xSales: 'Excel per venditore', xNoRooms: 'Nessuna camera da esportare',
     nVisits: 'visite', none: 'Nessuna visita. Tocca «Nuova visita» per iniziare.', noMatch: 'Nessun risultato.',
     manual: 'Istruzioni', manualShort: 'Aiuto', loggedAs: 'Accesso come', demoTag: 'account di prova', yes: 'Serve', no: 'Non serve', persons: 'pers.', andOthers: '+', lblClient: 'Cliente', lblSales: 'Venditore',
     h1: 'Chi è il cliente, quante persone e quando viene in showroom.', h2: 'Se l’azienda deve prenotare l’hotel: per ogni camera tipo e numero di persone, nome di ogni ospite, check-in e check-out. Aggiungi tutte le camere necessarie. Le foto dei documenti si caricano in «Allegati».', h3: 'Se l’azienda deve prenotare aereo o treno: per ogni viaggiatore scegli andata e ritorno, solo andata o solo ritorno, poi partenza, data e ora indicativa.', h4: 'Se l’azienda deve prenotare la cena: data, persone e se è una cena di gruppo; per i gruppi indica anche il nome del gruppo.', h5: 'Per ogni persona con hotel o biglietto serve una foto del documento (basta una foto): senza non si può salvare.', h6: 'Visibile e modificabile solo dall’amministratore. Stato e importo pagato di ogni camera, viaggiatore e cena si inseriscono sotto ciascuno; qui il totale.',
@@ -578,6 +578,7 @@ function renderVisits() {
   h += `<select id="fStatus"><option value="">${esc(t('allStatus'))}</option>${STATUSES.map(s => `<option value="${s}"${fStatus === s ? ' selected' : ''}>${esc(t('st_' + s))}</option>`).join('')}</select>`;
   h += `<select id="fSort" aria-label="${esc(t('soLabel'))}">${sortOptions().map(k => `<option value="${k}"${curSort() === k ? ' selected' : ''}>${esc(t('soLabel'))}：${esc(sortLabel(k))}</option>`).join('')}</select>`;
   if (isAdmin()) h += `<button class="btn ghost" type="button" id="exportBtn">${esc(t('exportXlsx'))}</button>`;
+  if (isAdmin()) h += `<button class="btn ghost" type="button" id="xHotelBtn">${esc(t('xHotel'))}</button><button class="btn ghost" type="button" id="xSalesBtn">${esc(t('xSales'))}</button>`;
   h += `<button class="btn fabstyle" type="button" id="selfBtn">${esc(t('selfBtn'))}</button>`;
   h += `</div>`;
   if (isAdmin()) {
@@ -615,6 +616,8 @@ function renderVisits() {
   $('fStatus').addEventListener('change', e => { fStatus = e.target.value; renderVisits(); });
   $('fSort').addEventListener('change', e => { sortBy = e.target.value; try { localStorage.setItem(SORT_KEY, sortBy); } catch (err) {} renderVisits(); });
   if ($('exportBtn')) $('exportBtn').addEventListener('click', exportXlsx);
+  if ($('xHotelBtn')) $('xHotelBtn').addEventListener('click', () => exportRooms('hotel'));
+  if ($('xSalesBtn')) $('xSalesBtn').addEventListener('click', () => exportRooms('sales'));
   $('selfBtn').addEventListener('click', () => openEdit(null, false, 'self'));
 }
 $('view').addEventListener('click', e => { const c = e.target.closest('.card[data-id]'); if (c) openEdit(visits.find(v => v.id === c.dataset.id)); });
@@ -1059,6 +1062,93 @@ function exportXlsx() {
   add('统计 Riepilogo', [['推销员 Venditore', '来访 Visite', '客户人数 Clienti', '房间 Camere', '间夜 Notti-camera', '酒店 Hotel', '交通 Viaggio', '晚餐 Cena', '费用合计 Totale', '下单金额 Ordini']]
     .concat(b.map(r => [r.name, r.n, r.clients, r.rooms, r.nights, r.hotel, r.travel, r.dinner, r.cost, r.order])));
   XLSX.writeFile(wb, 'visite_clienti_' + new Date().toISOString().slice(0, 10) + '.xlsx');
+}
+
+/* ---------- 住宿清单导出：酒店版 / 按推销员分类版 ---------- */
+const ROOM_IT = { double: 'Matrimoniale', twin: 'Doppia (letti separati)', single: 'Singola', triple: 'Tripla', other: 'Altro' };
+const ROOM_MAX = { double: 2, twin: 2, single: 1, triple: 3 };
+const ymd = d => d.getFullYear() + '-' + String(d.getMonth() + 1).padStart(2, '0') + '-' + String(d.getDate()).padStart(2, '0');
+const isDay = x => /^\d{4}-\d{2}-\d{2}$/.test(x || '') && !isNaN(Date.parse(x + 'T00:00:00Z')) && new Date(x + 'T00:00:00Z').toISOString().slice(0, 10) === x;
+/* Excel 日期序号，避免时区偏移一天 */
+const xDate = (x, z) => isDay(x) ? { t: 'n', v: Date.parse(x + 'T00:00:00Z') / 86400000 + 25569, z } : x || '';
+const nightsOf = r => isDay(r.checkIn) && isDay(r.checkOut) ? Math.max(0, days(r.checkIn, r.checkOut)) : 0;
+const nextDay = x => new Date(Date.parse(x + 'T00:00:00Z') + 86400000).toISOString().slice(0, 10);
+const roomState = (v, r) => v.status === 'cancelled' ? 'cancelled' : r.bst || (['booked', 'done'].includes(v.status) ? 'booked' : 'pending');
+const uniq = a => [...new Set(a.filter(Boolean))];
+function visitNotes(v) {
+  return {
+    client: v.salesNote || '', hotel: v.hotelNote || '',
+    travel: uniq([v.travelNote, ...arr(v.travels).map(r => r.detail && (r.name ? r.name + ': ' : '') + r.detail)]).join('；'),
+    meal: uniq([v.mealNote, ...mealsOf(v).map(r => r.detail)]).join('；'),
+    room: uniq(arr(v.rooms).map(r => r.detail)).join('；'), office: v.adminNote || ''
+  };
+}
+function roomRows(today) {
+  const rows = [];
+  visits.forEach(v => arr(v.rooms).forEach(r => {
+    const guests = [r.guests, r.guests2, r.guests3].map(x => String(x || '').trim()).filter(Boolean);
+    const state = roomState(v, r), bad = [], check = [];
+    if (!isDay(r.checkIn) || !isDay(r.checkOut)) bad.push('缺入住或退房日期 Date mancanti');
+    else if (r.checkOut <= r.checkIn) bad.push('退房不晚于入住 Check-out non dopo il check-in');
+    else if (r.checkIn < today) bad.push('入住日期已过 Check-in già passato');
+    if (ROOM_MAX[r.roomType] && num(r.occupants) > ROOM_MAX[r.roomType]) check.push('人数超过房型 Troppe persone per la camera');
+    if (new Set(guests.map(x => x.toLowerCase())).size < guests.length) check.push('同一姓名写了两次 Nome ripetuto');
+    if (nightsOf(r) >= 9) check.push('住9晚以上 Più di 8 notti');
+    rows.push({ v, r, state, bad, check: bad.concat(check), guests: guests.join(' / '), nights: nightsOf(r), n: visitNotes(v), company: v.kind === 'self' ? '推销员自用 Hotel venditore' : v.company || '' });
+  }));
+  return rows;
+}
+function xSheet(wb, name, head, widths, body, filter) {
+  const ws = XLSX.utils.aoa_to_sheet([head].concat(body));
+  ws['!cols'] = widths.map(wch => ({ wch }));
+  if (filter && body.length) ws['!autofilter'] = { ref: XLSX.utils.encode_range({ s: { r: 0, c: 0 }, e: { r: body.length, c: head.length - 1 } }) };
+  XLSX.utils.book_append_sheet(wb, ws, name);
+}
+function buildRoomBook(kind, today) {
+  const wb = XLSX.utils.book_new(), all = roomRows(today);
+  const byDate = (a, b) => cmpText(a.r.checkIn, b.r.checkIn) || cmpText(a.r.checkOut, b.r.checkOut) || cmpText(a.v.id, b.v.id);
+  const nightsList = list => uniq(list.flatMap(x => { const out = []; if (x.nights) for (let d = x.r.checkIn; d < x.r.checkOut; d = nextDay(d)) out.push(d); return out; })).sort();
+  const staysOn = (x, d) => x.nights && x.r.checkIn <= d && d < x.r.checkOut;
+  if (kind === 'hotel') {
+    const open = all.filter(x => ['pending', 'changed'].includes(x.state));
+    const sel = open.filter(x => !x.bad.length).sort(byDate), wrong = open.filter(x => x.bad.length).sort(byDate);
+    if (!open.length) return null;
+    const note = x => [['Cliente', x.n.client], ['Hotel', x.n.hotel], ['Viaggio', x.n.travel], ['Pasti', x.n.meal], ['Camera', x.r.detail], ['Ufficio', x.n.office]].filter(p => p[1]).map(p => p[0] + ': ' + p[1]).join('\n');
+    const head = ['N. camera', 'Check-in', 'Check-out', 'Notti', 'Camera', 'Persone', 'Ospiti', 'Richieste', 'Tutte le note 全部备注', 'Hotel / Prezzo', 'N. conferma', 'Rif.', 'Venditore 推销员'];
+    const widths = [10, 12, 12, 7, 22, 9, 46, 28, 70, 18, 14, 12, 22];
+    const line = (x, i) => [i + 1, xDate(x.r.checkIn, 'dd/mm/yyyy'), xDate(x.r.checkOut, 'dd/mm/yyyy'), x.nights, ROOM_IT[x.r.roomType] || '', num(x.r.occupants) || 1, x.guests, x.n.hotel, note(x), '', '', x.v.id, x.v.salesName || ''];
+    xSheet(wb, 'Camere', head, widths, sel.map(line), true);
+    const types = Object.keys(ROOM_IT);
+    xSheet(wb, 'Riepilogo per notte', ['Notte del'].concat(types.map(k => ROOM_IT[k]), ['Totale camere']), [13, 14, 23, 9, 8, 7, 14],
+      nightsList(sel).map(d => { const c = types.map(k => sel.filter(x => staysOn(x, d) && (ROOM_IT[x.r.roomType] ? x.r.roomType : 'other') === k).length); return [xDate(d, 'dd/mm/yyyy')].concat(c, [sel.filter(x => staysOn(x, d)).length]); }));
+    if (wrong.length) xSheet(wb, '要核对 Da controllare', head.concat(['Problema 问题']), widths.concat([44]), wrong.map((x, i) => line(x, i).concat([x.bad.join('；')])), true);
+  } else {
+    if (!all.length) return null;
+    const list = all.slice().sort((a, b) => cmpText(a.v.salesName, b.v.salesName) || byDate(a, b));
+    const bs = x => T.zh['bs_' + x.state] + ' ' + T.it['bs_' + x.state];
+    xSheet(wb, '预订清单', ['推销员 Venditore', '房间号 N.', '入住 Check-in', '退房 Check-out', '晚数 Notti', '房型 Camera', '人数 Persone', '入住人 Ospiti', '酒店/酒店备注 Hotel', '预订状态 Stato', '预订详情 Dettagli', '客户备注', '交通备注', '用餐备注', '管理员备注', '要核对', '客户公司 Cliente', '来访编号 ID'],
+      [20, 8, 13, 13, 8, 24, 8, 40, 24, 16, 24, 36, 36, 28, 28, 36, 28, 13],
+      list.map((x, i) => [x.v.salesName || '', i + 1, xDate(x.r.checkIn, 'yyyy-mm-dd'), xDate(x.r.checkOut, 'yyyy-mm-dd'), x.nights, x.r.roomType ? T.zh['rt_' + x.r.roomType] + ' ' + T.it['rt_' + x.r.roomType] : '', num(x.r.occupants) || 1, x.guests, x.n.hotel, bs(x), x.r.detail || '', x.n.client, x.n.travel, x.n.meal, x.n.office, x.check.join('；'), x.company, x.v.id]), true);
+    const names = uniq(list.map(x => x.v.salesName || '—'));
+    const sum = a => { const live = a.filter(x => x.state !== 'cancelled'); return [live.length, live.reduce((s, x) => s + x.nights, 0), ...['pending', 'changed', 'booked', 'cancelled'].map(k => a.filter(x => x.state === k).length)]; };
+    xSheet(wb, '按推销员汇总', ['推销员', '房间数', '间夜', '待预订', '有变更', '已预订', '已取消'], [22, 10, 10, 10, 10, 10, 10],
+      names.map(n => [n].concat(sum(list.filter(x => (x.v.salesName || '—') === n)))).concat([['合计'].concat(sum(list))]));
+    const live = list.filter(x => x.state !== 'cancelled' && !x.bad.some(b => !b.startsWith('入住日期已过')));
+    xSheet(wb, '每晚房间数', ['晚上 Notte', '房间数', '已预订', '还缺'], [14, 10, 10, 8],
+      nightsList(live).map(d => { const c = live.filter(x => staysOn(x, d)), ok = c.filter(x => x.state === 'booked').length; return [xDate(d, 'yyyy-mm-dd'), c.length, ok, c.length - ok]; }));
+    const noted = visits.map(v => ({ v, n: visitNotes(v) })).filter(x => Object.values(x.n).some(Boolean)).sort((a, b) => cmpText(a.v.salesName, b.v.salesName) || cmpText(a.v.id, b.v.id));
+    xSheet(wb, '全部备注', ['推销员', '来访编号', '客户公司', '客户备注', '酒店备注', '交通备注', '用餐备注', '房间详情', '管理员备注'], [22, 14, 32, 48, 24, 40, 34, 30, 30],
+      noted.map(x => [x.v.salesName || '', x.v.id, x.v.company || '', x.n.client, x.n.hotel, x.n.travel, x.n.meal, x.n.room, x.n.office]), true);
+  }
+  return wb;
+}
+async function exportRooms(kind) {
+  if (!window.XLSX) { toast(t('e_network'), true); return; }
+  await refresh();
+  if (!me) return;
+  const today = ymd(new Date()), wb = buildRoomBook(kind, today);
+  if (!wb) { toast(t('xNoRooms'), true); return; }
+  XLSX.writeFile(wb, (kind === 'hotel' ? 'Richiesta camere ' : '住宿清单 按推销员分类 ') + today + '.xlsx');
 }
 
 /* ---------- 确认框 ---------- */
