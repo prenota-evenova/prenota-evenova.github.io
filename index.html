@@ -35,6 +35,7 @@ button,input,select,textarea{font:inherit;color:inherit}
 .btn.danger{background:#fff;color:var(--bad);border:1px solid #f1c4bf}
 .btn.small{padding:6px 11px;font-size:13px;font-weight:500}
 .btn:disabled{opacity:.55;cursor:default}
+.myhotel{margin-top:8px;border-top:1px dashed var(--gold);padding-top:8px;display:grid;gap:6px}.myhotel b{margin-right:10px;overflow-wrap:anywhere}.myhotel span{display:block;overflow-wrap:anywhere;font-size:.85em;opacity:.8}.hmap{text-decoration:underline;white-space:nowrap}
 .fab,.btn.fabstyle{box-shadow:0 6px 18px rgba(11,36,32,.35);background:var(--deep);color:var(--champ);border:1px solid var(--gold);border-radius:999px;padding:14px 20px}
 .fab{position:fixed;right:16px;bottom:calc(16px + env(safe-area-inset-bottom));z-index:6}
 .btn.fabstyle{padding:10px 20px}
@@ -263,7 +264,7 @@ const T = {
     nVisits: '来访批次', none: '还没有记录。点右下角「新增来访」开始填写。', noMatch: '没有符合条件的记录。',
     manual: '使用说明', manualShort: '说明', loggedAs: '当前登录', demoTag: '测试账号', yes: '需要', no: '不需要', persons: '人', andOthers: '等', lblClient: '客户', lblSales: '推销员',
     h1: '客户是谁、几个人、约哪天来展厅看货（方便展厅安排接待）。', h2: '需要公司订酒店的，每个房间选房型、住几个人，填每位入住人的姓名，再填入住和退房日期。一个客户要几个房间就加几个。证件照片可以在下面「附件」里上传。', h3: '需要公司订机票或火车票的，每位出行人先选「往返 / 只要去程 / 只要返程」，再填出发地、日期和大概几点出发。', h4: '需要公司订晚餐的，填日期、几个人、是不是团体用餐；团体用餐再填集团名称。', h5: '每位订房或订票的人都要传一张证件照片（拍照就行），没传齐不能保存。', h6: '只有管理员能看到和修改这一栏。每个房间、每位出行人和晚餐的预订状态、实付金额，在上面各自的信息下面填，这里自动合计。',
-    guideTitle: '怎么用（3 步）', guide: ['点右下角「新增来访」，填客户公司信息。标「*必填」的要填，红框就是还没填的。', '依次填需要公司订的酒店、机票火车票和餐厅，不需要的就选「不需要」；每位订房订票的人传一张证件照。', '保存。公司会按你填的去订。之后行程有变化，打开这条直接改，公司会看到你改了什么并重新预订。自己陪客户要住酒店，点「推销员自用酒店」。'],
+    hArr: '到达', hDep: '出发', hTravel: '公司已订好的航班 / 车次', hMap: '地图', hBooked: '公司已订好的酒店', guideTitle: '怎么用（3 步）', guide: ['点右下角「新增来访」，填客户公司信息。标「*必填」的要填，红框就是还没填的。', '依次填需要公司订的酒店、机票火车票和餐厅，不需要的就选「不需要」；每位订房订票的人传一张证件照。', '保存。公司会按你填的去订。之后行程有变化，打开这条直接改，公司会看到你改了什么并重新预订。自己陪客户要住酒店，点「推销员自用酒店」。酒店和机票车票订好后，酒店名、航班车次和时间会直接显示在这条记录上。'],
     myCount: '我登记的来访', myPending: '等公司预订', myBooked: '已预订',
     aClients: '来访客户人数', aPending: '待处理', aCost: '实际费用合计', aOrder: '客户下单合计',
     newVisit: '新增来访', editVisit: '来访',
@@ -310,7 +311,7 @@ const T = {
     nVisits: 'visite', none: 'Nessuna visita. Tocca «Nuova visita» per iniziare.', noMatch: 'Nessun risultato.',
     manual: 'Istruzioni', manualShort: 'Aiuto', loggedAs: 'Accesso come', demoTag: 'account di prova', yes: 'Serve', no: 'Non serve', persons: 'pers.', andOthers: '+', lblClient: 'Cliente', lblSales: 'Venditore',
     h1: 'Chi è il cliente, quante persone e quando viene in showroom.', h2: 'Se l’azienda deve prenotare l’hotel: per ogni camera tipo e numero di persone, nome di ogni ospite, check-in e check-out. Aggiungi tutte le camere necessarie. Le foto dei documenti si caricano in «Allegati».', h3: 'Se l’azienda deve prenotare aereo o treno: per ogni viaggiatore scegli andata e ritorno, solo andata o solo ritorno, poi partenza, data e ora indicativa.', h4: 'Se l’azienda deve prenotare la cena: data, persone e se è una cena di gruppo; per i gruppi indica anche il nome del gruppo.', h5: 'Per ogni persona con hotel o biglietto serve una foto del documento (basta una foto): senza non si può salvare.', h6: 'Visibile e modificabile solo dall’amministratore. Stato e importo pagato di ogni camera, viaggiatore e cena si inseriscono sotto ciascuno; qui il totale.',
-    guideTitle: 'Come si usa (3 passi)', guide: ['Tocca «Nuova visita» e inserisci i dati del cliente. I campi «*obbligatorio» vanno compilati: quelli in rosso mancano.', 'Compila hotel, aereo/treno e cena da prenotare («Non serve» se non servono) e carica una foto del documento per ogni persona.', 'Salva. Se il programma cambia, riapri la visita e correggi: l’azienda vede cosa è cambiato e riprenota. Per il tuo hotel usa «Hotel per il venditore».'],
+    hArr: 'arrivo', hDep: 'partenza', hTravel: 'Volo / treno prenotato dall’azienda', hMap: 'Mappa', hBooked: 'Hotel prenotato dall’azienda', guideTitle: 'Come si usa (3 passi)', guide: ['Tocca «Nuova visita» e inserisci i dati del cliente. I campi «*obbligatorio» vanno compilati: quelli in rosso mancano.', 'Compila hotel, aereo/treno e cena da prenotare («Non serve» se non servono) e carica una foto del documento per ogni persona.', 'Salva. Se il programma cambia, riapri la visita e correggi: l’azienda vede cosa è cambiato e riprenota. Per il tuo hotel usa «Hotel per il venditore». Quando hotel e viaggi sono prenotati, nome dell’hotel, volo/treno e orari appaiono sulla scheda.'],
     myCount: 'Visite registrate', myPending: 'Da prenotare', myBooked: 'Prenotate',
     aClients: 'Clienti in visita', aPending: 'Da gestire', aCost: 'Costi reali totali', aOrder: 'Ordini clienti',
     newVisit: 'Nuova visita', editVisit: 'Visita',
@@ -570,6 +571,36 @@ function bookPill(v, label, items) {
     : ['pending', t('bs_pending')];
   return `<span class="pill p-${cls}" data-bk="${label}">${esc(t(label))}：${esc(text)}</span>`;
 }
+/* 推销员端：显示公司订好的酒店（只有酒店名和地图链接，不显示价格） */
+const roomBooked = (v, r) => v.status !== 'cancelled' && (r.bst || (['booked', 'done'].includes(v.status) ? 'booked' : 'pending')) === 'booked' && !!String(r.detail || '').trim();
+const mapLink = name => `<a class="hmap" href="https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(name)}" target="_blank" rel="noopener">${esc(t('hMap'))}</a>`;
+function hotelLines(v) {
+  const rows = arr(v.rooms).filter(r => roomBooked(v, r));
+  if (!rows.length) return '';
+  const md = d => String(d || '').slice(5).replace('-', '/');
+  return `<div class="myhotel">${rows.map(r => `<div><b>🏨 ${esc(r.detail)}</b> ${mapLink(r.detail)}<span>${esc([r.guests, r.guests2, r.guests3].filter(Boolean).join(' / '))} · ${esc(md(r.checkIn))} → ${esc(md(r.checkOut))}</span></div>`).join('')}</div>`;
+}
+/* 推销员端：公司订好的航班 / 车次和时间（不含价格） */
+const travelBooked = (v, r) => v.status !== 'cancelled' && (r.bst || (['booked', 'done'].includes(v.status) ? 'booked' : 'pending')) === 'booked';
+function legText(r) {
+  const md = d => String(d || '').slice(5).replace('-', '/'), tr = r.trip || 'rt';
+  const leg = (label, date, no, timeLabel, time, place) => (no || time || place) ? [t(label), md(date), no, time ? t(timeLabel) + ' ' + time : '', place].filter(Boolean).join(' ') : '';
+  return [tr !== 'back' ? leg('legOut', r.outDate, r.outNo, 'hArr', r.outArr, r.outPlace) : '', tr !== 'out' ? leg('legBack', r.backDate, r.backNo, 'hDep', r.backDep, r.backPlace) : '', String(r.detail || '').trim()].filter(Boolean);
+}
+function travelLines(v) {
+  const groups = new Map();
+  arr(v.travels).filter(r => travelBooked(v, r)).forEach(r => {
+    const legs = legText(r); if (!legs.length) return;
+    const trip = r.trip || 'rt', md = d => String(d || '').slice(5).replace('-', '/');
+    // 只填了备注时补上日期，避免看不出是哪天
+    if (!(r.outNo || r.outArr || r.outPlace || r.backNo || r.backDep || r.backPlace)) legs.unshift([trip !== 'back' ? md(r.outDate) : '', trip !== 'out' ? md(r.backDate) : ''].filter(Boolean).join(' → '));
+    const k = [r.mode || 'flight', trip, trip !== 'back' ? r.outDate : '', trip !== 'out' ? r.backDate : '', ...legs].join('\n');
+    if (!groups.has(k)) groups.set(k, { mode: r.mode, legs, names: [] });
+    if (r.name) groups.get(k).names.push(r.name);
+  });
+  if (!groups.size) return '';
+  return `<div class="myhotel">${[...groups.values()].map(g => `<div><b>${g.mode === 'train' ? '🚆' : '✈️'} ${esc(g.names.join(' / '))}</b>${g.legs.filter(Boolean).map(x => `<span>${esc(x)}</span>`).join('')}</div>`).join('')}</div>`;
+}
 function renderVisits() {
   const list = filtered();
   const owners = [...new Map(visits.map(v => [v.owner, v.salesName])).entries()].sort((a, b) => String(a[1]).localeCompare(String(b[1])));
@@ -606,6 +637,7 @@ function renderVisits() {
       ${isAdmin() ? `<div class="sp"><span class="lbl ls">${esc(t('lblSales'))}</span>${esc(v.salesName)}</div>` : ''}
       <div class="meta">${v.sesDate ? `<span>🏛 ${esc(v.sesDate)}${v.sesSlot ? ' ' + esc(t('sl_' + v.sesSlot)) : ''}</span>` : ''}${nr ? `<span>📎 ${nr}</span>` : ''}<span>${esc(v.id)}</span></div>
       ${need.length ? `<div class="meta need">${need.map(x => `<span>${x}</span>`).join('')}</div>` : ''}
+      ${isAdmin() ? '' : hotelLines(v) + travelLines(v)}
       ${isAdmin() && (s.rooms || s.travelers || s.meals) ? `<div class="meta bk">${s.rooms ? `<span>🏨 ${esc(t('bookedOf'))} ${s.roomsBooked}/${s.rooms} · <b>${money(s.hotel)}</b></span>` : ''}${s.travelers ? `<span>✈️ ${esc(t('bookedOf'))} ${s.travelsBooked}/${s.travelers} · <b>${money(s.travel)}</b></span>` : ''}${s.meals ? `<span>🍽 ${esc(t('bookedOf'))} ${s.mealsBooked}/${s.meals} · <b>${money(s.dinnerCost)}</b></span>` : ''}</div>` : ''}
       ${isAdmin() && (s.cost || num(v.orderAmount)) ? `<div class="money"><span>${esc(t('totalCost'))} <b>${money(s.cost)}</b></span>${num(v.orderAmount) ? `<span>${esc(t('orderAmount')).replace(' (€)', '')} <b>${money(v.orderAmount)}</b></span>` : ''}</div>` : ''}
     </div>`;
@@ -620,8 +652,8 @@ function renderVisits() {
   if ($('xSalesBtn')) $('xSalesBtn').addEventListener('click', () => exportRooms('sales'));
   $('selfBtn').addEventListener('click', () => openEdit(null, false, 'self'));
 }
-$('view').addEventListener('click', e => { const c = e.target.closest('.card[data-id]'); if (c) openEdit(visits.find(v => v.id === c.dataset.id)); });
-$('view').addEventListener('keydown', e => { if (e.key === 'Enter') { const c = e.target.closest('.card[data-id]'); if (c) openEdit(visits.find(v => v.id === c.dataset.id)); } });
+$('view').addEventListener('click', e => { if (e.target.closest('a')) return; const c = e.target.closest('.card[data-id]'); if (c) openEdit(visits.find(v => v.id === c.dataset.id)); });
+$('view').addEventListener('keydown', e => { if (e.target.closest('a')) return; if (e.key === 'Enter') { const c = e.target.closest('.card[data-id]'); if (c) openEdit(visits.find(v => v.id === c.dataset.id)); } });
 
 function boardRows() {
   const m = new Map();
@@ -751,7 +783,7 @@ function renderGroup(g) {
   const adminExtra = (it, i) => g !== 'travels' ? '' : ((it.trip || 'rt') !== 'back' ? sub(g, i, 'outNo', 'admintext') + sub(g, i, 'outArr', 'time') + sub(g, i, 'outPlace', 'place') : '') + ((it.trip || 'rt') !== 'out' ? sub(g, i, 'backNo', 'admintext') + sub(g, i, 'backDep', 'time') + sub(g, i, 'backPlace', 'place') : '');
   const chgBox = it => isAdmin() && arr(it.chg).length && it.bst === 'changed' ? `<div class="chg">${esc(t('chgTitle'))}<ul>${arr(it.chg).map(c => `<li>${esc(fmtVal(g, g === 'travels' && c.k === 'from' && it.trip === 'back' ? 'backTo' : c.k, '', true))}：${esc(fmtVal(g, c.k, c.from))} → ${esc(fmtVal(g, c.k, c.to))}</li>`).join('')}</ul></div>` : '';
   box.innerHTML = cur[g].map((it, i) => `<div class="rep${isAdmin() && it.bst === 'changed' ? ' changed' : ''}"><div class="rep-h"><b>${esc(t(G.label))} ${i + 1}</b>${g === 'rooms' ? `<span class="hint" style="margin:0" data-nights="${i}"></span>` : ''}<span style="flex:1"></span>${locked || cur[g].length < 2 ? '' : `<button type="button" class="linkdel" data-rm="${g}" data-i="${i}">${esc(t('remove'))}</button>`}</div>
-    ${chgBox(it)}<div class="grid">${G.fields(it).map(([k, ty]) => sub(g, i, k, ty)).join('')}</div>${isAdmin() ? `<div class="adminrow"><span class="adtag">${esc(t('adminOnly'))}</span><div class="grid">${sub(g, i, 'bst', 'bst')}${sub(g, i, 'paid', 'paid')}${adminExtra(it, i)}${sub(g, i, 'detail', 'detail')}</div></div>` : ''}</div>`).join('') +
+    ${chgBox(it)}<div class="grid">${G.fields(it).map(([k, ty]) => sub(g, i, k, ty)).join('')}</div>${isAdmin() ? `<div class="adminrow"><span class="adtag">${esc(t('adminOnly'))}</span><div class="grid">${sub(g, i, 'bst', 'bst')}${sub(g, i, 'paid', 'paid')}${adminExtra(it, i)}${sub(g, i, 'detail', 'detail')}</div></div>` : g === 'rooms' && roomBooked(cur, it) ? `<div class="myhotel"><div><span>${esc(t('hBooked'))}</span><b>🏨 ${esc(it.detail)}</b> ${mapLink(it.detail)}</div></div>` : g === 'travels' && travelBooked(cur, it) && legText(it).length ? `<div class="myhotel"><div><b>${esc(t('hTravel'))}</b>${legText(it).map(x => `<span>${esc(x)}</span>`).join('')}</div></div>` : ''}</div>`).join('') +
     (locked || g === 'meals' ? '' : `<button type="button" class="btn ghost small addrow" data-add="${g}">${esc(t(G.add))}</button>`);
   if (g === 'rooms') updateNights();
 }
