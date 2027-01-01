@@ -571,7 +571,7 @@ function bookPill(v, label, items) {
     : ['pending', t('bs_pending')];
   return `<span class="pill p-${cls}" data-bk="${label}">${esc(t(label))}：${esc(text)}</span>`;
 }
-/* 推销员端：显示公司订好的酒店（只有酒店名和地图链接，不显示价格） */
+/* 首页（推销员和管理员）：显示公司订好的酒店（酒店名和地图链接，不含价格） */
 const roomBooked = (v, r) => v.status !== 'cancelled' && (r.bst || (['booked', 'done'].includes(v.status) ? 'booked' : 'pending')) === 'booked' && !!String(r.detail || '').trim();
 const mapLink = name => `<a class="hmap" href="https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(name)}" target="_blank" rel="noopener">${esc(t('hMap'))}</a>`;
 function hotelLines(v) {
@@ -580,7 +580,7 @@ function hotelLines(v) {
   const md = d => String(d || '').slice(5).replace('-', '/');
   return `<div class="myhotel">${rows.map(r => `<div><b>🏨 ${esc(r.detail)}</b> ${mapLink(r.detail)}<span>${esc([r.guests, r.guests2, r.guests3].filter(Boolean).join(' / '))} · ${esc(md(r.checkIn))} → ${esc(md(r.checkOut))}</span></div>`).join('')}</div>`;
 }
-/* 推销员端：公司订好的航班 / 车次和时间（不含价格） */
+/* 首页：公司订好的航班 / 车次和时间（不含价格） */
 const travelBooked = (v, r) => v.status !== 'cancelled' && (r.bst || (['booked', 'done'].includes(v.status) ? 'booked' : 'pending')) === 'booked';
 function legText(r) {
   const md = d => String(d || '').slice(5).replace('-', '/'), tr = r.trip || 'rt';
@@ -637,7 +637,7 @@ function renderVisits() {
       ${isAdmin() ? `<div class="sp"><span class="lbl ls">${esc(t('lblSales'))}</span>${esc(v.salesName)}</div>` : ''}
       <div class="meta">${v.sesDate ? `<span>🏛 ${esc(v.sesDate)}${v.sesSlot ? ' ' + esc(t('sl_' + v.sesSlot)) : ''}</span>` : ''}${nr ? `<span>📎 ${nr}</span>` : ''}<span>${esc(v.id)}</span></div>
       ${need.length ? `<div class="meta need">${need.map(x => `<span>${x}</span>`).join('')}</div>` : ''}
-      ${isAdmin() ? '' : hotelLines(v) + travelLines(v)}
+      ${hotelLines(v) + travelLines(v)}
       ${isAdmin() && (s.rooms || s.travelers || s.meals) ? `<div class="meta bk">${s.rooms ? `<span>🏨 ${esc(t('bookedOf'))} ${s.roomsBooked}/${s.rooms} · <b>${money(s.hotel)}</b></span>` : ''}${s.travelers ? `<span>✈️ ${esc(t('bookedOf'))} ${s.travelsBooked}/${s.travelers} · <b>${money(s.travel)}</b></span>` : ''}${s.meals ? `<span>🍽 ${esc(t('bookedOf'))} ${s.mealsBooked}/${s.meals} · <b>${money(s.dinnerCost)}</b></span>` : ''}</div>` : ''}
       ${isAdmin() && (s.cost || num(v.orderAmount)) ? `<div class="money"><span>${esc(t('totalCost'))} <b>${money(s.cost)}</b></span>${num(v.orderAmount) ? `<span>${esc(t('orderAmount')).replace(' (€)', '')} <b>${money(v.orderAmount)}</b></span>` : ''}</div>` : ''}
     </div>`;
