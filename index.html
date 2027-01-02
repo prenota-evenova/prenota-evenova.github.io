@@ -518,6 +518,7 @@ async function loadUsers() { try { users = (await api('users')).users; if (tab =
 
 /* ---------- 渲染 ---------- */
 let q = '', fSales = '', fStatus = '', sortBy = '';
+let composing = false; // 中文等输入法正在拼字时，不能重画搜索框
 const SORT_KEY = 'visit_sort';
 const sortOptions = () => ['dateDesc', 'dateAsc', 'new', 'todo', ...(isAdmin() ? ['sales'] : []), 'name'];
 const sortLabel = k => t('so' + k.charAt(0).toUpperCase() + k.slice(1));
@@ -662,8 +663,17 @@ function renderVisits() {
       ${isAdmin() && (s.cost || num(v.orderAmount)) ? `<div class="money"><span>${esc(t('totalCost'))} <b>${money(s.cost)}</b></span>${num(v.orderAmount) ? `<span>${esc(t('orderAmount')).replace(' (€)', '')} <b>${money(v.orderAmount)}</b></span>` : ''}</div>` : ''}
     </div>`;
   }).join('') + '</div>';
+  if (composing && $('q') && document.activeElement === $('q')) return;
+  composing = false;
+  const old = document.activeElement && document.activeElement.id === 'q' ? document.activeElement : null;
+  const sel = old ? [old.selectionStart, old.selectionEnd] : null;
   $('view').innerHTML = h;
-  const qi = $('q'); qi.addEventListener('input', () => { q = qi.value; const pos = qi.selectionStart; renderVisits(); const n = $('q'); n.focus(); n.setSelectionRange(pos, pos); });
+  const qi = $('q');
+  const search = () => { q = qi.value; renderVisits(); };
+  qi.addEventListener('compositionstart', () => { composing = true; });
+  qi.addEventListener('compositionend', () => { composing = false; search(); });
+  qi.addEventListener('input', e => { if (!composing && !e.isComposing) search(); });
+  if (sel) { qi.focus(); qi.setSelectionRange(sel[0], sel[1]); } // 自动刷新后保留光标
   if ($('fSales')) $('fSales').addEventListener('change', e => { fSales = e.target.value; renderVisits(); });
   $('fStatus').addEventListener('change', e => { fStatus = e.target.value; renderVisits(); });
   $('fSort').addEventListener('change', e => { sortBy = e.target.value; try { localStorage.setItem(SORT_KEY, sortBy); } catch (err) {} renderVisits(); });
