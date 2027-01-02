@@ -35,6 +35,7 @@ button,input,select,textarea{font:inherit;color:inherit}
 .btn.danger{background:#fff;color:var(--bad);border:1px solid #f1c4bf}
 .btn.small{padding:6px 11px;font-size:13px;font-weight:500}
 .btn:disabled{opacity:.55;cursor:default}
+.onbehalf .adminrow,.onbehalf .sec.admin{display:none}
 .myhotel{margin-top:8px;border-top:1px dashed var(--gold);padding-top:8px;display:grid;gap:6px}.myhotel b{margin-right:10px;overflow-wrap:anywhere}.myhotel span{display:block;overflow-wrap:anywhere;font-size:.85em;opacity:.8}.hmap{text-decoration:underline;white-space:nowrap}button.hmap{border:0;background:none;padding:6px 0;margin-right:12px;font:inherit;color:var(--info);cursor:pointer;white-space:normal;text-align:left;overflow-wrap:anywhere}.tkbox{margin-top:8px}.tkbox .rc{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
 #daily .grid{display:grid;grid-template-columns:1fr 1fr;gap:10px}#daily .f{min-width:0}#daily .in{width:100%;min-width:0;box-sizing:border-box}
 .fab,.btn.fabstyle{box-shadow:0 6px 18px rgba(11,36,32,.35);background:var(--deep);color:var(--champ);border:1px solid var(--gold);border-radius:999px;padding:14px 20px}
@@ -272,7 +273,7 @@ const T = {
     nVisits: '来访批次', none: '还没有记录。点右下角「新增来访」开始填写。', noMatch: '没有符合条件的记录。',
     manual: '使用说明', manualShort: '说明', loggedAs: '当前登录', demoTag: '测试账号', yes: '需要', no: '不需要', persons: '人', andOthers: '等', lblClient: '客户', lblSales: '推销员',
     h1: '客户是谁、几个人、约哪天来展厅看货（方便展厅安排接待）。', h2: '需要公司订酒店的，每个房间选房型、住几个人，填每位入住人的姓名，再填入住和退房日期。一个客户要几个房间就加几个。证件照片可以在下面「附件」里上传。', h3: '需要公司订机票或火车票的，每位出行人先选「往返 / 只要去程 / 只要返程」，再填出发地、日期和大概几点出发。', h4: '需要公司订晚餐的，填日期、几个人、是不是团体用餐；团体用餐再填集团名称。', h5: '每位订房或订票的人都要传一张证件照片（拍照就行），没传齐不能保存。', h6: '只有管理员能看到和修改这一栏。每个房间、每位出行人和晚餐的预订状态、实付金额，在上面各自的信息下面填，这里自动合计。',
-    xDaily: '每日到访 Excel', dyTitle: '预计每日到访客户', dyFrom: '从', dyTo: '到', dyGo: '下载 Excel', dySum: '{d} 天有客户 · {c} 家 · {p} 人', dyMiss: '其中 {n} 家没填人数，没算进总人数', dyBad: '请选好日期，结束日期不能早于开始日期', dyNone: '这段日期没有客户来访', dyHint: '按看货日期统计，只算客户，不含已取消的来访和推销员自用酒店。只看一天，就把两个日期选成同一天。', tkPhoto: '机票 / 车票照片', tkView: '查看机票', tkViewTrain: '查看车票', tkName: '先填出行人姓名，再添加照片', hArr: '到达', hDep: '出发', hTravel: '公司已订好的航班 / 车次', hMap: '地图', hBooked: '公司已订好的酒店', guideTitle: '怎么用（3 步）', guide: ['点右下角「新增来访」，填客户公司信息。标「*必填」的要填，红框就是还没填的。', '依次填需要公司订的酒店、机票火车票和餐厅，不需要的就选「不需要」；每位订房订票的人传一张证件照。', '保存。公司会按你填的去订。之后行程有变化，打开这条直接改，公司会看到你改了什么并重新预订。自己陪客户要住酒店，点「推销员自用酒店」。酒店和机票车票订好后，酒店名、航班车次和时间会直接显示在这条记录上。'],
+    xDaily: '每日到访 Excel', dyTitle: '预计每日到访客户', dyFrom: '从', dyTo: '到', dyGo: '下载 Excel', dySum: '{d} 天有客户 · {c} 家 · {p} 人', dyMiss: '其中 {n} 家没填人数，没算进总人数', dyBad: '请选好日期，结束日期不能早于开始日期', dyNone: '这段日期没有客户来访', dyHint: '按看货日期统计，只算客户，不含已取消的来访和推销员自用酒店。只看一天，就把两个日期选成同一天。', tkPhoto: '机票 / 车票照片', tkView: '查看机票', tkViewTrain: '查看车票', tkName: '先填出行人姓名，再添加照片', hArr: '到达', hDep: '出发', hTravel: '公司已订好的航班 / 车次', asLabel: '代哪位推销员登记', asMe: '不代登记（算在我自己名下）', asHint: '选了推销员，这条记录就算在他名下，他登录后能看到。预订状态和价格，保存后再打开这条填。', asSaved: '已替 {name} 登记', asGone: '这位推销员已停用，请重新选择', hMap: '地图', hBooked: '公司已订好的酒店', guideTitle: '怎么用（3 步）', guide: ['点右下角「新增来访」，填客户公司信息。标「*必填」的要填，红框就是还没填的。', '依次填需要公司订的酒店、机票火车票和餐厅，不需要的就选「不需要」；每位订房订票的人传一张证件照。', '保存。公司会按你填的去订。之后行程有变化，打开这条直接改，公司会看到你改了什么并重新预订。自己陪客户要住酒店，点「推销员自用酒店」。酒店和机票车票订好后，酒店名、航班车次和时间会直接显示在这条记录上。'],
     myCount: '我登记的来访', myPending: '等公司预订', myBooked: '已预订',
     aClients: '来访客户人数', aPending: '待处理', aCost: '实际费用合计', aOrder: '客户下单合计',
     newVisit: '新增来访', editVisit: '来访',
@@ -319,7 +320,7 @@ const T = {
     nVisits: 'visite', none: 'Nessuna visita. Tocca «Nuova visita» per iniziare.', noMatch: 'Nessun risultato.',
     manual: 'Istruzioni', manualShort: 'Aiuto', loggedAs: 'Accesso come', demoTag: 'account di prova', yes: 'Serve', no: 'Non serve', persons: 'pers.', andOthers: '+', lblClient: 'Cliente', lblSales: 'Venditore',
     h1: 'Chi è il cliente, quante persone e quando viene in showroom.', h2: 'Se l’azienda deve prenotare l’hotel: per ogni camera tipo e numero di persone, nome di ogni ospite, check-in e check-out. Aggiungi tutte le camere necessarie. Le foto dei documenti si caricano in «Allegati».', h3: 'Se l’azienda deve prenotare aereo o treno: per ogni viaggiatore scegli andata e ritorno, solo andata o solo ritorno, poi partenza, data e ora indicativa.', h4: 'Se l’azienda deve prenotare la cena: data, persone e se è una cena di gruppo; per i gruppi indica anche il nome del gruppo.', h5: 'Per ogni persona con hotel o biglietto serve una foto del documento (basta una foto): senza non si può salvare.', h6: 'Visibile e modificabile solo dall’amministratore. Stato e importo pagato di ogni camera, viaggiatore e cena si inseriscono sotto ciascuno; qui il totale.',
-    xDaily: 'Excel visite al giorno', dyTitle: 'Clienti previsti al giorno', dyFrom: 'Dal', dyTo: 'Al', dyGo: 'Scarica Excel', dySum: '{d} giorni con visite · {c} clienti · {p} persone', dyMiss: '{n} clienti senza numero di persone, non inclusi nel totale', dyBad: 'Scegli le date: la fine non può precedere l’inizio', dyNone: 'Nessun cliente in queste date', dyHint: 'In base alla data showroom; solo clienti, escluse visite annullate e hotel dei venditori. Per un solo giorno scegli la stessa data due volte.', tkPhoto: 'Foto biglietto', tkView: 'Vedi biglietto', tkViewTrain: 'Vedi biglietto', tkName: 'Inserisci prima il nome del viaggiatore', hArr: 'arrivo', hDep: 'partenza', hTravel: 'Volo / treno prenotato dall’azienda', hMap: 'Mappa', hBooked: 'Hotel prenotato dall’azienda', guideTitle: 'Come si usa (3 passi)', guide: ['Tocca «Nuova visita» e inserisci i dati del cliente. I campi «*obbligatorio» vanno compilati: quelli in rosso mancano.', 'Compila hotel, aereo/treno e cena da prenotare («Non serve» se non servono) e carica una foto del documento per ogni persona.', 'Salva. Se il programma cambia, riapri la visita e correggi: l’azienda vede cosa è cambiato e riprenota. Per il tuo hotel usa «Hotel per il venditore». Quando hotel e viaggi sono prenotati, nome dell’hotel, volo/treno e orari appaiono sulla scheda.'],
+    xDaily: 'Excel visite al giorno', dyTitle: 'Clienti previsti al giorno', dyFrom: 'Dal', dyTo: 'Al', dyGo: 'Scarica Excel', dySum: '{d} giorni con visite · {c} clienti · {p} persone', dyMiss: '{n} clienti senza numero di persone, non inclusi nel totale', dyBad: 'Scegli le date: la fine non può precedere l’inizio', dyNone: 'Nessun cliente in queste date', dyHint: 'In base alla data showroom; solo clienti, escluse visite annullate e hotel dei venditori. Per un solo giorno scegli la stessa data due volte.', tkPhoto: 'Foto biglietto', tkView: 'Vedi biglietto', tkViewTrain: 'Vedi biglietto', tkName: 'Inserisci prima il nome del viaggiatore', hArr: 'arrivo', hDep: 'partenza', hTravel: 'Volo / treno prenotato dall’azienda', asLabel: 'Registra per il venditore', asMe: 'No, a mio nome', asHint: 'Scegliendo un venditore la scheda risulta sua e la vede dal suo accesso. Stato e importi si compilano dopo aver salvato, riaprendo la scheda.', asSaved: 'Registrato per {name}', asGone: 'Venditore non più attivo, scegli di nuovo', hMap: 'Mappa', hBooked: 'Hotel prenotato dall’azienda', guideTitle: 'Come si usa (3 passi)', guide: ['Tocca «Nuova visita» e inserisci i dati del cliente. I campi «*obbligatorio» vanno compilati: quelli in rosso mancano.', 'Compila hotel, aereo/treno e cena da prenotare («Non serve» se non servono) e carica una foto del documento per ogni persona.', 'Salva. Se il programma cambia, riapri la visita e correggi: l’azienda vede cosa è cambiato e riprenota. Per il tuo hotel usa «Hotel per il venditore». Quando hotel e viaggi sono prenotati, nome dell’hotel, volo/treno e orari appaiono sulla scheda.'],
     myCount: 'Visite registrate', myPending: 'Da prenotare', myBooked: 'Prenotate',
     aClients: 'Clienti in visita', aPending: 'Da gestire', aCost: 'Costi reali totali', aOrder: 'Ordini clienti',
     newVisit: 'Nuova visita', editVisit: 'Visita',
@@ -438,7 +439,7 @@ const BST = ['pending', 'booked', 'changed', 'cancelled'];
 const LOCKED = ['done', 'cancelled'];
 async function demoApi(action, p) {
   await new Promise(r => setTimeout(r, 150));
-  const u = demo.users.find(x => x.code === String(token).toUpperCase() && x.active);
+  const u = demo.users.find(x => x.code === String(p.token || token).toUpperCase() && x.active);
   if (!u) throw new Error('unauthorized');
   const admin = u.role === 'admin';
   const clone = o => JSON.parse(JSON.stringify(o));
@@ -891,6 +892,10 @@ function fmtChange(c) {
   return lab + '：' + fmtVal(c.g, c.k, '', true) + '：' + fmtVal(c.g, c.k, c.from) + ' → ' + fmtVal(c.g, c.k, c.to);
 }
 const isSelf = () => cur && cur.kind === 'self';
+/* 管理员替推销员登记：用该推销员的访问码保存，记录归到他名下，管理员不用退出重新登录 */
+const proxyUsers = () => users.filter(u => u.role !== 'admin' && (u.active === true || String(u.active).toUpperCase() === 'TRUE'));
+const proxyUser = () => isAdmin() && cur && !cur.id && cur._as ? proxyUsers().find(u => u.code === cur._as) || null : null;
+const proxyBox = () => `<div class="sec proxy"><label class="f"><span>${esc(t('asLabel'))}</span><select class="in" id="asSel"><option value="">${esc(t('asMe'))}</option>${proxyUsers().map(u => `<option value="${esc(u.code)}"${cur._as === u.code ? ' selected' : ''}>${esc(u.name)}</option>`).join('')}</select></label><p class="hint" style="margin:6px 0 0">${esc(t('asHint'))}</p></div>`;
 function openEdit(v, keep, kind) {
   const isNew = !v || !v.id;
   cur = keep ? v : Object.assign({}, v || { status: 'pending', kind: kind === 'self' ? 'self' : 'client' });
@@ -903,6 +908,7 @@ function openEdit(v, keep, kind) {
   const ro = { ro: locked }, nro = { ro: locked, wide: true };
   $('editTitle').textContent = isSelf() ? (isNew ? t('selfNew') : t('selfEdit') + ' ' + cur.id) : (isNew ? t('newVisit') : t('editVisit') + ' ' + cur.id);
   let h = '<div id="missBox" hidden></div>';
+  if (isAdmin() && isNew) h += proxyBox();
   if (locked) h += `<p class="banner" style="margin:0">${esc(t('lockedNote'))}</p>`;
   else if (!isAdmin() && cur.status === 'booked') h += `<p class="banner" style="margin:0">${esc(t('bookedNote'))}</p>`;
   if (!isNew && !isAdmin() && cur.adminNote) h += `<p class="banner info" style="margin:0">${esc(cur.adminNote)}</p>`;
@@ -931,6 +937,15 @@ function openEdit(v, keep, kind) {
     ${field('status', 'select', { list: STATUSES, p: 'st', blank: false })}
     ${isSelf() ? '' : field('orderAmount', 'num')}${field('adminNote', 'text', { wide: true })}</div><p class="hint" id="costSum"></p></div>`;
   $('editBody').innerHTML = h;
+  $('editBody').classList.toggle('onbehalf', !!proxyUser());
+  /* 刚登录时名单可能还没取回来，取到后只补下拉选项，不打断正在填的内容 */
+  if ($('asSel') && !users.length) loadUsers().then(() => { const s = $('asSel'); if (s) s.insertAdjacentHTML('beforeend', proxyUsers().filter(u => ![...s.options].some(o => o.value === u.code)).map(u => `<option value="${esc(u.code)}">${esc(u.name)}</option>`).join('')); });
+  if ($('asSel')) $('asSel').addEventListener('change', e => {
+    const was = (proxyUser() || me).name;
+    cur._as = e.target.value;
+    if (isSelf() && (!cur.clientNames || cur.clientNames === was)) cur.clientNames = (proxyUser() || me).name;
+    openEdit(cur, true);
+  });
   $('saveBtn').hidden = locked; document.querySelector('#edit .hsave').hidden = locked;
   $('delBtn').hidden = isNew || locked;
   xOpen = { H: cur.rooms.length > 0, T: cur.travels.length > 0, D: cur.meals.length > 0 };
@@ -1087,9 +1102,16 @@ $('editForm').addEventListener('submit', async e => {
   if (cur.id) payload.id = cur.id;
   if (!isSelf() && !String(payload.company || '').trim()) { const el = document.querySelector('#editForm [name="company"]'); if (el) el.classList.add('miss'); showMissing([t('company')]); toast(t('e_invalid'), true); return; }
   if (payload.rooms.some(r => r.checkIn && r.checkOut && r.checkOut < r.checkIn) || payload.travels.some(r => r.outDate && r.backDate && r.backDate < r.outDate)) { toast(t('e_dates'), true); return; }
-  $('saveBtn').disabled = true; busy++;
+  const as = proxyUser();
+  if (cur._as && !cur.id && isAdmin() && !as) { toast(t('asGone'), true); return; }
+  if (as) {
+    [...ADMIN_FIELDS, 'dinnerStatus', 'dinnerCost', 'dinnerDetail'].forEach(k => delete payload[k]);
+    const drop = ['bst', 'paid', 'detail', 'outNo', 'outArr', 'outPlace', 'backNo', 'backDep', 'backPlace'];
+    ['rooms', 'travels', 'meals'].forEach(g => { payload[g] = payload[g].map(r => { const c = Object.assign({}, r); drop.forEach(k => delete c[k]); return c; }); });
+  }
+  $('saveBtn').disabled = document.querySelector('#edit .hsave').disabled = true; busy++;
   try {
-    const d = await api('save', { visit: payload });
+    const d = await api('save', as ? { visit: payload, token: as.code } : { visit: payload });
     const i = visits.findIndex(v => v.id === d.visit.id);
     if (i >= 0) visits[i] = d.visit; else visits.push(d.visit);
     if (!cur.id && pendingFiles.length) {
@@ -1100,11 +1122,11 @@ $('editForm').addEventListener('submit', async e => {
       }
       pendingFiles = [];
     }
-    toast(t('saved'));
+    toast(as ? t('asSaved').replace('{name}', as.name) : t('saved'));
     $('edit').close();
     render();
   } catch (err) { toast(errMsg(err), true); }
-  finally { busy--; $('saveBtn').disabled = false; }
+  finally { busy--; $('saveBtn').disabled = document.querySelector('#edit .hsave').disabled = false; }
 });
 $('delBtn').addEventListener('click', async () => {
   if (!cur.id || !(await ask(t('confirmDel')))) return;
